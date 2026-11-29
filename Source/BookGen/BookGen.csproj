@@ -56,4 +56,10 @@
     <EmbeddedResource Include="Resources\default.txt" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="BookGen.env">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>

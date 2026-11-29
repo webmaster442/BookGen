@@ -42,6 +42,16 @@ public sealed class DotEnvSettings
         => _keyValues.ContainsKey(key);
 
 
+    public bool GetValueOrDefault(string key, bool defaultValue)
+    {
+        if (_keyValues.TryGetValue(key, out string? value)
+            && bool.TryParse(value, out bool parsedValue))
+        {
+            return parsedValue;
+        }
+        return defaultValue;
+    }
+
     public TValue GetValueOrDefault<TValue>(string key, TValue defaultValue)
         where TValue : IParsable<TValue>
     {
