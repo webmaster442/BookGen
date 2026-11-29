@@ -44,11 +44,8 @@ public sealed class ConsoleLogProvider : ILoggerProvider
 
     internal sealed class ConsoleLogger : IDisposable, ILogger
     {
-        private readonly List<string> _logBuffer;
-
         public ConsoleLogger()
         {
-            _logBuffer = new List<string>();
         }
 
         public IDisposable? BeginScope<TState>(TState state) where TState : notnull
@@ -56,14 +53,6 @@ public sealed class ConsoleLogProvider : ILoggerProvider
 
         public void Dispose()
         {
-            if (_logBuffer.Count > 0)
-            {
-                foreach (var log in _logBuffer)
-                {
-                    AnsiConsole.MarkupLine(log);
-                }
-                _logBuffer.Clear();
-            }
         }
 
         public bool IsEnabled(LogLevel logLevel)
@@ -71,6 +60,11 @@ public sealed class ConsoleLogProvider : ILoggerProvider
 
         public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)
         {
+            if (!IsEnabled(logLevel))
+            {
+                return;
+            }
+
             static string LevelToString(LogLevel logLevel)
             {
                 return logLevel switch
@@ -86,8 +80,18 @@ public sealed class ConsoleLogProvider : ILoggerProvider
                 };
             }
 
-            var line = $"{LevelToString(logLevel)} {formatter(state, exception).EscapeMarkup()}";
-            AnsiConsole.MarkupLine(line);
+            if (exception == null)
+            {
+
+                var line = $"{LevelToString(logLevel)} {formatter(state, exception).EscapeMarkup()}";
+                AnsiConsole.MarkupLine(line);
+            }
+            else
+            {
+                var line = $"{LevelToString(logLevel)} {formatter(state, exception).EscapeMarkup()} Detail: {exception.Message.EscapeMarkup()}";
+                AnsiConsole.MarkupLine(line);
+            }
+
         }
     }
 }
