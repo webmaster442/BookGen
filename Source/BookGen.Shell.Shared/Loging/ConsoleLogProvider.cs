@@ -80,8 +80,18 @@ public sealed class ConsoleLogProvider : ILoggerProvider
                 };
             }
 
-            var line = $"{LevelToString(logLevel)} {formatter(state, exception).EscapeMarkup()}";
-            AnsiConsole.MarkupLine(line);
+            if (exception == null)
+            {
+
+                var line = $"{LevelToString(logLevel)} {formatter(state, exception).EscapeMarkup()}";
+                AnsiConsole.MarkupLine(line);
+            }
+            else
+            {
+                var line = $"{LevelToString(logLevel)} {formatter(state, exception).EscapeMarkup()} Detail: {exception.Message.EscapeMarkup()}";
+                AnsiConsole.MarkupLine(line);
+            }
+
         }
     }
 }

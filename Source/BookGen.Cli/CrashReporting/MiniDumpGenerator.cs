@@ -21,8 +21,15 @@ internal static class MiniDumpGenerator
         }
         else if (OperatingSystem.IsLinux())
         {
-            EnableSelfTrace();
-            WriteDump(filePath, process);
+            try
+            {
+                EnableSelfTrace();
+                WriteDump(filePath, process);
+            }
+            finally
+            {
+                ResetSelfTrace();
+            }
         }
 
     }
@@ -30,14 +37,29 @@ internal static class MiniDumpGenerator
     [DllImport("libc", EntryPoint = "prctl", SetLastError = true)]
     private static extern int Prctl(int option, IntPtr arg2, IntPtr arg3, IntPtr arg4, IntPtr arg5);
 
+    const int PR_SET_PTRACER = 0x59616d61;
+
     [SupportedOSPlatform("linux")]
     private static void EnableSelfTrace()
     {
         try
         {
-            const int PR_SET_PTRACER = 0x59616d61;
             const nint PR_SET_PTRACER_ANY = -1;
             _ = Prctl(PR_SET_PTRACER, PR_SET_PTRACER_ANY, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero);
+        }
+        catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException)
+        {
+            // libc/prctl isn't resolvable this way on this platform (e.g. musl/Alpine)
+            // fall through and let createdump itself report any real permission failure.
+        }
+    }
+
+    [SupportedOSPlatform("linux")]
+    private static void ResetSelfTrace()
+    {
+        try
+        {
+            _ = Prctl(PR_SET_PTRACER, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero);
         }
         catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException)
         {

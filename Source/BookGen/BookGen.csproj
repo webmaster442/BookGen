@@ -15,11 +15,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="Resources\default.txt" />
-    <None Remove="Resources\DefaultCommand.md" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\BookGen.Api\BookGen.Api.csproj" />
     <ProjectReference Include="..\BookGen.Cli\BookGen.Cli.csproj" />
     <ProjectReference Include="..\BookGen.Contents\BookGen.Contents.csproj" />
