@@ -1,16 +1,22 @@
-﻿using System.IO.Compression;
+﻿using System.Diagnostics.CodeAnalysis;
+using System.IO.Compression;
 using System.Text;
 
 namespace BookGen.Lib.Cache;
 
-public sealed class Cache : IDisposable
+public sealed class Cache : ICache
 {
     private readonly ZipArchive _zipArchive;
     private bool _disposed;
 
+    public Cache(string fileName) 
+        : this(new FileStream(fileName, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None, 16 * 1024))
+    {
+    }
+
     public Cache(Stream stream)
     {
-        _zipArchive = new ZipArchive(stream, ZipArchiveMode.Update);
+        _zipArchive = new ZipArchive(stream, ZipArchiveMode.Update, false, Encoding.UTF8);
     }
 
     public void Dispose()
@@ -22,42 +28,39 @@ public sealed class Cache : IDisposable
         }
     }
 
-    public void Store<T>(string @namespace,
-                         string key,
-                         T data,
-                         ICacheSerializer<T> serializer)
+    private static string GetFileName(string @namespace, string key)
     {
-        string finalName = string.IsNullOrWhiteSpace(@namespace)
+        return string.IsNullOrWhiteSpace(@namespace)
             ? key
             : $"{@namespace}/{key}";
-
-        ZipArchiveEntry? entry = _zipArchive.GetEntry(finalName);
-        entry?.Delete();
-        entry = _zipArchive.CreateEntry(finalName, CompressionLevel.Fastest);
-
-
-        using Stream entryStream = entry.Open();
-        using BinaryWriter writer = new BinaryWriter(entryStream, Encoding.UTF8, leaveOpen: true);
-
-        serializer.Serialize(data, writer);
     }
 
-    public T? Get<T>(string @namespace, string key, ICacheSerializer<T> serializer)
+    public bool TryGet<T>(string @namespace, string key, ICacheSerializer<T> serializer, [NotNullWhen(true)] out T? value)
     {
-        string finalName = string.IsNullOrWhiteSpace(@namespace)
-            ? key
-            : $"{@namespace}/{key}";
-
-        ZipArchiveEntry? entry = _zipArchive.GetEntry(finalName);
-
+        var fileName = GetFileName(@namespace, key);
+        ZipArchiveEntry? entry = _zipArchive.GetEntry(fileName);
         if (entry is null)
         {
-            return default;
+            value = default;
+            return false;
         }
 
         using Stream entryStream = entry.Open();
         using BinaryReader reader = new BinaryReader(entryStream, Encoding.UTF8, leaveOpen: true);
 
-        return serializer.Deserialize(reader);
+        return serializer.TryDeserialize(reader, out value);
+    }
+
+    public void StoreOrUpdate<T>(string @namespace, string key, T data, ICacheSerializer<T> serializer)
+    {
+        var fileName = GetFileName(@namespace, key);
+        ZipArchiveEntry? entry = _zipArchive.GetEntry(fileName);
+        entry?.Delete();
+        entry = _zipArchive.CreateEntry(fileName, CompressionLevel.Fastest);
+
+        using Stream entryStream = entry.Open();
+        using BinaryWriter writer = new BinaryWriter(entryStream, Encoding.UTF8, leaveOpen: true);
+
+        serializer.Serialize(data, writer);
     }
 }

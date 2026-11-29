@@ -1,7 +1,9 @@
-﻿namespace BookGen.Lib.Cache;
+﻿using System.Diagnostics.CodeAnalysis;
+
+namespace BookGen.Lib.Cache;
 
 public interface ICacheSerializer<T>
 {
     void Serialize(T data, BinaryWriter target);
-    T Deserialize(BinaryReader source);
+    bool TryDeserialize(BinaryReader source, [NotNullWhen(true)] out T? value);
 }
