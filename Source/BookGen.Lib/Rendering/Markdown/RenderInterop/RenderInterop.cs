@@ -3,8 +3,10 @@
 // This code is licensed under MIT license (see LICENSE for details)
 //-----------------------------------------------------------------------------
 
+using System.Buffers.Text;
 using System.Diagnostics;
 using System.Globalization;
+using System.Text;
 using System.Web;
 
 using BookGen.Lib.Domain.IO.Configuration;
@@ -67,6 +69,16 @@ public sealed class RenderInterop : IRenderInterop
         };
     }
 
+    private static string GenerateName(string svgData)
+    {
+        ulong hash = 0xcbf29ce484222325;
+        foreach (var chr in svgData)
+        {
+            hash = (hash ^ chr) * 0x100000001b3;
+        }
+        return Convert.ToBase64String(BitConverter.GetBytes(hash));
+    }
+
     private static ImageResult EncodeSvg(string svgData, ImageConfig imageConfig)
     {
         if (imageConfig.SvgRecode == SvgRecodeOption.Passtrough)
@@ -75,11 +87,9 @@ public sealed class RenderInterop : IRenderInterop
             {
                 Data = svgData,
                 ImageType = ImageType.Svg,
-                OriginalName = string.Empty,
+                OriginalName = GenerateName(svgData),
             };
         }
-
-
 
         using SKData rendered = ImageUtils.RenderSvg(svgData,
                                                      imageConfig.ResizeWith,
