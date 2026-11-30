@@ -23,6 +23,7 @@ public sealed class RenderInterop : IRenderInterop
     private readonly IAssetSource _assetSource;
     private readonly IProgramPathResolver _programPathResolver;
     private readonly JavascriptEngine _javascriptEngine;
+    private readonly PlatumlServerClient _platumlServerClient;
     private readonly HashSet<string> _loadedScripts;
     private bool _disposed;
 
@@ -35,6 +36,7 @@ public sealed class RenderInterop : IRenderInterop
         ImageConfig = imageConfig;
         _javascriptEngine = new JavascriptEngine(assetSource);
         _loadedScripts = new HashSet<string>();
+        _platumlServerClient = new PlatumlServerClient();
     }
 
     public ImageConfig ImageConfig { get; set; }
@@ -264,6 +266,13 @@ public sealed class RenderInterop : IRenderInterop
 
         if (!_programPathResolver.TryResolvePlantUml(out string? plantUmlPath))
         {
+            if (_programPathResolver.IsGlobalPlantUmlServerUseEnabled())
+            {
+                return _platumlServerClient.TryRenderSvg(plantUml, out string? serverSvg)
+                    ? EncodeSvg(serverSvg, ImageConfig)
+                    : EncodeSvg(ErrorSvg("Global PlantUML server rendering failed"), ImageConfig);
+            }
+
             return EncodeSvg(ErrorSvg("PlantUML binary not found"), ImageConfig);
         }
 

@@ -14,4 +14,5 @@ public interface IProgramPathResolver
     bool TryResolveRatex([NotNullWhen(true)] out string? path);
     bool TryResolveMmdr([NotNullWhen(true)] out string? path);
     bool TryResolvePlantUml([NotNullWhen(true)] out string? path);
+    bool IsGlobalPlantUmlServerUseEnabled();
 }

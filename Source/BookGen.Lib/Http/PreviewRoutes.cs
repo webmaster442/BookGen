@@ -25,7 +25,7 @@ internal sealed class PreviewRoutes : IDisposable, IRouteProvider
 {
     private readonly IReadOnlyFileSystem _source;
     private readonly ILogger _logger;
-    private readonly RenderInterop _renderInterop;
+    private readonly IRenderInterop _renderInterop;
     private readonly MarkdownRenderSettings _renderSettings;
     private readonly MarkdownConverter _markdownConverter;
     private readonly TemplateEngine _templateEngine;

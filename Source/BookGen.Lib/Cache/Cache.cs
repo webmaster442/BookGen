@@ -1,4 +1,9 @@
-﻿using System.Diagnostics.CodeAnalysis;
+﻿//-----------------------------------------------------------------------------
+// (c) 2019-2026 Ruzsinszki Gábor
+// This code is licensed under MIT license (see LICENSE for details)
+//-----------------------------------------------------------------------------
+
+using System.Diagnostics.CodeAnalysis;
 using System.IO.Compression;
 using System.Text;
 
@@ -28,16 +33,16 @@ public sealed class Cache : ICache
         }
     }
 
-    private static string GetFileName(string @namespace, string key)
+    private static string GetFileName(CacheKey key)
     {
-        return string.IsNullOrWhiteSpace(@namespace)
-            ? key
-            : $"{@namespace}/{key}";
+        return Path.ChangeExtension(key.ToString(), ".cache");
     }
 
-    public bool TryGet<T>(string @namespace, string key, ICacheSerializer<T> serializer, [NotNullWhen(true)] out T? value)
+    public bool TryGet<T>(CacheKey key, ICacheSerializer<T> serializer, [NotNullWhen(true)] out T? value)
     {
-        var fileName = GetFileName(@namespace, key);
+        ObjectDisposedException.ThrowIf(_disposed, this);
+
+        var fileName = GetFileName(key);
         ZipArchiveEntry? entry = _zipArchive.GetEntry(fileName);
         if (entry is null)
         {
@@ -51,9 +56,11 @@ public sealed class Cache : ICache
         return serializer.TryDeserialize(reader, out value);
     }
 
-    public void StoreOrUpdate<T>(string @namespace, string key, T data, ICacheSerializer<T> serializer)
+    public void StoreOrUpdate<T>(CacheKey key, T data, ICacheSerializer<T> serializer)
     {
-        var fileName = GetFileName(@namespace, key);
+        ObjectDisposedException.ThrowIf(_disposed, this);
+
+        var fileName = GetFileName(key);
         ZipArchiveEntry? entry = _zipArchive.GetEntry(fileName);
         entry?.Delete();
         entry = _zipArchive.CreateEntry(fileName, CompressionLevel.Fastest);
