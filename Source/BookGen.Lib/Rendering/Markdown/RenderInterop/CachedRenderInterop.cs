@@ -18,6 +18,15 @@ public sealed class CachedRenderInterop : IRenderInterop
 
     private bool _disposed;
 
+    private enum ImageType
+    {
+        Latex,
+        Mermaid,
+        Nomnoml,
+        PlantUml,
+        QrCode
+    }
+
     public CachedRenderInterop(IAssetSource assetSource, IProgramPathResolver programPathResolver, ICache cache, ImageConfig imageConfig)
     {
         _renderInterop = new RenderInterop(assetSource, programPathResolver, imageConfig);
@@ -53,7 +62,7 @@ public sealed class CachedRenderInterop : IRenderInterop
             .Append(language)
             .Build();
 
-        if (_cache.TryGet(key, CacheSerializers.String, out var cachedValue))
+        if (_cache.TryGet(key, CacheSerializers.String, out string? cachedValue))
         {
             return cachedValue;
         }
@@ -71,18 +80,22 @@ public sealed class CachedRenderInterop : IRenderInterop
 
         CacheKey key = new CacheKeyBuilder()
             .Append(_imageConfigKey)
+            .Append(ImageType.Latex)
             .Append(latex)
             .Append(scale)
             .Build();
 
-        if (_cache.TryGet(key, CacheSerializers.ImageResult, out var cachedValue))
+        if (_cache.TryGet(key, CacheSerializers.ImageResult, out ImageResult? cachedValue))
         {
             return cachedValue;
         }
 
         ImageResult result = _renderInterop.RenderLatex(latex, scale);
 
-        _cache.StoreOrUpdate(key, result, CacheSerializers.ImageResult);
+        if (result.CanbeCached)
+        {
+            _cache.StoreOrUpdate(key, result, CacheSerializers.ImageResult);
+        }
 
         return result;
     }
@@ -93,17 +106,21 @@ public sealed class CachedRenderInterop : IRenderInterop
 
         CacheKey key = new CacheKeyBuilder()
             .Append(_imageConfigKey)
+            .Append(ImageType.Mermaid)
             .Append(mermaid)
             .Build();
 
-        if (_cache.TryGet(key, CacheSerializers.ImageResult, out var cachedValue))
+        if (_cache.TryGet(key, CacheSerializers.ImageResult, out ImageResult? cachedValue))
         {
             return cachedValue;
         }
 
         ImageResult result = _renderInterop.RenderMermaid(mermaid);
 
-        _cache.StoreOrUpdate(key, result, CacheSerializers.ImageResult);
+        if (result.CanbeCached)
+        {
+            _cache.StoreOrUpdate(key, result, CacheSerializers.ImageResult);
+        }
 
         return result;
     }
@@ -114,17 +131,22 @@ public sealed class CachedRenderInterop : IRenderInterop
 
         CacheKey key = new CacheKeyBuilder()
             .Append(_imageConfigKey)
+            .Append(ImageType.Nomnoml)
             .Append(nomnomlCode)
             .Build();
 
-        if (_cache.TryGet(key, CacheSerializers.ImageResult, out var cachedValue))
+        if (_cache.TryGet(key, CacheSerializers.ImageResult, out ImageResult? cachedValue))
         {
             return cachedValue;
         }
 
         ImageResult result = _renderInterop.RenderNomnoml(nomnomlCode);
 
-        _cache.StoreOrUpdate(key, result, CacheSerializers.ImageResult);
+        if (result.CanbeCached)
+        {
+            _cache.StoreOrUpdate(key, result, CacheSerializers.ImageResult);
+        }
+        
 
         return result;
     }
@@ -135,17 +157,21 @@ public sealed class CachedRenderInterop : IRenderInterop
 
         CacheKey key = new CacheKeyBuilder()
             .Append(_imageConfigKey)
+            .Append(ImageType.PlantUml)
             .Append(plantUml)
             .Build();
 
-        if (_cache.TryGet(key, CacheSerializers.ImageResult, out var cachedValue))
+        if (_cache.TryGet(key, CacheSerializers.ImageResult, out ImageResult? cachedValue))
         {
             return cachedValue;
         }
 
         ImageResult result = _renderInterop.RenderPlantUml(plantUml);
 
-        _cache.StoreOrUpdate(key, result, CacheSerializers.ImageResult);
+        if (result.CanbeCached)
+        {
+            _cache.StoreOrUpdate(key, result, CacheSerializers.ImageResult);
+        }
 
         return result;
     }
@@ -156,17 +182,20 @@ public sealed class CachedRenderInterop : IRenderInterop
 
         CacheKey key = new CacheKeyBuilder()
             .Append(_imageConfigKey)
+            .Append(ImageType.QrCode)
             .Append(url)
             .Build();
 
-        if (_cache.TryGet(key, CacheSerializers.ImageResult, out var cachedValue))
+        if (_cache.TryGet(key, CacheSerializers.ImageResult, out ImageResult? cachedValue))
         {
             return cachedValue;
         }
 
         ImageResult result = _renderInterop.RenderQrCode(url);
-
-        _cache.StoreOrUpdate(key, result, CacheSerializers.ImageResult);
+        if (result.CanbeCached)
+        {
+            _cache.StoreOrUpdate(key, result, CacheSerializers.ImageResult);
+        }
 
         return result;
     }

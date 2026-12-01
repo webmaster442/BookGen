@@ -3,10 +3,8 @@
 // This code is licensed under MIT license (see LICENSE for details)
 //-----------------------------------------------------------------------------
 
-using System.Buffers.Text;
 using System.Diagnostics;
 using System.Globalization;
-using System.Text;
 using System.Web;
 
 using BookGen.Lib.Domain.IO.Configuration;
@@ -81,7 +79,7 @@ public sealed class RenderInterop : IRenderInterop
         return Convert.ToBase64String(BitConverter.GetBytes(hash));
     }
 
-    private static ImageResult EncodeSvg(string svgData, ImageConfig imageConfig)
+    private static ImageResult EncodeSvg(string svgData, ImageConfig imageConfig, bool isValidData)
     {
         if (imageConfig.SvgRecode == SvgRecodeOption.Passtrough)
         {
@@ -90,6 +88,7 @@ public sealed class RenderInterop : IRenderInterop
                 Data = svgData,
                 ImageType = ImageType.Svg,
                 OriginalName = GenerateName(svgData),
+                CanbeCached = isValidData,
             };
         }
 
@@ -102,7 +101,8 @@ public sealed class RenderInterop : IRenderInterop
         {
             Data = Convert.ToBase64String(rendered.AsSpan()),
             ImageType = GetImateType(imageConfig.SvgRecode),
-            OriginalName = string.Empty
+            OriginalName = string.Empty,
+            CanbeCached = true,
         };
     }
 
@@ -220,7 +220,7 @@ public sealed class RenderInterop : IRenderInterop
         _javascriptEngine.SetVariable("nomnomlCode", nomnomlCode.Replace("\r\n", "\n"));
 
         string svg = _javascriptEngine.ExecuteAndGetResult("nomnoml.renderSvg(nomnomlCode)");
-        return EncodeSvg(svg, ImageConfig);
+        return EncodeSvg(svg, ImageConfig, true);
     }
 
     public ImageResult RenderQrCode(string url)
@@ -230,7 +230,7 @@ public sealed class RenderInterop : IRenderInterop
 
         string cmd = $"new QRCode({{content: \"{url}\", padding: 2, color: \"#000000\"}}).svg();";
         string svg = _javascriptEngine.ExecuteAndGetResult(cmd);
-        return EncodeSvg(svg, ImageConfig);
+        return EncodeSvg(svg, ImageConfig, true);
     }
 
     public ImageResult RenderLatex(string latex, double scale = 1.0)
@@ -239,11 +239,11 @@ public sealed class RenderInterop : IRenderInterop
 
         if (!_programPathResolver.TryResolveRatex(out string? ratexPath))
         {
-            return EncodeSvg(ErrorSvg("Ratex binary not found"), ImageConfig);
+            return EncodeSvg(ErrorSvg("Ratex binary not found"), ImageConfig, false);
         }
 
         string svg = RunBinaryAndCaptureStdOut(ratexPath, $"--stdout --dpr {scale.ToString(CultureInfo.InvariantCulture)}", latex);
-        return EncodeSvg(svg, ImageConfig);
+        return EncodeSvg(svg, ImageConfig, true);
 
     }
 
@@ -253,11 +253,11 @@ public sealed class RenderInterop : IRenderInterop
 
         if (!_programPathResolver.TryResolveMmdr(out string? mmmdrPath))
         {
-            return EncodeSvg(ErrorSvg("Mmmdr binary not found"), ImageConfig);
+            return EncodeSvg(ErrorSvg("Mmmdr binary not found"), ImageConfig, false);
         }
 
         string svg = RunBinaryAndCaptureStdOut(mmmdrPath, "-e svg --nodeSpacing 60 --rankSpacing 80 -i -", mermaid);
-        return EncodeSvg(svg, ImageConfig);
+        return EncodeSvg(svg, ImageConfig, true);
     }
 
     public ImageResult RenderPlantUml(string plantUml)
@@ -269,14 +269,14 @@ public sealed class RenderInterop : IRenderInterop
             if (_programPathResolver.IsGlobalPlantUmlServerUseEnabled())
             {
                 return _platumlServerClient.TryRenderSvg(plantUml, out string? serverSvg)
-                    ? EncodeSvg(serverSvg, ImageConfig)
-                    : EncodeSvg(ErrorSvg("Global PlantUML server rendering failed"), ImageConfig);
+                    ? EncodeSvg(serverSvg, ImageConfig, true)
+                    : EncodeSvg(ErrorSvg("Global PlantUML server rendering failed"), ImageConfig, false);
             }
 
-            return EncodeSvg(ErrorSvg("PlantUML binary not found"), ImageConfig);
+            return EncodeSvg(ErrorSvg("PlantUML binary not found"), ImageConfig, false);
         }
 
         string svg = RunBinaryAndCaptureStdOut(plantUmlPath, "--svg -pipe", plantUml);
-        return EncodeSvg(svg, ImageConfig);
+        return EncodeSvg(svg, ImageConfig, true);
     }
 }

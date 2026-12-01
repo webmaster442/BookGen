@@ -1,4 +1,9 @@
-﻿using System.Diagnostics.CodeAnalysis;
+﻿//-----------------------------------------------------------------------------
+// (c) 2019-2026 Ruzsinszki Gábor
+// This code is licensed under MIT license (see LICENSE for details)
+//-----------------------------------------------------------------------------
+
+using System.Diagnostics.CodeAnalysis;
 
 using BookGen.Lib.Rendering.Images;
 
@@ -34,7 +39,22 @@ public static class CacheSerializers
 
         public bool TryDeserialize(BinaryReader source, [NotNullWhen(true)] out ImageResult? value)
         {
-            throw new NotImplementedException();
+            try
+            {
+                value = new ImageResult
+                {
+                    ImageType = (ImageType)source.ReadInt32(),
+                    OriginalName = source.ReadString(),
+                    Data = source.ReadString(),
+                    CanbeCached = true,
+                };
+                return true;
+            }
+            catch (Exception)
+            {
+                value = null;
+                return false;
+            }
         }
     }
 }

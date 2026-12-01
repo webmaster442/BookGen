@@ -75,7 +75,6 @@ ioc.AddMemoryCache();
 ioc.AddSingleton(logger);
 ioc.AddSingleton(info);
 ioc.AddSingleton(settings);
-ioc.AddSingleton<ICache>(new Cache(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "bookgen.cache")));
 ioc.AddSingleton<ICommandRunnerProxy>(runnerProxy);
 ioc.AddSingleton<IDynamicDocumentGenerator, DynamicDocumentGenerator>();
 ioc.AddSingleton<IAssetSource>(ZipAssetSoruce.DefaultAssets());

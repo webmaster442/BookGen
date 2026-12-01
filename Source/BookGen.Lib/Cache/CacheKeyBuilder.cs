@@ -36,19 +36,23 @@ public sealed class CacheKeyBuilder
 
     public CacheKeyBuilder Append(string str)
     {
-        AppendData(Encoding.UTF8.GetBytes(str));
+        var data = Encoding.UTF8.GetBytes(str);
+        AppendData(data);
+        AppendData(BitConverter.GetBytes(data.Length));
         return this;
     }
 
     public CacheKeyBuilder Append(byte[] data)
     {
         AppendData(data);
+        AppendData(BitConverter.GetBytes(data.Length));
         return this;
     }
 
     public CacheKeyBuilder Append(ReadOnlySpan<byte> data)
     {
         AppendData(data);
+        AppendData(BitConverter.GetBytes(data.Length));
         return this;
     }
 
@@ -79,7 +83,8 @@ public sealed class CacheKeyBuilder
     public CacheKeyBuilder Append<T>(T value) where T : struct, Enum
     {
         var name = Enum.GetName<T>(value) ?? throw new InvalidOperationException($"Invalid enum value: {value}");
-        Append(Encoding.UTF8.GetBytes(name));
+        var data = Encoding.UTF8.GetBytes(name);
+        Append(data);
         return this;
     }
 
