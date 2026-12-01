@@ -14,8 +14,8 @@ public sealed class Cache : ICache
     private readonly ZipArchive _zipArchive;
     private bool _disposed;
 
-    public Cache(string fileName) 
-        : this(new FileStream(fileName, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None, 16 * 1024))
+    public Cache(string fileName)
+        : this(File.Open(fileName, FileMode.OpenOrCreate))
     {
     }
 

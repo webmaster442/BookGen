@@ -80,6 +80,12 @@ public sealed class CacheKeyBuilder
         return this;
     }
 
+    public CacheKeyBuilder Append(bool value)
+    {
+        AppendData(BitConverter.GetBytes(value));
+        return this;
+    }
+
     public CacheKeyBuilder Append<T>(T value) where T : struct, Enum
     {
         var name = Enum.GetName<T>(value) ?? throw new InvalidOperationException($"Invalid enum value: {value}");

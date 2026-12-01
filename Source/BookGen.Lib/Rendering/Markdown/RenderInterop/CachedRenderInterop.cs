@@ -58,6 +58,7 @@ public sealed class CachedRenderInterop : IRenderInterop
         ObjectDisposedException.ThrowIf(_disposed, this);
 
         CacheKey key = new CacheKeyBuilder()
+            .Append(PreRenderCode)
             .Append(code)
             .Append(language)
             .Build();

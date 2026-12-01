@@ -1,4 +1,5 @@
-﻿using System.Diagnostics.CodeAnalysis;
+﻿using System.Buffers;
+using System.Diagnostics.CodeAnalysis;
 using System.IO.Compression;
 using System.Text;
 
@@ -7,22 +8,27 @@ namespace BookGen.Lib.Rendering.Markdown.RenderInterop;
 internal sealed class PlatumlServerClient
 {
     private const string alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_";
-    private readonly byte[] buffer;
     private readonly UTF8Encoding _withoutBom;
+    private const int MaxLength = 2048;
 
     public PlatumlServerClient()
     {
-        buffer = new byte[2048];
         _withoutBom = new UTF8Encoding(false);
     }
 
     public bool TryRenderSvg(string plantUml, [NotNullWhen(true)] out string? svg)
     {
+        byte[] buffer = ArrayPool<byte>.Shared.Rent(MaxLength);
         try
         {
             byte[] input = _withoutBom.GetBytes(plantUml);
             if (DeflateEncoder.TryCompress(input, buffer, out int bytesWritten, quality: 9))
             {
+                if (bytesWritten > MaxLength)
+                {
+                    svg = null;
+                    return false;
+                }
                 var url = Encode(buffer, bytesWritten);
                 return TryGetWebRequestResult(url, out svg);
             }
@@ -34,7 +40,7 @@ internal sealed class PlatumlServerClient
         }
         finally
         {
-            Array.Clear(buffer);
+            ArrayPool<byte>.Shared.Return(buffer);
         }
     }
 
