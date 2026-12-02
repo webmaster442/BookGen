@@ -6,92 +6,80 @@ if ($PSVersionTable.PSVersion.Major -ge 7) {
     $PSNativeCommandUseErrorActionPreference = $true
 }
 
-function New-Folders {
+function Publish-Windows {
+
+    param(
+        [bool] $SelfContained,
+        [string] $ArchiveName
+    )
+
+
     if (Test-Path "bin\publish\windows") {
         Remove-Item "bin\publish\windows*" -Recurse -Force
     }
+
+    if (Test-Path "bin\Release") {
+        Remove-Item "bin\Release" -Recurse -Force
+    }
+
+    New-Item -Path "bin\publish\windows" -ItemType Directory -Force
+
+    dotnet build .\Source\BookGen.SamplePlugin\ -c Release
+
+    dotnet publish -c release -o "bin\publish\windows\bin" --self-contained $SelfContained -r win-x64 -p:PublishReadyToRun=$SelfContained -p:PublishSingleFile=true Source\BookGen\BookGen.csproj
+    dotnet publish -c release -o "bin\publish\windows\bin" --self-contained $SelfContained -r win-x64 -p:PublishReadyToRun=$SelfContained -p:PublishSingleFile=true Source\BookGen.Shellprog\BookGen.Shellprog.csproj
+
+    Copy-Item "PublishFiles\install.cmd" "bin\publish\windows\install.cmd"
+    Copy-Item "PublishFiles\start_bookgen_shell.cmd" "bin\publish\windows\start_bookgen_shell.cmd"
+    Copy-Item "bin\Release\assets.zip" "bin\publish\windows\bin\assets.zip"
+    
+    Copy-Item "bin\Release\plugins\BookGen.SamplePlugin.plugin" "bin\publish\windows\bin\plugins\BookGen.SamplePlugin.plugin"
+    
+    New-Item -Path "bin\publish\windows\docs" -ItemType Directory -Force
+    Copy-Item ".\LICENCE" "bin\publish\windows\docs\LICENCE.txt"
+
+    .\bin\publish\windows\bin\BookGen.exe build plugin BookGen.SamplePlugin.plugin -d .\Docs -o "bin\publish\windows\docs"
+    Compress-Archive -Path "bin\publish\windows\*" -DestinationPath "bin\publish\$ArchiveName" -Force -ErrorAction Stop
+}
+
+function Publish-Linux {
+
+    param(
+        [bool] $SelfContained,
+        [string] $ArchiveName
+    )
+
 
     if (Test-Path "bin\publish\linux") {
         Remove-Item "bin\publish\linux*" -Recurse -Force
     }
 
-    New-Item -Path "bin\publish\windows" -ItemType Directory -Force
-    New-Item -Path "bin\publish\linux" -ItemType Directory -Force
-}
+    if (Test-Path "bin\Release") {
+        Remove-Item "bin\Release" -Recurse -Force
+    }
 
-function Invoke-Publish {
-    param(
-        [bool] $SelfContained,
-        [string] $WindowsArchiveName,
-        [string] $LinuxArchiveName
-    )
+    New-Item -Path "bin\publish\linux" -ItemType Directory -Force
 
     dotnet build .\Source\BookGen.SamplePlugin\ -c Release
 
-    # publish windows & linux
-    if ($SelfContained) {
-        dotnet publish -c release -o "bin\publish\windows\bin" --self-contained true -r win-x64 BookGen.Build.slnx
-        dotnet publish -c release -o "bin\publish\linux\bin" --self-contained true -r linux-x64 BookGen.Build.slnx
-    }
-    else {
-        dotnet publish -c release -o "bin\publish\windows\bin" -r win-x64 BookGen.Build.slnx
-        dotnet publish -c release -o "bin\publish\linux\bin" -r linux-x64 BookGen.Build.slnx
-    }
+    dotnet publish -c release -o "bin\publish\linux\bin" --self-contained $SelfContained -r linux-x64 -p:PublishReadyToRun=$SelfContained -p:PublishSingleFile=true Source\BookGen\BookGen.csproj
+    dotnet publish -c release -o "bin\publish\linux\bin" --self-contained $SelfContained -r linux-x64 -p:PublishReadyToRun=$SelfContained -p:PublishSingleFile=true Source\BookGen.Shellprog\BookGen.Shellprog.csproj
 
-    # copy installer scripts
-    Copy-Item "PublishFiles\install.cmd" "bin\publish\windows\install.cmd"
-    Copy-Item "PublishFiles\start_bookgen_shell.cmd" "bin\publish\windows\start_bookgen_shell.cmd"
-
-    # copy assets
-    Copy-Item "bin\Release\assets.zip" "bin\publish\windows\bin\assets.zip"
     Copy-Item "bin\Release\assets.zip" "bin\publish\linux\bin\assets.zip"
 
-    # Copy sample plugin
-    Copy-Item "bin\Release\plugins\BookGen.SamplePlugin.plugin" "bin\publish\windows\bin\plugins\BookGen.SamplePlugin.plugin"
     Copy-Item "bin\Release\plugins\BookGen.SamplePlugin.plugin" "bin\publish\linux\bin\plugins\BookGen.SamplePlugin.plugin"
-
-    # write version.txt
-    .\bin\publish\windows\bin\BookGen.exe version > .\bin\publish\windows\version.txt
-    .\bin\publish\windows\bin\BookGen.exe version > .\bin\publish\linux\version.txt
-
-    # make docs folder
-    New-Item -Path "bin\publish\windows\docs" -ItemType Directory -Force
     New-Item -Path "bin\publish\linux\docs" -ItemType Directory -Force
-
-    # copy license
-    Copy-Item ".\LICENCE" "bin\publish\windows\docs\LICENCE.txt"
     Copy-Item ".\LICENCE" "bin\publish\linux\docs\LICENCE.txt"
-
-    # Generate docs
-    .\bin\publish\windows\bin\BookGen.exe build plugin BookGen.SamplePlugin.plugin -d .\Docs -o "bin\publish\windows\docs"
+   
     .\bin\publish\windows\bin\BookGen.exe build plugin BookGen.SamplePlugin.plugin -d .\Docs -o "bin\publish\linux\docs"
-
-    # zip
-    if ($SelfContained) {
-        Compress-Archive -Path "bin\publish\windows\*" -DestinationPath "bin\publish\$WindowsArchiveName" -Force -ErrorAction Stop -Verbose
-        #Clear-Host
-        tar -czvf "bin\publish\$LinuxArchiveName" -C "bin\publish\linux" .
-    }
-    else {
-        Compress-Archive -Path "bin\publish\windows\*" -DestinationPath "bin\publish\$WindowsArchiveName" -Force -ErrorAction Stop -Verbose
-        #Clear-Host
-        tar -czvf "bin\publish\$LinuxArchiveName" -C "bin\publish\linux" .
-    }
+    
+    tar -czvf "bin\publish\$ArchiveName" -C "bin\publish\linux" .
 }
 
-Clear-Host
 
-New-Folders
-
-Copy-Item BookGen.slnx BookGen.Build.slnx
-dotnet sln .\BookGen.Build.slnx remove .\Source\BookGen.SamplePlugin\
-
-# Framework-dependent build and archives
-Invoke-Publish -SelfContained $false -WindowsArchiveName "BookGen-windows.zip" -LinuxArchiveName "BookGen-linux.tar.gz"
-
-# Self-contained build and archives
-Invoke-Publish -SelfContained $true -WindowsArchiveName "BookGen-windows-selefcontained.zip" -LinuxArchiveName "BookGen-linux-selefcontained.tar.gz"
- 
+Publish-Windows -SelfContained $true -ArchiveName "BookGen-windows-selfcontained.zip"
 .\PublishFiles\mkisofs.exe -V BookGen -o .\bin\publish\bookgen-windows.iso -udf .\bin\publish\windows
+Publish-Windows -SelfContained $false -ArchiveName "BookGen-windows-net11.zip"
 
-Remove-Item BookGen.Build.slnx
+Publish-Linux -SelfContained $true -ArchiveName "BookGen-linux-selfcontained.tar.gz"
+Publish-Linux -SelfContained $false -ArchiveName "BookGen-linux-net11.tar.gz"
