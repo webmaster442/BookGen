@@ -21,6 +21,7 @@ public sealed class RenderInterop : IRenderInterop
     private readonly IAssetSource _assetSource;
     private readonly IProgramPathResolver _programPathResolver;
     private readonly JavascriptEngine _javascriptEngine;
+    private readonly PlatumlServerClient _platumlServerClient;
     private readonly HashSet<string> _loadedScripts;
     private bool _disposed;
 
@@ -33,6 +34,7 @@ public sealed class RenderInterop : IRenderInterop
         ImageConfig = imageConfig;
         _javascriptEngine = new JavascriptEngine(assetSource);
         _loadedScripts = new HashSet<string>();
+        _platumlServerClient = new PlatumlServerClient();
     }
 
     public ImageConfig ImageConfig { get; set; }
@@ -67,7 +69,17 @@ public sealed class RenderInterop : IRenderInterop
         };
     }
 
-    private static ImageResult EncodeSvg(string svgData, ImageConfig imageConfig)
+    private static string GenerateName(string svgData)
+    {
+        ulong hash = 0xcbf29ce484222325;
+        foreach (var chr in svgData)
+        {
+            hash = (hash ^ chr) * 0x100000001b3;
+        }
+        return Convert.ToBase64String(BitConverter.GetBytes(hash));
+    }
+
+    private static ImageResult EncodeSvg(string svgData, ImageConfig imageConfig, bool isValidData)
     {
         if (imageConfig.SvgRecode == SvgRecodeOption.Passtrough)
         {
@@ -75,11 +87,10 @@ public sealed class RenderInterop : IRenderInterop
             {
                 Data = svgData,
                 ImageType = ImageType.Svg,
-                OriginalName = string.Empty,
+                OriginalName = GenerateName(svgData),
+                CanbeCached = isValidData,
             };
         }
-
-
 
         using SKData rendered = ImageUtils.RenderSvg(svgData,
                                                      imageConfig.ResizeWith,
@@ -90,7 +101,8 @@ public sealed class RenderInterop : IRenderInterop
         {
             Data = Convert.ToBase64String(rendered.AsSpan()),
             ImageType = GetImateType(imageConfig.SvgRecode),
-            OriginalName = string.Empty
+            OriginalName = string.Empty,
+            CanbeCached = true,
         };
     }
 
@@ -208,7 +220,7 @@ public sealed class RenderInterop : IRenderInterop
         _javascriptEngine.SetVariable("nomnomlCode", nomnomlCode.Replace("\r\n", "\n"));
 
         string svg = _javascriptEngine.ExecuteAndGetResult("nomnoml.renderSvg(nomnomlCode)");
-        return EncodeSvg(svg, ImageConfig);
+        return EncodeSvg(svg, ImageConfig, true);
     }
 
     public ImageResult RenderQrCode(string url)
@@ -218,7 +230,7 @@ public sealed class RenderInterop : IRenderInterop
 
         string cmd = $"new QRCode({{content: \"{url}\", padding: 2, color: \"#000000\"}}).svg();";
         string svg = _javascriptEngine.ExecuteAndGetResult(cmd);
-        return EncodeSvg(svg, ImageConfig);
+        return EncodeSvg(svg, ImageConfig, true);
     }
 
     public ImageResult RenderLatex(string latex, double scale = 1.0)
@@ -227,11 +239,11 @@ public sealed class RenderInterop : IRenderInterop
 
         if (!_programPathResolver.TryResolveRatex(out string? ratexPath))
         {
-            return EncodeSvg(ErrorSvg("Ratex binary not found"), ImageConfig);
+            return EncodeSvg(ErrorSvg("Ratex binary not found"), ImageConfig, false);
         }
 
         string svg = RunBinaryAndCaptureStdOut(ratexPath, $"--stdout --dpr {scale.ToString(CultureInfo.InvariantCulture)}", latex);
-        return EncodeSvg(svg, ImageConfig);
+        return EncodeSvg(svg, ImageConfig, true);
 
     }
 
@@ -241,11 +253,11 @@ public sealed class RenderInterop : IRenderInterop
 
         if (!_programPathResolver.TryResolveMmdr(out string? mmmdrPath))
         {
-            return EncodeSvg(ErrorSvg("Mmmdr binary not found"), ImageConfig);
+            return EncodeSvg(ErrorSvg("Mmmdr binary not found"), ImageConfig, false);
         }
 
         string svg = RunBinaryAndCaptureStdOut(mmmdrPath, "-e svg --nodeSpacing 60 --rankSpacing 80 -i -", mermaid);
-        return EncodeSvg(svg, ImageConfig);
+        return EncodeSvg(svg, ImageConfig, true);
     }
 
     public ImageResult RenderPlantUml(string plantUml)
@@ -254,10 +266,17 @@ public sealed class RenderInterop : IRenderInterop
 
         if (!_programPathResolver.TryResolvePlantUml(out string? plantUmlPath))
         {
-            return EncodeSvg(ErrorSvg("PlantUML binary not found"), ImageConfig);
+            if (_programPathResolver.IsGlobalPlantUmlServerUseEnabled())
+            {
+                return _platumlServerClient.TryRenderSvg(plantUml, out string? serverSvg)
+                    ? EncodeSvg(serverSvg, ImageConfig, true)
+                    : EncodeSvg(ErrorSvg("Global PlantUML server rendering failed"), ImageConfig, false);
+            }
+
+            return EncodeSvg(ErrorSvg("PlantUML binary not found"), ImageConfig, false);
         }
 
         string svg = RunBinaryAndCaptureStdOut(plantUmlPath, "--svg -pipe", plantUml);
-        return EncodeSvg(svg, ImageConfig);
+        return EncodeSvg(svg, ImageConfig, true);
     }
 }

@@ -76,6 +76,7 @@ public sealed class ImgService : IImgService
                 Data = string.Empty,
                 ImageType = ImageType.Png,
                 OriginalName = filePath,
+                CanbeCached = false,
             };
         }
 
@@ -90,6 +91,7 @@ public sealed class ImgService : IImgService
                     Data = _sourceFolder.ReadAllText(filePath),
                     ImageType = ImageType.Svg,
                     OriginalName = filePath,
+                    CanbeCached = true,
                 };
             }
 
@@ -103,6 +105,7 @@ public sealed class ImgService : IImgService
                 Data = Convert.ToBase64String(rendered.AsSpan()),
                 ImageType = GetImateType(_imageConfig.SvgRecode),
                 OriginalName = filePath,
+                CanbeCached = true,
             };
 
         }
@@ -127,6 +130,7 @@ public sealed class ImgService : IImgService
                 Data = Convert.ToBase64String(rendered.AsSpan()),
                 ImageType = type,
                 OriginalName = filePath,
+                CanbeCached = true,
             };
 
         }
@@ -136,6 +140,7 @@ public sealed class ImgService : IImgService
             Data = fileData.Base64Encode(),
             ImageType = GetImageType(filePath),
             OriginalName = filePath,
+            CanbeCached = true,
         };
     }
 }

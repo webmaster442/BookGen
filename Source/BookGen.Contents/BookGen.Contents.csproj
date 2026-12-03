@@ -30,18 +30,22 @@
   <ItemGroup Condition="$(RuntimeIdentifier.StartsWith('linux')) OR '$(OS)' != 'Windows_NT'">
     <None Include="..\..\Assets\tools\mmdr" Link="mmdr">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
     </None>
     <None Include="..\..\Assets\tools\ratex-svg" Link="ratex-svg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
     </None>
   </ItemGroup>
 
   <ItemGroup Condition="$(RuntimeIdentifier.StartsWith('win')) OR '$(OS)' == 'Windows_NT'">
     <None Include="..\..\Assets\tools\mmdr.exe" Link="mmdr.exe">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
     </None>
     <None Include="..\..\Assets\tools\ratex-svg.exe" Link="ratex-svg.exe">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
     </None>
   </ItemGroup>
 

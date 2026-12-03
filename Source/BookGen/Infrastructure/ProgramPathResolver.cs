@@ -19,6 +19,7 @@ public sealed class ProgramPathResolver : IProgramPathResolver
     private const string RatexExecutableName = "ratex-svg";
     private const string MmdrExecutableName = "mmdr";
     private const string PlantUmlExecutableName = "plantuml";
+    private const string GlobalPlantUmlServerUseEnabledKey = "GlobalPlantUmlServerUseEnabled";
 
     private const string NodeJsKey = "NodeJsPath";
     private const string PythonKey = "PythonPath";
@@ -94,4 +95,7 @@ public sealed class ProgramPathResolver : IProgramPathResolver
         path = Resolve(PlantUmlKey, PlantUmlExecutableName);
         return path != null;
     }
+
+    public bool IsGlobalPlantUmlServerUseEnabled()
+        => _appSettings.GetValueOrDefault(GlobalPlantUmlServerUseEnabledKey, false);
 }

@@ -31,12 +31,14 @@ internal class UT_MarkdownConverter
             Data = "<svg></svg>",
             ImageType = ImageType.Svg,
             OriginalName = "img.svg",
+            CanbeCached = true,
         });
         _imgServiceMock.Setup(x => x.GetImageEmbedData("img.png")).Returns(new ImageResult
         {
             Data = " base64",
             ImageType = ImageType.Png,
             OriginalName = "img.png",
+            CanbeCached = true,
         });
 
         _soruceCode = """

@@ -46,6 +46,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- .NET 11 Crossgen2 fails on ClearScript.Windows.Core; keep it as IL for runtime JIT compilation. -->
+    <PublishReadyToRunExclude Include="ClearScript.Windows.Core.dll" />
+  </ItemGroup>
+
+  <ItemGroup>
     <EmbeddedResource Include="..\..\Docs\changelog.md" Link="Resources\changelog.md" />
     <EmbeddedResource Include="..\..\Docs\manual.md" Link="Resources\manual.md" />
     <EmbeddedResource Include="Resources\default.txt" />

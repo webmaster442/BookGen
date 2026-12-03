@@ -14,6 +14,7 @@ using BookGen.GlobalOptionParsers;
 using BookGen.Infrastructure;
 using BookGen.Infrastructure.Loging;
 using BookGen.Lib;
+using BookGen.Lib.Cache;
 using BookGen.Shell.Shared.Loging;
 using BookGen.Vfs;
 
