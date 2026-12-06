@@ -12,7 +12,7 @@ namespace BookGen.Lib.Rendering.Markdown.RenderInterop;
 
 internal sealed class PlantUmlServerClient
 {
-    private const string alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_";
+    private const string Alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_";
     private readonly UTF8Encoding _withoutBom;
     private const int MaxLength = 2048;
 
@@ -61,10 +61,10 @@ internal sealed class PlantUmlServerClient
             int b2 = i + 1 < input.Length ? input[i + 1] : 0;
             int b3 = i + 2 < input.Length ? input[i + 2] : 0;
 
-            result.Append(alphabet[b1 >> 2]);
-            result.Append(alphabet[((b1 & 0x03) << 4) | (b2 >> 4)]);
-            result.Append(alphabet[((b2 & 0x0F) << 2) | (b3 >> 6)]);
-            result.Append(alphabet[b3 & 0x3F]);
+            result.Append(Alphabet[b1 >> 2]);
+            result.Append(Alphabet[((b1 & 0x03) << 4) | (b2 >> 4)]);
+            result.Append(Alphabet[((b2 & 0x0F) << 2) | (b3 >> 6)]);
+            result.Append(Alphabet[b3 & 0x3F]);
         }
 
         return result.ToString();
