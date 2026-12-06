@@ -9,6 +9,7 @@ public interface IWritableFileSystem : IReadOnlyFileSystem
 {
     TextWriter CreateTextWriter(string path);
     Stream CreateWriteStream(string path);
+    Stream OpenStream(string path, FileMode mode);
     void WriteAllText(string path, string content);
     Task WriteAllTextAsync(string path, string content);
     void Delete(string path);

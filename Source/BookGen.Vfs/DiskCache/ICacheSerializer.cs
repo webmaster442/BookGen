@@ -3,11 +3,10 @@
 // This code is licensed under MIT license (see LICENSE for details)
 //-----------------------------------------------------------------------------
 
-namespace BookGen.Lib.DirectoryCache;
+namespace BookGen.Vfs.DiskCache;
 
-public readonly union CacheResult<T>(CacheResult<T>.Error, CacheResult<T>.Success)
+public interface ICacheSerializer<T>
 {
-    public sealed record Success(T Value);
-
-    public sealed record Error(string Message);
+    Task SerializeAsync(T value, Stream target);
+    Task<T> DeserializeAsync(Stream source);
 }
