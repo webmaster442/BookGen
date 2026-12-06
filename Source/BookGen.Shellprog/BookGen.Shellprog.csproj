@@ -10,6 +10,7 @@
     <ApplicationIcon>..\..\Branding\icon-shell.ico</ApplicationIcon>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
     <EnforceCodeStyleInBuild>True</EnforceCodeStyleInBuild>
+    <PublishTrimmed>true</PublishTrimmed>
   </PropertyGroup>
 
   <ItemGroup>
