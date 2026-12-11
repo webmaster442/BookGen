@@ -1,0 +1,81 @@
+# PowerShell syntax highlighter feature fixture; this file is illustrative and need not run.
+# Line comments include tokens that should remain comments: if -eq Get-Item $value.
+
+<#
+Block comment coverage: keywords, variables ($value), strings ('text'), and operators (-and +).
+The content of this block should be highlighted as a single comment.
+#>
+
+# Keywords (case-insensitive), including declaration and flow-control words.
+begin break catch class configuration continue data define do dynamicparam else elseif end enum exit
+filter finally for foreach from function hidden if in inlinescript parallel param process return sequence
+static switch throw trap try until using var while workflow
+
+# Identifiers, cmdlet-like names, and function-like declarations.
+function Invoke-FeatureDemo {
+    param($InputObject, [string] -Name, [int] -Count)
+    $localValue = $InputObject
+    Get-ChildItem -Path . -Recurse
+    Set-Item -Path Variable:sample -Value $localValue
+    Write-Output "Function name and cmdlet-like tokens are highlighted."
+    return $localValue
+}
+
+# Variables: ordinary, scoped, provider-qualified, braced, and special forms.
+$plainName = 1
+$script:scopedName = 2
+$env:PATH
+$global:sharedValue
+${name with spaces}
+$true $false $null $this
+$? $
+
+# Single-quoted strings, including doubled quotes; interpolation is not performed.
+'single-quoted string'
+'it''s a doubled quote; $plainName is literal here'
+
+# Double-quoted strings and backtick escapes.
+"double-quoted string with $plainName and $(Get-Date)"
+"escaped quote: `" and escaped dollar: `$plainName"
+"escaped backtick: ``"
+
+# Single-quoted and double-quoted here-strings.
+$singleHereString = @'
+Here-string content: $plainName, 'quotes', and -eq remain inside one string token.
+'@
+$doubleHereString = @"
+Interpolated-style content: $plainName and `"escaped quotes`".
+"@
+
+# Numeric forms recognized by this tokenizer.
+42 0 123456 3.14159 1e6 2E3 0x2A 0XFF
+
+# Named parameters (Type tokens) and comparison/logical/string operators (Operator tokens).
+-Path -LiteralPath -Recurse -Force -ErrorAction -WhatIf -Verbose
+$a -eq $b; $a -ne $b; $a -gt $b; $a -ge $b; $a -lt $b; $a -le $b
+$a -like '*item*'; $a -notlike '*skip*'; $a -match 'item'; $a -notmatch 'skip'
+$a -contains $b; $a -notcontains $b; $a -in $b; $a -notin $b
+$a -replace 'old', 'new'; $a -wildcard 'item*'; $a -notwildcard 'skip*'
+$a -and $b; $a -or $b; -not $a; $a -xor $b; $a -band $b; $a -bor $b
+-bnot $a; $a -bxor $b; $a -join ','; 'a,b' -split ','; $a -is [string]; $a -isnot [int]
+$a -as [string]; '{0}' -f $a; $a -shl 1; $a -shr 1
+$a -ceq $b; $a -cne $b; $a -cgt $b; $a -cge $b; $a -clt $b; $a -cle $b
+$a -ieq $b; $a -ine $b; $a -igt $b; $a -ige $b; $a -ilt $b; $a -ile $b
+$a -clike $b; $a -cnotlike $b; $a -ilike $b; $a -inotlike $b
+$a -cmatch $b; $a -cnotmatch $b; $a -imatch $b; $a -inotmatch $b
+$a -ccontains $b; $a -cnotcontains $b; $a -icontains $b; $a -inotcontains $b
+$a -cin $b; $a -cnotin $b; $a -iin $b; $a -inotin $b; $a -creplace $b; $a -ireplace $b
+$a -cwildcard $b; $a -cnotwildcard $b; $a -iwildcard $b; $a -inotwildcard $b
+
+# Symbol operators, including compound and multi-character forms.
+$a = 1; $a + 2; $a - 2; $a * 2; $a / 2; $a % 2
+$a += 1; $a -= 1; $a *= 2; $a /= 2; $a %= 2; $a++ ; $a--
+$a == $b; $a != $b; $a <> $b; $a < $b; $a > $b; $a <= $b; $a >= $b
+$a - 1; $a -join ':'; $a & $b; $a | $b; $a ^ $b; ~ $a; !$a
+$a ? $b : $c; $object.Property; $object::StaticMember; $a..$b; $a?.Property; $a ?? $b
+
+# Punctuation: braces, parentheses, brackets, semicolons, commas, at-signs, and backticks.
+{ ( [ ] ) }; , @ `
+
+# Unknown-character path: the Euro sign is intentionally outside the lexer's token classes.
+€

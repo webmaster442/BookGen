@@ -1,0 +1,361 @@
+// C language syntax highlighter test fixture
+// This file intentionally covers feature categories and does not need to compile.
+
+#include <stdio.h>
+#include "feature_test.h"
+#define FEATURE_VALUE 42
+#define STRINGIFY(x) #x
+#define CONCAT(a, b) a##b
+#define MULTILINE(x) \
+    ((x) + 1)
+
+#if defined(FEATURE_VALUE)
+#pragma once
+#elif 0
+#error "disabled branch"
+#else
+#warning "fallback"
+#endif
+
+/* Block comment: keywords and operators are text here: if else + += && */
+
+/* Standard scalar types */
+void _VoidFunction(void);
+char character;
+signed char signed_character;
+unsigned char unsigned_character;
+short signed_short;
+unsigned short unsigned_short;
+int integer;
+signed int signed_integer;
+unsigned int unsigned_integer;
+long signed_long;
+unsigned long unsigned_long;
+float floating;
+double double_precision;
+long double extended_precision;
+_Bool boolean;
+_Complex complex;
+_Imaginary imaginary;
+wchar_t wide_character;
+wint_t wide_integer;
+size_t size_value;
+ssize_t ssize_value;
+ptrdiff_t difference;
+intptr_t signed_pointer_integer;
+uintptr_t unsigned_pointer_integer;
+
+/* Fixed-width and least/fast types */
+int8_t i8;
+int16_t i16;
+int32_t i32;
+int64_t i64;
+uint8_t u8;
+uint16_t u16;
+uint32_t u32;
+uint64_t u64;
+int_least8_t il8;
+int_least16_t il16;
+int_least32_t il32;
+int_least64_t il64;
+uint_least8_t ul8;
+uint_least16_t ul16;
+uint_least32_t ul32;
+uint_least64_t ul64;
+int_fast8_t if8;
+int_fast16_t if16;
+int_fast32_t if32;
+int_fast64_t if64;
+uint_fast8_t uf8;
+uint_fast16_t uf16;
+uint_fast32_t uf32;
+uint_fast64_t uf64;
+intmax_t maximum_signed;
+uintmax_t maximum_unsigned;
+char8_t utf8_character;
+char16_t utf16_character;
+char32_t utf32_character;
+time_t time_value;
+clock_t clock_value;
+va_list argument_list;
+bool c_bool;
+FILE file_object;
+
+/* C23 decimal and floating types */
+_Decimal32 decimal32_value;
+_Decimal64 decimal64_value;
+_Decimal128 decimal128_value;
+_Float16 float16_value;
+_Float32 float32_value;
+_Float64 float64_value;
+_Float128 float128_value;
+_BitInt(128) bit_integer;
+__int128 compiler_int128;
+__uint128_t compiler_uint128;
+
+/* Literals */
+void literals(void)
+{
+    int decimal_integer = 42;
+    int octal_integer = 052;
+    int hex_integer = 0x2A;
+    int uppercase_hex_integer = 0X2A;
+    int binary_integer = 0b101010;
+    int uppercase_binary_integer = 0B101010;
+    unsigned int unsigned_integer_l = 42U;
+    long long_integer = 42L;
+    long long long_long_integer = 42LL;
+    unsigned long long ull_integer = 42ULL;
+    float float_value = 42.0F;
+    float exponent_float = 1.25e-3f;
+    double exponent_double = 6.02E23;
+    double hex_float = 0x1.fp3;
+
+    char newline = '\n';
+    char quote = '\'';
+    char escaped_backslash = '\\';
+    char hexadecimal_escape = '\x41';
+    char octal_escape = '\101';
+    const char *text = "plain text";
+    const char *escaped_text = "line\ntab\tquote:\"backslash:\\";
+
+    int true_value = true;
+    int false_value = false;
+    void *null_pointer = NULL;
+    void *c23_null_pointer = nullptr;
+}
+
+/* Storage classes and declaration specifiers */
+static int static_variable;
+extern int external_variable;
+auto int automatic_variable;
+register int register_variable;
+const volatile int *qualified_pointer;
+restrict int *restricted_pointer;
+_Atomic int atomic_variable;
+_Thread_local int thread_local_variable;
+thread_local int extension_thread_local;
+inline int inline_function(int value);
+_Noreturn void noreturn_function(void);
+
+/* Struct, union, enum, and typedef */
+typedef struct NamedStruct
+{
+    int member;
+    struct NamedStruct *next;
+    unsigned bit_field : 3;
+} NamedStructAlias;
+
+typedef union NamedUnion
+{
+    int integer_member;
+    float float_member;
+} NamedUnionAlias;
+
+enum NamedEnum
+{
+    ENUM_FIRST = 1,
+    ENUM_SECOND,
+    ENUM_DEFAULT = 99
+};
+
+typedef enum NamedEnum EnumAlias;
+
+/* Pointers, arrays, function pointers, and declarators */
+static int array[10];
+static int multidimensional_array[2][3];
+static int *pointer;
+static int **pointer_to_pointer;
+int (*function_pointer)(int, double);
+int (*array_of_function_pointers[4])(int);
+int *array_of_pointers[4];
+int (*pointer_to_array)[4];
+int function_taking_pointer(int *value);
+int function_taking_array(int value[10]);
+
+/* Statements and control-flow keywords */
+int control_flow(int value)
+{
+    if (value < 0)
+        goto negative;
+    else if (value == 0)
+        value = 1;
+    else
+        value += 1;
+
+    switch (value)
+    {
+        case 1:
+            break;
+        case 2:
+            continue;
+        default:
+            value = -1;
+    }
+
+    for (int i = 0; i < 10; ++i)
+    {
+        if (i == 4)
+            continue;
+        if (i == 8)
+            break;
+    }
+
+    while (value < 100)
+        value *= 2;
+
+    do
+    {
+        value /= 2;
+    } while (value > 1);
+
+negative:
+    return value;
+}
+
+/* Operators: arithmetic */
+void arithmetic_operators(int a, int b)
+{
+    int result;
+    result = a + b;
+    result = a - b;
+    result = a * b;
+    result = a / b;
+    result = a % b;
+    result = +a;
+    result = -b;
+    result++;
+    ++result;
+    result--;
+    --result;
+}
+
+/* Operators: assignment and compound assignment */
+void assignment_operators(int a)
+{
+    int r = a;
+    r += a;
+    r -= a;
+    r *= a;
+    r /= a;
+    r %= a;
+    r <<= 1;
+    r >>= 1;
+    r &= a;
+    r |= a;
+    r ^= a;
+}
+
+/* Operators: comparison and logical */
+void comparison_operators(int a, int b)
+{
+    int result;
+    result = a == b;
+    result = a != b;
+    result = a < b;
+    result = a <= b;
+    result = a > b;
+    result = a >= b;
+    result = a && b;
+    result = a || b;
+    result = !a;
+}
+
+/* Operators: bitwise, shift, ternary, comma, and size */
+void bitwise_operators(unsigned int a, unsigned int b)
+{
+    unsigned int result;
+    result = a & b;
+    result = a | b;
+    result = a ^ b;
+    result = ~a;
+    result = a << 2;
+    result = b >> 2;
+    result = (a > b) ? a : b;
+    result = (sizeof(unsigned int), sizeof(result));
+}
+
+/* Operators: address, dereference, member access, and subscripting */
+void member_operators(NamedStruct *object)
+{
+    int value = object->member;
+    NamedStructAlias copy = *object;
+    value = object.member;
+    value = object[0].member;
+    int *address = &value;
+    int dereferenced = *address;
+}
+
+/* sizeof and alignas/alignof */
+void size_operators(void)
+{
+    _Alignas(long double) alignas(16) char aligned_buffer[64];
+    size_t size1 = sizeof(aligned_buffer);
+    size_t size2 = sizeof(aligned_buffer[0]);
+    size_t alignment1 = alignof(aligned_buffer);
+    size_t alignment2 = _Alignof(long double);
+    size_t offset = offsetof(NamedStruct, member);
+}
+
+/* C11 and C23 standard constructs */
+void standard_constructs(void)
+{
+    _Static_assert(1, "compile-time assertion");
+    static_assert(true, "C23 assertion");
+
+    _Atomic int atomic_value;
+    (void)atomic_value;
+
+    int generic_value = _Generic(1,
+        int: 10,
+        double: 20,
+        default: 30);
+
+    alignas(8) int c23_aligned;
+    constexpr int c23_constant = 7;
+
+    _Noreturn void impossible(void);
+}
+
+/* Decimal and complex built-in forms */
+void decimal_constructs(void)
+{
+    _Decimal32 d32 = 1.25df;
+    _Decimal64 d64 = 2.50dd;
+    _Decimal128 d128 = 3.75dl;
+}
+
+/* GNU and compiler extension keywords */
+__extension__ typedef __int128 native_128;
+__typeof__(int) typeof_alias;
+__typeof_unqual__(const int) unqualified_type_alias;
+typeof(int) typeof_alias_c;
+typeof_unqual(const int) unqualified_type_alias_c;
+
+__attribute__((aligned(16), used)) int attributed_variable;
+__declspec(align(16)) int declspec_variable;
+
+__asm__ volatile("nop");
+asm("nop");
+
+/* Preprocessor pragma forms */
+#pragma pack(push, 1)
+struct PackedStruct
+{
+    char first;
+    int second;
+};
+#pragma pack(pop)
+
+#ifdef EXISTING_MACRO
+    int conditional_true;
+#endif
+
+#ifndef EXISTING_MACRO
+    int conditional_false;
+#endif
+
+#undef TEMPORARY_MACRO
+
+#define TEMPORARY_MACRO 123
+TEMPORARY_MACRO
