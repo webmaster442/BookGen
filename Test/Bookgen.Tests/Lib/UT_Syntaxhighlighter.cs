@@ -11,6 +11,7 @@ namespace Bookgen.Tests.Lib;
 public class UT_Syntaxhighlighter
 {
     [TestCase("c")]
+    [TestCase("cpp")]
     [TestCase("pwsh")]
     public void Highlight(string language)
     {

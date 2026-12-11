@@ -1,6 +1,6 @@
 ﻿namespace BookGen.Lib.Rendering.Syntax.Languages;
 
-internal sealed class C : ILanguageDefinition
+internal class C : ILanguageDefinition
 {
     public C()
     {
@@ -10,9 +10,9 @@ internal sealed class C : ILanguageDefinition
         };
     }
 
-    public IReadOnlySet<string> LanguageIds { get; }
+    public virtual IReadOnlySet<string> LanguageIds { get; }
 
-    private static readonly HashSet<string> Keywords = new(StringComparer.Ordinal)
+    protected static readonly HashSet<string> CKeywords = new(StringComparer.Ordinal)
     {
         "if", "else", "for", "while", "do", "switch", "case", "default", "break",
         "continue", "return", "goto", "typedef", "struct", "union", "enum",
@@ -25,7 +25,7 @@ internal sealed class C : ILanguageDefinition
         "__restrict", "__restrict__"
     };
 
-    private static readonly HashSet<string> Types = new(StringComparer.Ordinal)
+    protected static readonly HashSet<string> CTypes = new(StringComparer.Ordinal)
     {
         "void", "char", "short", "int", "long", "float", "double", "signed",
         "unsigned", "size_t", "ssize_t", "ptrdiff_t", "intptr_t", "uintptr_t",
@@ -45,7 +45,7 @@ internal sealed class C : ILanguageDefinition
         "true", "false", "nullptr", "NULL"
     };
 
-    public IEnumerable<Token> Tokenize(ReadOnlySpan<char> source)
+    public virtual IEnumerable<Token> Tokenize(ReadOnlySpan<char> source)
     {
         var tokens = new List<Token>();
         var pos = 0;
@@ -120,6 +120,15 @@ internal sealed class C : ILanguageDefinition
                 continue;
             }
 
+            // C/C++ string and character literals, including prefixed and raw strings
+            if (TryReadPrefixedLiteral(source, pos, out var literalEnd))
+            {
+                var start = pos;
+                pos = literalEnd;
+                tokens.Add(new Token(TokenType.String, source.Slice(start, pos - start).ToString()));
+                continue;
+            }
+
             // String literals
             if (ch == '"')
             {
@@ -174,7 +183,6 @@ internal sealed class C : ILanguageDefinition
                 var isOctal = false;
                 var isBinary = false;
 
-                // Check for hex (0x), octal (0), or binary (0b)
                 if (ch == '0' && pos + 1 < source.Length)
                 {
                     if (source[pos + 1] == 'x' || source[pos + 1] == 'X')
@@ -232,11 +240,9 @@ internal sealed class C : ILanguageDefinition
                         continue;
                     }
 
-                    // Suffixes: L, LL, U, UL, ULL, F, etc.
                     if (current == 'L' || current == 'U' || current == 'F' || current == 'l' || current == 'u' || current == 'f')
                     {
                         pos++;
-                        // Handle LL, ULL, etc.
                         if (pos < source.Length && (source[pos] == 'L' || source[pos] == 'l' || source[pos] == 'U' || source[pos] == 'u'))
                             pos++;
                         break;
@@ -260,9 +266,9 @@ internal sealed class C : ILanguageDefinition
                 var text = source[start..pos].ToString();
 
                 TokenType type = TokenType.Identifier;
-                if (Keywords.Contains(text))
+                if (CKeywords.Contains(text))
                     type = TokenType.Keyword;
-                else if (Types.Contains(text))
+                else if (CTypes.Contains(text))
                     type = TokenType.Type;
                 else if (Literals.Contains(text))
                     type = TokenType.Keyword;
@@ -299,27 +305,104 @@ internal sealed class C : ILanguageDefinition
         return tokens;
     }
 
-    private static bool IsIdentifierStart(char ch) =>
+    protected static bool IsIdentifierStart(char ch) =>
         char.IsLetter(ch) || ch == '_';
 
-    private static bool IsIdentifierPart(char ch) =>
+    protected static bool IsIdentifierPart(char ch) =>
         char.IsLetterOrDigit(ch) || ch == '_';
 
-    private static bool IsOperatorStart(char ch) =>
+    protected static bool IsOperatorStart(char ch) =>
         ch == '+' || ch == '-' || ch == '*' || ch == '/' || ch == '%' ||
         ch == '=' || ch == '!' || ch == '<' || ch == '>' || ch == '&' ||
         ch == '|' || ch == '^' || ch == '~' || ch == '?' || ch == ':' ||
         ch == '.';
 
-    private static bool IsOperatorPart(char ch) =>
+    protected static bool IsOperatorPart(char ch) =>
         ch == '+' || ch == '-' || ch == '=' || ch == '&' || ch == '|' ||
         ch == '<' || ch == '>' || ch == '?' || ch == '!' || ch == '*' ||
-        ch == '/' || ch == '%' || ch == '.' || ch == '^' || ch == '~';
+        ch == '/' || ch == '%' || ch == '.' || ch == ':' || ch == '^' || ch == '~';
 
-    private static bool IsPunctuation(char ch) =>
+    protected static bool IsPunctuation(char ch) =>
         ch == '{' || ch == '}' || ch == '(' || ch == ')' || ch == '[' || ch == ']' ||
         ch == ';' || ch == ',' || ch == ':';
 
-    private static bool IsHexDigit(char ch) =>
+    protected static bool TryReadPrefixedLiteral(ReadOnlySpan<char> source, int start, out int end)
+    {
+        end = start;
+        var pos = start;
+
+        if (pos < source.Length && source[pos] == 'u' && pos + 1 < source.Length && source[pos + 1] == '8')
+            pos += 2;
+        else if (pos < source.Length && (source[pos] == 'L' || source[pos] == 'u' || source[pos] == 'U'))
+            pos++;
+
+        if (pos < source.Length && pos + 1 < source.Length &&
+            (source[pos] == 'R' && source[pos + 1] == '"'))
+        {
+            pos++;
+        }
+
+        if (pos >= source.Length || (source[pos] != '"' && source[pos] != '\''))
+            return false;
+
+        if (pos > start && pos + 1 < source.Length && source[pos - 1] == 'R' && source[pos] == '"')
+        {
+            pos++;
+            var delimiterStart = pos;
+            while (pos < source.Length && source[pos] != '(')
+            {
+                if (source[pos] == ' ' || source[pos] == '\t' || source[pos] == '\r' || source[pos] == '\n' ||
+                    source[pos] == '\\' || source[pos] == ')' || pos - delimiterStart >= 16)
+                    return false;
+                pos++;
+            }
+
+            if (pos >= source.Length)
+                return false;
+
+            var delimiter = source.Slice(delimiterStart, pos - delimiterStart);
+            pos++;
+
+            while (pos < source.Length)
+            {
+                if (source[pos] == ')' && pos + delimiter.Length + 1 < source.Length)
+                {
+                    if (source.Slice(pos + 1, delimiter.Length).SequenceEqual(delimiter) &&
+                        source[pos + delimiter.Length + 1] == '"')
+                    {
+                        end = pos + delimiter.Length + 2;
+                        return true;
+                    }
+                }
+                pos++;
+            }
+
+            end = source.Length;
+            return true;
+        }
+
+        var quote = source[pos];
+        pos++;
+        while (pos < source.Length)
+        {
+            if (source[pos] == '\\' && pos + 1 < source.Length)
+            {
+                pos += 2;
+                continue;
+            }
+            if (source[pos] == quote)
+            {
+                pos++;
+                end = pos;
+                return true;
+            }
+            pos++;
+        }
+
+        end = source.Length;
+        return true;
+    }
+
+    protected static bool IsHexDigit(char ch) =>
         char.IsDigit(ch) || (ch >= 'a' && ch <= 'f') || (ch >= 'A' && ch <= 'F');
 }

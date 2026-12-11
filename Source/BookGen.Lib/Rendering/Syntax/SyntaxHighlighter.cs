@@ -2,12 +2,7 @@
 
 namespace BookGen.Lib.Rendering.Syntax;
 
-public interface ISyntaxHighlighter
-{
-    string Highlight(string source, string languageId);
-}
-
-public sealed class SyntaxHighlighter : ISyntaxHighlighter
+public sealed class SyntaxHighlighter
 {
     private readonly List<ILanguageDefinition> _languageDefinitions;
     private readonly ITokenRenderer _tokenRenderer;
@@ -19,6 +14,7 @@ public sealed class SyntaxHighlighter : ISyntaxHighlighter
         _languageDefinitions =
         [
             new Languages.C(),
+            new Languages.CPlusPlus(),
             new Languages.Powershell()
         ];
         _tokenRenderer = tokenRenderer;
