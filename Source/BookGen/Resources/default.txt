@@ -16,8 +16,8 @@ Generally speaking you can call it a static website generator, but it has some n
 
 To get started read the docs by executing the following commands:
 
-* [bold]bookgen documents manual[/]
-* [bold]bookgen documents commands[/]
+* [bold]bookgen document manual[/]
+* [bold]bookgen document commands[/]
 
 To get help on a command type [bold]bookgen help <command>[/].
 
