@@ -19,6 +19,7 @@ public class UT_Syntaxhighlighter
     [TestCase("cpp")]
     [TestCase("csharp")]
     [TestCase("powershell")]
+    [TestCase("protobuf")]
     public void Highlight(string language)
     {
         var input = ReadFile($"{language}.txt").ReplaceLineEndings("\r\n");

@@ -20,12 +20,17 @@ public sealed class SyntaxHighlighter
         RegisterLanguageDefinition(new Languages.C());
         RegisterLanguageDefinition(new Languages.CPlusPlus());
         RegisterLanguageDefinition(new Languages.Csharp());
-        RegisterLanguageDefinition(new Languages.Powershell());
+        RegisterLanguageDefinition(new Languages.Powershell(), "pwsh");
+        RegisterLanguageDefinition(new Languages.ProtoBuff(), "proto");
         _tokenRenderer = tokenRenderer;
     }
 
-    private void RegisterLanguageDefinition(ILanguageDefinition languageDefinition)
-        => _languageDefinitions.Add(languageDefinition.LanguageId, languageDefinition);
+    private void RegisterLanguageDefinition(ILanguageDefinition languageDefinition, params string[] aliases)
+    {
+        _languageDefinitions.Add(languageDefinition.LanguageId, languageDefinition);
+        foreach (var alias in aliases)
+            _languageDefinitions.Add(alias, languageDefinition);
+    }
 
     public IEnumerable<string> KnownLanguageIds
         => _languageDefinitions.Keys;

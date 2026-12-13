@@ -1,0 +1,84 @@
+﻿<link rel="stylesheet" href="default.css">
+<pre>
+<code>
+<span class="comment">// Protocol Buffers syntax-highlighting fixture, using proto2 for legacy features.</span>
+<span class="keyword">syntax</span> <span class="operator">=</span> <span class="string">&quot;proto2&quot;</span><span class="punctuation">;</span>
+
+<span class="keyword">package</span> <span class="identifier">bookgen</span><span class="punctuation">.</span><span class="identifier">highlighting</span><span class="punctuation">;</span>
+
+<span class="keyword">import</span> <span class="string">&quot;google/protobuf/descriptor.proto&quot;</span><span class="punctuation">;</span>
+<span class="keyword">import</span> <span class="keyword">public</span> <span class="string">&quot;google/protobuf/any.proto&quot;</span><span class="punctuation">;</span>
+<span class="keyword">import</span> <span class="keyword">weak</span> <span class="string">&quot;google/protobuf/timestamp.proto&quot;</span><span class="punctuation">;</span>
+
+<span class="keyword">option</span> <span class="identifier">java_package</span> <span class="operator">=</span> <span class="string">&#39;example.bookgen&#39;</span><span class="punctuation">;</span>
+<span class="keyword">option</span> <span class="identifier">java_multiple_files</span> <span class="operator">=</span> <span class="keyword">true</span><span class="punctuation">;</span>
+<span class="keyword">option</span> <span class="identifier">deprecated</span> <span class="operator">=</span> <span class="keyword">false</span><span class="punctuation">;</span>
+
+<span class="comment">/* A block comment can contain message, string, 0x2A, and = without
+   highlighting those contents as separate tokens. */</span>
+
+<span class="comment">// Custom options demonstrate extensions, qualified names, and parentheses.</span>
+<span class="keyword">extend</span> <span class="identifier">google</span><span class="punctuation">.</span><span class="identifier">protobuf</span><span class="punctuation">.</span><span class="identifier">MessageOptions</span> <span class="punctuation">{</span>
+  <span class="keyword">optional</span> <span class="type">string</span> <span class="identifier">description</span> <span class="operator">=</span> <span class="number">50001</span><span class="punctuation">;</span>
+<span class="punctuation">}</span>
+
+<span class="keyword">message</span> <span class="identifier">FeatureExample</span> <span class="punctuation">{</span>
+  <span class="keyword">option</span> <span class="punctuation">(</span><span class="identifier">description</span><span class="punctuation">)</span> <span class="operator">=</span> <span class="string">&quot;Escaped quote: \&quot; and backslash: \\\&quot;&quot;</span><span class="punctuation">;</span>
+
+  <span class="comment">// Scalar types and decimal, hexadecimal, floating-point, and exponent literals.</span>
+  <span class="keyword">optional</span> <span class="type">double</span> <span class="identifier">double_value</span> <span class="operator">=</span> <span class="number">1</span> <span class="punctuation">[</span><span class="keyword">default</span> <span class="operator">=</span> <span class="number">1.25e+3</span><span class="punctuation">]</span><span class="punctuation">;</span>
+  <span class="keyword">optional</span> <span class="type">float</span> <span class="identifier">float_value</span> <span class="operator">=</span> <span class="number">2</span> <span class="punctuation">[</span><span class="keyword">default</span> <span class="operator">=</span> <span class="number">.5</span><span class="punctuation">]</span><span class="punctuation">;</span>
+  <span class="keyword">optional</span> <span class="type">int32</span> <span class="identifier">int32_value</span> <span class="operator">=</span> <span class="number">3</span> <span class="punctuation">[</span><span class="keyword">default</span> <span class="operator">=</span> <span class="operator">-</span><span class="number">42</span><span class="punctuation">]</span><span class="punctuation">;</span>
+  <span class="keyword">optional</span> <span class="type">int64</span> <span class="identifier">int64_value</span> <span class="operator">=</span> <span class="number">4</span> <span class="punctuation">[</span><span class="keyword">default</span> <span class="operator">=</span> <span class="number">0x2A</span><span class="punctuation">]</span><span class="punctuation">;</span>
+  <span class="keyword">optional</span> <span class="type">uint32</span> <span class="identifier">uint32_value</span> <span class="operator">=</span> <span class="number">5</span> <span class="punctuation">[</span><span class="keyword">default</span> <span class="operator">=</span> <span class="number">42</span><span class="punctuation">]</span><span class="punctuation">;</span>
+  <span class="keyword">optional</span> <span class="type">uint64</span> <span class="identifier">uint64_value</span> <span class="operator">=</span> <span class="number">6</span><span class="punctuation">;</span>
+  <span class="keyword">optional</span> <span class="type">sint32</span> <span class="identifier">sint32_value</span> <span class="operator">=</span> <span class="number">7</span><span class="punctuation">;</span>
+  <span class="keyword">optional</span> <span class="type">sint64</span> <span class="identifier">sint64_value</span> <span class="operator">=</span> <span class="number">8</span><span class="punctuation">;</span>
+  <span class="keyword">optional</span> <span class="type">fixed32</span> <span class="identifier">fixed32_value</span> <span class="operator">=</span> <span class="number">9</span><span class="punctuation">;</span>
+  <span class="keyword">optional</span> <span class="type">fixed64</span> <span class="identifier">fixed64_value</span> <span class="operator">=</span> <span class="number">10</span><span class="punctuation">;</span>
+  <span class="keyword">optional</span> <span class="type">sfixed32</span> <span class="identifier">sfixed32_value</span> <span class="operator">=</span> <span class="number">11</span><span class="punctuation">;</span>
+  <span class="keyword">optional</span> <span class="type">sfixed64</span> <span class="identifier">sfixed64_value</span> <span class="operator">=</span> <span class="number">12</span><span class="punctuation">;</span>
+  <span class="keyword">optional</span> <span class="type">bool</span> <span class="identifier">bool_value</span> <span class="operator">=</span> <span class="number">13</span> <span class="punctuation">[</span><span class="keyword">default</span> <span class="operator">=</span> <span class="keyword">true</span><span class="punctuation">]</span><span class="punctuation">;</span>
+  <span class="keyword">optional</span> <span class="type">string</span> <span class="identifier">string_value</span> <span class="operator">=</span> <span class="number">14</span> <span class="punctuation">[</span><span class="keyword">default</span> <span class="operator">=</span> <span class="string">&#39;single-quoted text&#39;</span><span class="punctuation">]</span><span class="punctuation">;</span>
+  <span class="keyword">optional</span> <span class="type">bytes</span> <span class="identifier">bytes_value</span> <span class="operator">=</span> <span class="number">15</span> <span class="punctuation">[</span><span class="keyword">default</span> <span class="operator">=</span> <span class="string">&quot;\x41\n&quot;</span><span class="punctuation">]</span><span class="punctuation">;</span>
+  <span class="keyword">optional</span> <span class="type">double</span> <span class="identifier">positive_infinity</span> <span class="operator">=</span> <span class="number">16</span> <span class="punctuation">[</span><span class="keyword">default</span> <span class="operator">=</span> <span class="keyword">inf</span><span class="punctuation">]</span><span class="punctuation">;</span>
+  <span class="keyword">optional</span> <span class="type">double</span> <span class="identifier">negative_infinity</span> <span class="operator">=</span> <span class="number">17</span> <span class="punctuation">[</span><span class="keyword">default</span> <span class="operator">=</span> <span class="operator">-</span><span class="keyword">inf</span><span class="punctuation">]</span><span class="punctuation">;</span>
+  <span class="keyword">optional</span> <span class="type">double</span> <span class="identifier">not_a_number</span> <span class="operator">=</span> <span class="number">18</span> <span class="punctuation">[</span><span class="keyword">default</span> <span class="operator">=</span> <span class="keyword">nan</span><span class="punctuation">]</span><span class="punctuation">;</span>
+
+  <span class="keyword">required</span> <span class="type">string</span> <span class="identifier">name</span> <span class="operator">=</span> <span class="number">19</span><span class="punctuation">;</span>
+  <span class="keyword">repeated</span> <span class="type">string</span> <span class="identifier">tags</span> <span class="operator">=</span> <span class="number">20</span><span class="punctuation">;</span>
+  <span class="keyword">map</span><span class="operator">&lt;</span><span class="type">string</span><span class="punctuation">,</span> <span class="type">int32</span><span class="operator">&gt;</span> <span class="identifier">counts</span> <span class="operator">=</span> <span class="number">21</span><span class="punctuation">;</span>
+
+  <span class="keyword">oneof</span> <span class="identifier">result</span> <span class="punctuation">{</span>
+    <span class="type">string</span> <span class="identifier">text</span> <span class="operator">=</span> <span class="number">22</span><span class="punctuation">;</span>
+    <span class="type">int32</span> <span class="identifier">code</span> <span class="operator">=</span> <span class="number">23</span><span class="punctuation">;</span>
+  <span class="punctuation">}</span>
+
+  <span class="keyword">enum</span> <span class="identifier">State</span> <span class="punctuation">{</span>
+    <span class="identifier">UNKNOWN</span> <span class="operator">=</span> <span class="number">0</span><span class="punctuation">;</span>
+    <span class="identifier">READY</span> <span class="operator">=</span> <span class="number">1</span><span class="punctuation">;</span>
+    <span class="identifier">FAILED</span> <span class="operator">=</span> <span class="number">2</span><span class="punctuation">;</span>
+  <span class="punctuation">}</span>
+  <span class="keyword">optional</span> <span class="identifier">State</span> <span class="identifier">state</span> <span class="operator">=</span> <span class="number">24</span> <span class="punctuation">[</span><span class="keyword">default</span> <span class="operator">=</span> <span class="identifier">READY</span><span class="punctuation">]</span><span class="punctuation">;</span>
+
+  <span class="keyword">optional</span> <span class="keyword">group</span> <span class="identifier">LegacyDetails</span> <span class="operator">=</span> <span class="number">25</span> <span class="punctuation">{</span>
+    <span class="keyword">optional</span> <span class="type">string</span> <span class="identifier">note</span> <span class="operator">=</span> <span class="number">26</span><span class="punctuation">;</span>
+  <span class="punctuation">}</span>
+
+  <span class="keyword">reserved</span> <span class="number">27</span><span class="punctuation">,</span> <span class="number">30</span> <span class="keyword">to</span> <span class="number">32</span><span class="punctuation">;</span>
+  <span class="keyword">reserved</span> <span class="string">&quot;old_field&quot;</span><span class="punctuation">,</span> <span class="string">&quot;removed_field&quot;</span><span class="punctuation">;</span>
+  <span class="keyword">extensions</span> <span class="number">100</span> <span class="keyword">to</span> <span class="keyword">max</span><span class="punctuation">;</span>
+<span class="punctuation">}</span>
+
+<span class="keyword">extend</span> <span class="identifier">FeatureExample</span> <span class="punctuation">{</span>
+  <span class="keyword">optional</span> <span class="type">string</span> <span class="identifier">extra_detail</span> <span class="operator">=</span> <span class="number">100</span><span class="punctuation">;</span>
+<span class="punctuation">}</span>
+
+<span class="keyword">service</span> <span class="identifier">FeatureService</span> <span class="punctuation">{</span>
+  <span class="keyword">rpc</span> <span class="identifier">GetFeature</span><span class="punctuation">(</span><span class="identifier">FeatureExample</span><span class="punctuation">)</span> <span class="keyword">returns</span> <span class="punctuation">(</span><span class="identifier">FeatureExample</span><span class="punctuation">)</span><span class="punctuation">;</span>
+  <span class="keyword">rpc</span> <span class="identifier">WatchFeatures</span><span class="punctuation">(</span><span class="keyword">stream</span> <span class="identifier">FeatureExample</span><span class="punctuation">)</span> <span class="keyword">returns</span> <span class="punctuation">(</span><span class="keyword">stream</span> <span class="identifier">FeatureExample</span><span class="punctuation">)</span><span class="punctuation">;</span>
+<span class="punctuation">}</span>
+
+<span class="comment">// Editions use `edition = &quot;2023&quot;;` instead of the proto2 syntax declaration.</span>
+</code>
+</pre>
