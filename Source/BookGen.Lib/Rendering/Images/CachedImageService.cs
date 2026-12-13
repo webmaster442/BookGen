@@ -3,6 +3,8 @@
 // This code is licensed under MIT license (see LICENSE for details)
 //-----------------------------------------------------------------------------
 
+using BookGen.Lib.Internals;
+
 using Microsoft.Extensions.Caching.Memory;
 
 namespace BookGen.Lib.Rendering.Images;
@@ -18,25 +20,9 @@ public sealed class CachedImageService : IImgService
         _memoryCache = memoryCache;
     }
 
-    private static ulong GetCacheKey(string str)
-    {
-        const ulong ofset = 0xcbf29ce484222325;
-        const ulong prime = 0x00000100000001b3;
-
-        ulong hash = ofset;
-
-        foreach (char c in str)
-        {
-            hash ^= c;
-            hash *= prime;
-        }
-
-        return hash;
-    }
-
     public ImageResult GetImageEmbedData(string path)
     {
-        ulong cacheKey = GetCacheKey(path);
+        ulong cacheKey = path.GetCacheKey();
         return _memoryCache.GetOrCreate(cacheKey, entry =>
         {
 

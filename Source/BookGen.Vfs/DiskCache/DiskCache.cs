@@ -16,15 +16,9 @@ public sealed class DiskCache : IDiskCache
         _fileSystem = fileSystem;
     }
 
-    private static (string zipName, string entryName) KeyToFilePath(string key)
+    private static (string zipName, string entryName) KeyToFilePath(CacheKey key)
     {
-        ulong hash = 0xcbf29ce484222325;
-        foreach (char c in key)
-        {
-            hash ^= c;
-            hash *= 0x00000100000001b3;
-        }
-        var name = $"{hash:x16}";
+        var name = $"{key.Value:x16}";
         return ($"{name[0]}.zip", name);
     }
 
@@ -38,7 +32,7 @@ public sealed class DiskCache : IDiskCache
         return true;
     }
 
-    public async Task<T?> RetrieveAsync<T>(string key, ICacheSerializer<T> serializer, CancellationToken cancellationToken)
+    public async Task<T?> RetrieveAsync<T>(CacheKey key, ICacheSerializer<T> serializer, CancellationToken cancellationToken)
     {
         try
         {
@@ -72,7 +66,7 @@ public sealed class DiskCache : IDiskCache
         }
     }
 
-    public async Task<bool> StoreAsync<T>(string key, T value, ICacheSerializer<T> serializer, CancellationToken cancellationToken)
+    public async Task<bool> StoreAsync<T>(CacheKey key, T value, ICacheSerializer<T> serializer, CancellationToken cancellationToken)
     {
         try
         {
