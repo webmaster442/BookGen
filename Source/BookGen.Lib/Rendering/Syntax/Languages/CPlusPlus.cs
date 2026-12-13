@@ -1,4 +1,9 @@
-﻿namespace BookGen.Lib.Rendering.Syntax.Languages;
+﻿//-----------------------------------------------------------------------------
+// (c) 2019-2026 Ruzsinszki Gábor
+// This code is licensed under MIT license (see LICENSE for details)
+//-----------------------------------------------------------------------------
+
+namespace BookGen.Lib.Rendering.Syntax.Languages;
 
 internal sealed class CPlusPlus : C
 {
@@ -30,13 +35,8 @@ internal sealed class CPlusPlus : C
 
     public CPlusPlus()
     {
-        LanguageIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-        {
-            "cpp", "c++", "cc", "cxx", "hpp", "h++", "hh", "hxx"
-        };
+        LanguageId = "cpp";
     }
-
-    public override IReadOnlySet<string> LanguageIds { get; }
 
     public override IEnumerable<Token> Tokenize(ReadOnlySpan<char> source)
     {

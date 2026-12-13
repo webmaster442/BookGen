@@ -1,24 +1,33 @@
-﻿using System.Text;
+﻿//-----------------------------------------------------------------------------
+// (c) 2019-2026 Ruzsinszki Gábor
+// This code is licensed under MIT license (see LICENSE for details)
+//-----------------------------------------------------------------------------
+
+using System.Text;
 
 namespace BookGen.Lib.Rendering.Syntax;
 
 public sealed class SyntaxHighlighter
 {
-    private readonly List<ILanguageDefinition> _languageDefinitions;
+    private readonly Dictionary<string, ILanguageDefinition> _languageDefinitions;
     private readonly ITokenRenderer _tokenRenderer;
     private readonly StringBuilder _buffer;
 
     public SyntaxHighlighter(ITokenRenderer tokenRenderer)
     {
         _buffer = new StringBuilder(8192);
-        _languageDefinitions =
-        [
-            new Languages.C(),
-            new Languages.CPlusPlus(),
-            new Languages.Powershell()
-        ];
+        _languageDefinitions = new Dictionary<string, ILanguageDefinition>(StringComparer.OrdinalIgnoreCase);
+        RegisterLanguageDefinition(new Languages.C());
+        RegisterLanguageDefinition(new Languages.CPlusPlus());
+        RegisterLanguageDefinition(new Languages.Powershell());
         _tokenRenderer = tokenRenderer;
     }
+
+    private void RegisterLanguageDefinition(ILanguageDefinition languageDefinition)
+        => _languageDefinitions.Add(languageDefinition.LanguageId, languageDefinition);
+
+    public bool CanHighlight(string languageId)
+        => _languageDefinitions.ContainsKey(languageId);
 
     public string Highlight(string source, string languageId)
     {
@@ -27,7 +36,7 @@ public sealed class SyntaxHighlighter
             return string.Empty;
         }
 
-        ILanguageDefinition? languageDefinition = _languageDefinitions.FirstOrDefault(ld => ld.LanguageIds.Contains(languageId));
+        _languageDefinitions.TryGetValue(languageId, out ILanguageDefinition? languageDefinition);
 
         _tokenRenderer.Begin(_buffer);
 

@@ -1,16 +1,18 @@
-﻿namespace BookGen.Lib.Rendering.Syntax.Languages;
+﻿//-----------------------------------------------------------------------------
+// (c) 2019-2026 Ruzsinszki Gábor
+// This code is licensed under MIT license (see LICENSE for details)
+//-----------------------------------------------------------------------------
+
+namespace BookGen.Lib.Rendering.Syntax.Languages;
 
 internal class C : ILanguageDefinition
 {
     public C()
     {
-        LanguageIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-        {
-            "c", "h"
-        };
+        LanguageId = "c";
     }
 
-    public virtual IReadOnlySet<string> LanguageIds { get; }
+    public string LanguageId { get; protected set; }
 
     protected static readonly HashSet<string> CKeywords = new(StringComparer.Ordinal)
     {

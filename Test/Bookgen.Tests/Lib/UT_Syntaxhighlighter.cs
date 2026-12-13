@@ -1,4 +1,9 @@
-﻿using System.Reflection;
+﻿//-----------------------------------------------------------------------------
+// (c) 2019-2026 Ruzsinszki Gábor
+// This code is licensed under MIT license (see LICENSE for details)
+//-----------------------------------------------------------------------------
+
+using System.Reflection;
 using System.Text;
 
 using AngleSharp.Text;
@@ -12,7 +17,7 @@ public class UT_Syntaxhighlighter
 {
     [TestCase("c")]
     [TestCase("cpp")]
-    [TestCase("pwsh")]
+    [TestCase("powershell")]
     public void Highlight(string language)
     {
         var input = ReadFile($"{language}.txt").ReplaceLineEndings("\r\n");
