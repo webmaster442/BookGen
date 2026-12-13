@@ -27,8 +27,8 @@ public sealed class SyntaxHighlighter
     private void RegisterLanguageDefinition(ILanguageDefinition languageDefinition)
         => _languageDefinitions.Add(languageDefinition.LanguageId, languageDefinition);
 
-    public bool CanHighlight(string languageId)
-        => _languageDefinitions.ContainsKey(languageId);
+    public IEnumerable<string> KnownLanguageIds
+        => _languageDefinitions.Keys;
 
     public string Highlight(string source, string languageId)
     {
@@ -39,7 +39,7 @@ public sealed class SyntaxHighlighter
 
         _languageDefinitions.TryGetValue(languageId, out ILanguageDefinition? languageDefinition);
 
-        _tokenRenderer.Begin(_buffer);
+        _tokenRenderer.Begin(_buffer, languageId);
 
         if (languageDefinition is null)
         {

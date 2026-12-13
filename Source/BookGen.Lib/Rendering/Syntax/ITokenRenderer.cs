@@ -9,7 +9,7 @@ namespace BookGen.Lib.Rendering.Syntax;
 
 public interface ITokenRenderer
 {
-    void Begin(StringBuilder buffer);
+    void Begin(StringBuilder buffer, string languageId);
     string End();
     void Render(Token token);
 }

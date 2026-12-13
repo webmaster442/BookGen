@@ -10,9 +10,9 @@ namespace BookGen.Lib.Rendering.Syntax;
 
 internal class HtmlClassesRenderer : ITokenRenderer
 {
-    private StringBuilder? _buffer;
+    protected StringBuilder? _buffer;
 
-    public void Begin(StringBuilder buffer)
+    public virtual void Begin(StringBuilder buffer, string languageId)
     {
         ArgumentNullException.ThrowIfNull(buffer);
 
@@ -56,7 +56,7 @@ internal class HtmlClassesRenderer : ITokenRenderer
         }
     }
 
-    private static string GetClass(TokenType type)
+    protected virtual string GetClass(TokenType type)
     {
         return type switch
         {

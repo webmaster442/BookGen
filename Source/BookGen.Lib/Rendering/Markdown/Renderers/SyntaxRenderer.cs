@@ -54,6 +54,7 @@ internal sealed class SyntaxRenderer : HtmlObjectRenderer<CodeBlock>, IDisposabl
                 "xeora", "xojo", "xquery", "yaml", "xml"
             };
         _plugins = new Dictionary<string, SyntaxRendererPlugin>();
+        RegisterPlugin(new BookGenSyntaxRenderer());
         RegisterPlugin(new TerminalRenderPlugin());
         RegisterPlugin(new NomnomlRenderPlugin(_renderInterop));
         RegisterPlugin(new LatexRenderPlugin(_renderInterop));
@@ -97,8 +98,24 @@ internal sealed class SyntaxRenderer : HtmlObjectRenderer<CodeBlock>, IDisposabl
 
         if (_plugins.TryGetValue(languageMoniker, out SyntaxRendererPlugin? plugin))
         {
-            renderer.Write(plugin.Render(code, languageMoniker));
-            return;
+            if (plugin.IsPreRenderSwitchAware)
+            {
+                if (_renderInterop.PreRenderCode)
+                {
+                    renderer.Write(plugin.Render(code, languageMoniker));
+                    return;
+                }
+                else
+                {
+                    renderer.Write(RenderWithPrism(code, languageMoniker));
+                    return;
+                }
+            }
+            else
+            {
+                renderer.Write(plugin.Render(code, languageMoniker));
+                return;
+            }
         }
 
         renderer.Write(RenderWithPrism(code, languageMoniker));

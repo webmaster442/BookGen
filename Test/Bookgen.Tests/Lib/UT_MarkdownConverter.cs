@@ -201,9 +201,9 @@ internal class UT_MarkdownConverter
         using var sut = new MarkdownConverter(settings);
 
         string expected = """
-            <pre><code class="language-csharp"><span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Foo</span><span class="token punctuation">(</span><span class="token class-name">Action<span class="token punctuation">&lt;</span><span class="token keyword">string</span><span class="token punctuation">></span></span> callback<span class="token punctuation">)</span>
-                <span class="token operator">=></span> callback<span class="token punctuation">.</span><span class="token function">Invoke</span><span class="token punctuation">(</span><span class="token string">"const"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-            </code></pre>
+            <pre><code class="language-csharp"><span class="token keyword">public</span> <span class="token class-name">void</span> <span class="token variable">Foo</span><span class="token punctuation">(</span><span class="token variable">Action</span><span class="token operator">&lt;</span><span class="token class-name">string</span><span class="token operator">&gt;</span> <span class="token variable">callback</span><span class="token punctuation">)</span>
+                <span class="token operator">=&gt;</span> <span class="token variable">callback</span><span class="token operator">.</span><span class="token variable">Invoke</span><span class="token punctuation">(</span><span class="token string">&quot;const&quot;</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code>
+            </pre>
             
             """;
 
