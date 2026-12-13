@@ -139,9 +139,10 @@ internal sealed class Powershell : ILanguageDefinition
                 var quote = source[pos + 1];
                 var start = pos;
                 pos += 2;
-                while (pos < source.Length - 1)
+                while (pos < source.Length)
                 {
-                    if (source[pos] == quote && source[pos + 1] == '@')
+                    if ((source[pos - 1] == '\n' || source[pos - 1] == '\r') &&
+                        source[pos] == quote && pos + 1 < source.Length && source[pos + 1] == '@')
                     {
                         pos += 2;
                         break;
@@ -260,7 +261,8 @@ internal sealed class Powershell : ILanguageDefinition
             {
                 var start = pos;
                 pos++;
-                while (pos < source.Length && IsOperatorPart(source[pos]))
+                while (pos < source.Length && IsOperatorPart(source[pos]) &&
+                    !(source[pos] == '<' && pos + 1 < source.Length && source[pos + 1] == '#'))
                 {
                     pos++;
                 }

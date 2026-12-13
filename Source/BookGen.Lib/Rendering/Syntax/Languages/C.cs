@@ -178,12 +178,12 @@ internal class C : ILanguageDefinition
             }
 
             // Numbers
-            if (char.IsDigit(ch))
+            if (char.IsDigit(ch) || (ch == '.' && pos + 1 < source.Length && char.IsDigit(source[pos + 1])))
             {
                 var start = pos;
                 var isHex = false;
-                var isOctal = false;
                 var isBinary = false;
+                var isExponent = false;
 
                 if (ch == '0' && pos + 1 < source.Length)
                 {
@@ -197,18 +197,21 @@ internal class C : ILanguageDefinition
                         isBinary = true;
                         pos += 2;
                     }
-                    else if (char.IsDigit(source[pos + 1]))
-                    {
-                        isOctal = true;
-                        pos++;
                     }
-                }
 
-                while (pos < source.Length)
-                {
-                    var current = source[pos];
+                    while (pos < source.Length)
+                    {
+                        var current = source[pos];
 
-                    if (isBinary)
+                        if (current == '\'' && pos > start && pos + 1 < source.Length &&
+                            IsNumberDigit(source[pos - 1], isHex && !isExponent, isBinary) &&
+                            IsNumberDigit(source[pos + 1], isHex && !isExponent, isBinary))
+                        {
+                            pos++;
+                            continue;
+                        }
+
+                        if (isBinary)
                     {
                         if (current == '0' || current == '1')
                         {
@@ -222,20 +225,22 @@ internal class C : ILanguageDefinition
                         continue;
                     }
 
-                    if (isHex && IsHexDigit(current))
+                    if (isHex && !isExponent && IsHexDigit(current))
                     {
                         pos++;
                         continue;
                     }
 
-                    if (!isHex && !isBinary && !isOctal && current == '.')
+                    if (!isBinary && !isExponent && current == '.')
                     {
                         pos++;
                         continue;
                     }
 
-                    if (!isHex && !isBinary && !isOctal && (current == 'e' || current == 'E'))
+                    if (!isBinary && !isExponent &&
+                        (isHex ? current == 'p' || current == 'P' : current == 'e' || current == 'E'))
                     {
+                        isExponent = true;
                         pos++;
                         if (pos < source.Length && (source[pos] == '+' || source[pos] == '-'))
                             pos++;
@@ -285,8 +290,13 @@ internal class C : ILanguageDefinition
                 var start = pos;
                 pos++;
                 // Multi-character operators
-                while (pos < source.Length && IsOperatorPart(source[pos]))
+                while (pos < source.Length && IsOperatorPart(source[pos]) &&
+                    !(source[pos] == '.' && pos + 1 < source.Length && char.IsDigit(source[pos + 1])) &&
+                    !IsCommentStart(source, pos))
+                {
                     pos++;
+                }
+
                 tokens.Add(new Token(TokenType.Operator, source.Slice(start, pos - start).ToString()));
                 continue;
             }
@@ -323,6 +333,10 @@ internal class C : ILanguageDefinition
         ch == '+' || ch == '-' || ch == '=' || ch == '&' || ch == '|' ||
         ch == '<' || ch == '>' || ch == '?' || ch == '!' || ch == '*' ||
         ch == '/' || ch == '%' || ch == '.' || ch == ':' || ch == '^' || ch == '~';
+
+    protected static bool IsCommentStart(ReadOnlySpan<char> source, int pos) =>
+        source[pos] == '/' && pos + 1 < source.Length &&
+        (source[pos + 1] == '/' || source[pos + 1] == '*');
 
     protected static bool IsPunctuation(char ch) =>
         ch == '{' || ch == '}' || ch == '(' || ch == ')' || ch == '[' || ch == ']' ||
@@ -404,6 +418,9 @@ internal class C : ILanguageDefinition
         end = source.Length;
         return true;
     }
+
+    private static bool IsNumberDigit(char ch, bool isHex, bool isBinary) =>
+        isBinary ? ch == '0' || ch == '1' : isHex ? IsHexDigit(ch) : char.IsDigit(ch);
 
     protected static bool IsHexDigit(char ch) =>
         char.IsDigit(ch) || (ch >= 'a' && ch <= 'f') || (ch >= 'A' && ch <= 'F');

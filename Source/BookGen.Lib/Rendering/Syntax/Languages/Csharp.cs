@@ -7,7 +7,6 @@ namespace BookGen.Lib.Rendering.Syntax.Languages;
 
 internal class Csharp : C
 {
-
     private static readonly HashSet<string> Keywords = new(StringComparer.Ordinal)
     {
         "abstract", "as", "base", "break", "case", "catch",
@@ -88,7 +87,30 @@ internal class Csharp : C
                 continue;
             }
 
-            // String literals (basic - handles "" but not verbatim or interpolated yet)
+            // Verbatim strings use doubled quotes rather than backslash escapes.
+            if (ch == '@' && pos + 1 < source.Length && source[pos + 1] == '"')
+            {
+                var start = pos;
+                pos += 2;
+                while (pos < source.Length)
+                {
+                    if (source[pos] == '"')
+                    {
+                        pos++;
+                        if (pos < source.Length && source[pos] == '"')
+                        {
+                            pos++;
+                            continue;
+                        }
+                        break;
+                    }
+                    pos++;
+                }
+                tokens.Add(new Token(TokenType.String, source[start..pos].ToString()));
+                continue;
+            }
+
+            // String literals
             if (ch == '"')
             {
                 var start = pos;
@@ -184,8 +206,11 @@ internal class Csharp : C
                 var start = pos;
                 pos++;
                 // Check for multi-char operators
-                while (pos < source.Length && IsOperatorPart(source[pos]))
+                while (pos < source.Length && IsOperatorPart(source[pos]) && !IsCommentStart(source, pos))
+                {
                     pos++;
+                }
+
                 tokens.Add(new Token(TokenType.Operator, source.Slice(start, pos - start).ToString()));
                 continue;
             }

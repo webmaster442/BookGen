@@ -44,7 +44,7 @@ internal sealed class CPlusPlus : C
 
         for (var i = 0; i < tokens.Count; i++)
         {
-            var token = tokens[i];
+            Token token = tokens[i];
 
             if (token.TokenType == TokenType.Identifier)
             {
