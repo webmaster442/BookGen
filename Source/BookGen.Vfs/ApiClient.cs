@@ -40,7 +40,7 @@ public sealed class ApiClient : IApiClient
     {
         ObjectDisposedException.ThrowIf(_disposed, nameof(ApiClient));
 
-        options ??= JsonOptions.SerializerOptions;
+        options ??= JsonOptions.Default;
 
         using HttpResponseMessage? response = await _client.GetAsync(url);
 

@@ -46,7 +46,7 @@ internal sealed class DynamicDocumentGenerator : IDynamicDocumentGenerator
 
     public string GenerateSchemasDocument()
     {
-        JsonSerializerOptions options = JsonOptions.SerializerOptions;
+        JsonSerializerOptions options = JsonOptions.Default;
         JsonSchemaExporterOptions exporterOptions = JsonOptions.ExporterOptions;
 
         MarkdownBuilder markdownBuilder = new();

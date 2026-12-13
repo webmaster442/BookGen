@@ -80,6 +80,6 @@ internal sealed class JsonMerger
         throw new InvalidOperationException("Merging resulted in invalid object");
     }
 
-    public T? Deserialize<T>(JsonSerializerContext jsonSerializerContext)
-        => JsonSerializer.Deserialize<T>(_baseObject, JsonOptions.Create(jsonSerializerContext));
+    public T? Deserialize<T>()
+        => _baseObject.Deserialize<T>(JsonOptions.Default);
 }
