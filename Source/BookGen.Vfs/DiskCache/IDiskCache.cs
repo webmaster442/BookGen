@@ -8,6 +8,6 @@ namespace BookGen.Vfs.DiskCache;
 public interface IDiskCache
 {
     bool ClearCache();
-    Task<bool> StoreAsync<T>(CacheKey key, T value, ICacheSerializer<T> serializer, CancellationToken cancellationToken);
+    Task StoreAsync<T>(CacheKey key, T value, ICacheSerializer<T> serializer, CancellationToken cancellationToken);
     Task<T?> RetrieveAsync<T>(CacheKey key, ICacheSerializer<T> serializer, CancellationToken cancellationToken);
 }

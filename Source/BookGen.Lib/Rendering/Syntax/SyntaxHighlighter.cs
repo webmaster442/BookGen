@@ -54,7 +54,7 @@ public sealed class SyntaxHighlighter
         else
         {
             IEnumerable<Token> tokens = languageDefinition.Tokenize(source.AsSpan());
-            foreach (var token in tokens)
+            foreach (Token token in tokens)
             {
                 _tokenRenderer.Render(token);
             }

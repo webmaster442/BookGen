@@ -7,6 +7,6 @@ namespace BookGen.Vfs.DiskCache;
 
 public interface ICacheSerializer<T>
 {
-    Task SerializeAsync(T value, Stream target);
-    Task<T> DeserializeAsync(Stream source);
+    Task SerializeAsync(T value, Stream target, CancellationToken cancellationToken);
+    Task<T> DeserializeAsync(Stream source, CancellationToken cancellationToken);
 }

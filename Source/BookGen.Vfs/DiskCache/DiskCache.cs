@@ -24,7 +24,13 @@ public sealed class DiskCache : IDiskCache
 
     public bool ClearCache()
     {
-        IEnumerable<string> zipFiles = _fileSystem.GetFiles(_fileSystem.Scope, "*.zip", false);
+        string cacheRoot = string.IsNullOrEmpty(_fileSystem.Scope) ? "." : _fileSystem.Scope;
+
+        if (!_fileSystem.DirectoryExists(cacheRoot))
+            return true;
+
+        IEnumerable<string> zipFiles = _fileSystem.GetFiles(cacheRoot, "*.zip", false);
+
         foreach (string zipFile in zipFiles)
         {
             _fileSystem.Delete(zipFile);
@@ -34,66 +40,47 @@ public sealed class DiskCache : IDiskCache
 
     public async Task<T?> RetrieveAsync<T>(CacheKey key, ICacheSerializer<T> serializer, CancellationToken cancellationToken)
     {
-        try
-        {
-            (string zipName, string entryName) = KeyToFilePath(key);
-            if (!_fileSystem.FileExists(zipName))
-            {
-                return default;
-            }
-
-            using (Stream readStream = _fileSystem.OpenReadStream(zipName))
-            {
-                using (ZipArchive archive = new ZipArchive(readStream, ZipArchiveMode.Read, leaveOpen: true))
-                {
-                    ZipArchiveEntry? entry = archive.GetEntry(entryName);
-
-                    if (entry == null)
-                    {
-                        return default;
-                    }
-
-                    using (Stream entryStream = entry.Open())
-                    {
-                        return await serializer.DeserializeAsync(entryStream);
-                    }
-                }
-            }
-        }
-        catch
+        (string zipName, string entryName) = KeyToFilePath(key);
+        if (!_fileSystem.FileExists(zipName))
         {
             return default;
         }
-    }
 
-    public async Task<bool> StoreAsync<T>(CacheKey key, T value, ICacheSerializer<T> serializer, CancellationToken cancellationToken)
-    {
-        try
+        using (Stream readStream = _fileSystem.OpenReadStream(zipName))
         {
-            (string zipName, string entryName) = KeyToFilePath(key);
-            if (!_fileSystem.FileExists(zipName))
+            using (ZipArchive archive = new ZipArchive(readStream, ZipArchiveMode.Read, leaveOpen: true))
             {
-                return default;
-            }
+                ZipArchiveEntry? entry = archive.GetEntry(entryName);
 
-            using (Stream writeStream = _fileSystem.OpenStream(zipName, FileMode.OpenOrCreate))
-            {
-                using (ZipArchive archive = new ZipArchive(writeStream, ZipArchiveMode.Update, leaveOpen: true))
+                if (entry == null)
                 {
-                    ZipArchiveEntry? entry = archive.GetEntry(entryName);
-                    entry?.Delete();
-                    entry = archive.CreateEntry(entryName);
-                    using (Stream entryStream = entry.Open())
-                    {
-                        await serializer.SerializeAsync(value, entryStream);
-                    }
+                    return default;
+                }
+
+                using (Stream entryStream = entry.Open())
+                {
+                    return await serializer.DeserializeAsync(entryStream, cancellationToken);
                 }
             }
-            return true;
         }
-        catch
+    }
+
+    public async Task StoreAsync<T>(CacheKey key, T value, ICacheSerializer<T> serializer, CancellationToken cancellationToken)
+    {
+        (string zipName, string entryName) = KeyToFilePath(key);
+
+        using (Stream writeStream = _fileSystem.OpenStream(zipName, FileMode.OpenOrCreate))
         {
-            return false;
+            using (ZipArchive archive = new ZipArchive(writeStream, ZipArchiveMode.Update, leaveOpen: true))
+            {
+                ZipArchiveEntry? entry = archive.GetEntry(entryName);
+                entry?.Delete();
+                entry = archive.CreateEntry(entryName);
+                using (Stream entryStream = entry.Open())
+                {
+                    await serializer.SerializeAsync(value, entryStream, cancellationToken);
+                }
+            }
         }
     }
 }
