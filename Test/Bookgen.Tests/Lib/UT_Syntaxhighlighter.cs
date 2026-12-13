@@ -17,6 +17,7 @@ public class UT_Syntaxhighlighter
 {
     [TestCase("c")]
     [TestCase("cpp")]
+    [TestCase("csharp")]
     [TestCase("powershell")]
     public void Highlight(string language)
     {

@@ -1,0 +1,121 @@
+#nullable enable
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+
+namespace SyntaxHighlighting;
+
+// A compact sample intended to exercise C# syntax highlighting.
+[Flags]
+public enum Permission
+{
+    None = 0,
+    Read = 1,
+    Write = 2,
+    ReadWrite = Read | Write
+}
+
+public closed record class Sensor;
+
+public sealed record class Temperature(double Celsius) : Sensor;
+
+public sealed record class Humidity(double Percent) : Sensor;
+
+public record class Cat(string Name);
+
+public record class Dog(string Name, string Breed);
+
+public record class Bird(string Name);
+
+public union Pet(Cat, Dog, Bird);
+
+public sealed record Person(int Id, string Name, bool IsActive = true);
+
+public interface IRepository<T>
+{
+    T? Find(int id);
+}
+
+public sealed class Directory : IRepository<Person>
+{
+    private readonly List<Person> _people = new()
+    {
+        new Person(1, "Ada Lovelace"),
+        new Person(2, "Grace Hopper", false)
+    };
+
+    public Person? Find(int id) =>
+        _people.FirstOrDefault(person => person.Id == id);
+
+    public async Task<string> DescribeAsync(
+        int id,
+        CancellationToken cancellationToken = default)
+    {
+        await Task.Yield();
+        cancellationToken.ThrowIfCancellationRequested();
+
+        Person? person = Find(id);
+        if (person is null)
+            return "No person found.\n";
+
+        return string.Format("{0}: {1}", person.Id, person.Name);
+    }
+
+    public IEnumerable<string> ActiveNames() =>
+        from person in _people
+        where person.IsActive
+        orderby person.Name ascending
+        select person.Name;
+
+    public static void Main()
+    {
+        const decimal threshold = 1_000.50m;
+        char initial = 'A';
+        double ratio = 3.14;
+        bool enabled = true;
+        int count = 0;
+
+        var directory = new Directory();
+        foreach (string name in directory.ActiveNames())
+        {
+            Console.WriteLine("{0}: {1}", initial, name);
+            count++;
+        }
+
+        Permission access = Permission.Read | Permission.Write;
+        switch (access)
+        {
+            case Permission.ReadWrite when enabled:
+                Console.WriteLine("Read and write are enabled.");
+                break;
+            case Permission.None:
+                Console.WriteLine("No access.");
+                break;
+            default:
+                Console.WriteLine("Other access.");
+                break;
+        }
+
+        try
+        {
+            if (count > 0 && ratio >= 1.0)
+                Console.WriteLine(threshold);
+        }
+        catch (InvalidOperationException exception)
+        {
+            Console.Error.WriteLine(exception.Message);
+            throw;
+        }
+        finally
+        {
+            Console.WriteLine("Finished.");
+        }
+    }
+}
+
+#if DEBUG
+// Preprocessor directives are highlighted separately.
+#pragma warning disable CS0168
+#endif

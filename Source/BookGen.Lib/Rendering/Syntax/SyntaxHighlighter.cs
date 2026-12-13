@@ -19,6 +19,7 @@ public sealed class SyntaxHighlighter
         _languageDefinitions = new Dictionary<string, ILanguageDefinition>(StringComparer.OrdinalIgnoreCase);
         RegisterLanguageDefinition(new Languages.C());
         RegisterLanguageDefinition(new Languages.CPlusPlus());
+        RegisterLanguageDefinition(new Languages.Csharp());
         RegisterLanguageDefinition(new Languages.Powershell());
         _tokenRenderer = tokenRenderer;
     }
