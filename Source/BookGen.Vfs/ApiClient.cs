@@ -82,4 +82,18 @@ public sealed class ApiClient : IApiClient
 
         throw CreateExceptionBasedOnStatusCode(response, url);
     }
+
+    public async Task<string> DownloadStringAsync(Uri url, CancellationToken cancellationToken)
+    {
+        ObjectDisposedException.ThrowIf(_disposed, nameof(ApiClient));
+
+        using HttpResponseMessage? response = await _client.GetAsync(url);
+
+        if (response.IsSuccessStatusCode)
+        {
+            return await response.Content.ReadAsStringAsync(cancellationToken);
+        }
+
+        throw CreateExceptionBasedOnStatusCode(response, url);
+    }
 }

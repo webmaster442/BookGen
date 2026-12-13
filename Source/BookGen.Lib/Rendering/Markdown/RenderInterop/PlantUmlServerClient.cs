@@ -8,6 +8,8 @@ using System.Diagnostics.CodeAnalysis;
 using System.IO.Compression;
 using System.Text;
 
+using BookGen.Vfs;
+
 namespace BookGen.Lib.Rendering.Markdown.RenderInterop;
 
 internal sealed class PlantUmlServerClient
@@ -15,9 +17,11 @@ internal sealed class PlantUmlServerClient
     private const string Alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_";
     private readonly UTF8Encoding _withoutBom;
     private const int MaxLength = 2048;
+    private readonly IApiClient _apiClient;
 
-    public PlantUmlServerClient()
+    public PlantUmlServerClient(IApiClient apiClient)
     {
+        _apiClient = apiClient;
         _withoutBom = new UTF8Encoding(false);
     }
 
@@ -70,14 +74,11 @@ internal sealed class PlantUmlServerClient
         return result.ToString();
     }
 
-    private static bool TryGetWebRequestResult(string url, out string? svg)
+    private bool TryGetWebRequestResult(string url, out string? svg)
     {
         try
         {
-            using var client = new HttpClient();
-            HttpResponseMessage response = client.GetAsync($"https://www.plantuml.com/plantuml/svg/{url}").GetAwaiter().GetResult();
-            response.EnsureSuccessStatusCode();
-            svg = response.Content.ReadAsStringAsync().GetAwaiter().GetResult();
+            svg = _apiClient.DownloadStringAsync(new Uri($"https://www.plantuml.com/plantuml/svg/{url}"), CancellationToken.None).GetAwaiter().GetResult();
             return true;
         }
         catch (Exception)
