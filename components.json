@@ -1,0 +1,79 @@
+{
+  "$schema": "components.schema.json",
+  "platformDependent": [
+    {
+      "name": "ratex",
+      "assetData": [
+        {
+          "url": "https://github.com/erweixin/RaTeX/releases/download/v0.1.16/ratex-cli-v0.1.16-x86_64-pc-windows-msvc.zip",
+          "platform": "windowsX64",
+          "checksum": "30c6f9374da978af7f6e361b4dbf1d722526e7098d7617c89dd793357dd68340",
+          "action": {
+            "type": "extract",
+            "what": "render-svg.exe",
+            "where": "./Assets/tools/ratex-svg.exe"
+          }
+        },
+        {
+          "url": "https://github.com/erweixin/RaTeX/releases/download/v0.1.16/ratex-cli-v0.1.16-x86_64-unknown-linux-musl.tar.gz",
+          "platform": "linuxX64",
+          "checksum": "5eac31a091068f51dfafba64ebb1758b2c118c5e6066c0534cbd07775872fa85",
+          "action": {
+            "type": "extract",
+            "what": "render-svg",
+            "where": "./Assets/tools/ratex-svg"
+          }
+        }
+      ]
+    },
+    {
+      "name": "mermaid-rs",
+      "assetData": [
+        {
+          "url": "https://github.com/1jehuang/mermaid-rs-renderer/releases/download/v0.3.1/mmdr-x86_64-pc-windows-msvc.zip",
+          "platform": "windowsX64",
+          "checksum": "11df20c6a2b22c6dad95a8f0176c5530d4dc9de36ef289653ee9fea13027b14c",
+          "action": {
+            "type": "extract",
+            "what": "mmdr.exe",
+            "where": "./Assets/tools/mmdr.exe"
+          }
+        },
+        {
+          "url": "https://github.com/1jehuang/mermaid-rs-renderer/releases/download/v0.3.1/mmdr-x86_64-unknown-linux-gnu.tar.gz",
+          "platform": "linuxX64",
+          "checksum": "e1da47b758769bff21b82a480fad640a3b893a90fc0dc321551486f8b50c7200",
+          "action": {
+            "type": "extract",
+            "what": "mmdr",
+            "where": "./Assets/tools/mmdr"
+          }
+        }
+      ]
+    }
+  ],
+  "platformIndependent": [
+    {
+      "action": "download",
+      "targetFolder": "./Assets/dictionaries",
+      "urls": [
+        "https://github.com/LibreOffice/dictionaries/blob/master/en/en_GB.aff",
+        "https://github.com/LibreOffice/dictionaries/blob/master/en/en_GB.dic",
+        "https://github.com/LibreOffice/dictionaries/blob/master/en/en_US.aff",
+        "https://github.com/LibreOffice/dictionaries/blob/master/en/en_US.dic",
+        "https://github.com/LibreOffice/dictionaries/blob/master/hu_HU/hu_HU.aff",
+        "https://github.com/LibreOffice/dictionaries/blob/master/hu_HU/hu_HU.dic",
+        "https://github.com/LibreOffice/dictionaries/blob/master/hr_HR/hr_HR.aff",
+        "https://github.com/LibreOffice/dictionaries/blob/master/hr_HR/hr_HR.dic",
+        "https://github.com/LibreOffice/dictionaries/blob/master/it_IT/it_IT.aff",
+        "https://github.com/LibreOffice/dictionaries/blob/master/it_IT/it_IT.dic",
+        "https://github.com/LibreOffice/dictionaries/blob/master/nl_NL/nl_NL.aff",
+        "https://github.com/LibreOffice/dictionaries/blob/master/nl_NL/nl_NL.dic",
+        "https://github.com/LibreOffice/dictionaries/blob/master/de/de_DE_frami.aff",
+        "https://github.com/LibreOffice/dictionaries/blob/master/de/de_DE_frami.dic",
+        "https://github.com/LibreOffice/dictionaries/blob/master/es/es_ES.aff",
+        "https://github.com/LibreOffice/dictionaries/blob/master/es/es_ES.dic"
+      ]
+    }
+  ]
+}

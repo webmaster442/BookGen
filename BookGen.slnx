@@ -12,8 +12,6 @@
     <File Path=".gitattributes" />
     <File Path=".gitignore" />
     <File Path="Directory.Packages.props" />
-    <File Path="download-assets-pipeline.sh" />
-    <File Path="download-assets.ps1" />
     <File Path="getting-started.md" />
   </Folder>
   <Folder Name="/Pipelines/">
@@ -28,6 +26,9 @@
   </Folder>
   <Folder Name="/Tests/" Id="02ea681e-c7d8-13c7-8484-4ac65e1b71e8">
     <Project Path="Test/Bookgen.Tests/Bookgen.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Tools/">
+    <Project Path="Tools/DownloadAssets/DownloadAssets.csproj" />
   </Folder>
   <Project Path="Source/BookGen.Api/BookGen.Api.csproj" />
   <Project Path="Source/BookGen.Cli/BookGen.Cli.csproj" />

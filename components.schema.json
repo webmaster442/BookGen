@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "components.schema.json",
+  "title": "Components configuration",
+  "properties": {
+    "platformDependent": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 3
+          },
+          "assetData": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "minLength": 3,
+                  "format": "uri"
+                },
+                "platform": {
+                  "type": "string",
+                  "enum": [
+                    "windowsX64",
+                    "linuxX64"
+                  ]
+                },
+                "checksum": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "action": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "extract"
+                      ]
+                    },
+                    "where": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "what": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "where",
+                    "what"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "url",
+                "platform",
+                "checksum",
+                "action"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "required": [
+        "name",
+        "assetData"
+      ]
+    },
+    "platformIndependent": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "download"
+            ]
+          },
+          "targetFolder": {
+            "type": "string",
+            "minLength": 1
+          },
+          "urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "action",
+          "targetFolder",
+          "urls"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
