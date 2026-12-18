@@ -40,7 +40,7 @@ public sealed class ApiClient : IApiClient
     {
         ObjectDisposedException.ThrowIf(_disposed, nameof(ApiClient));
 
-        options ??= JsonOptions.SerializerOptions;
+        options ??= JsonOptions.Default;
 
         using HttpResponseMessage? response = await _client.GetAsync(url);
 
@@ -78,6 +78,20 @@ public sealed class ApiClient : IApiClient
             while (read > 0 && !cancellationToken.IsCancellationRequested);
 
             return;
+        }
+
+        throw CreateExceptionBasedOnStatusCode(response, url);
+    }
+
+    public async Task<string> DownloadStringAsync(Uri url, CancellationToken cancellationToken)
+    {
+        ObjectDisposedException.ThrowIf(_disposed, nameof(ApiClient));
+
+        using HttpResponseMessage? response = await _client.GetAsync(url);
+
+        if (response.IsSuccessStatusCode)
+        {
+            return await response.Content.ReadAsStringAsync(cancellationToken);
         }
 
         throw CreateExceptionBasedOnStatusCode(response, url);

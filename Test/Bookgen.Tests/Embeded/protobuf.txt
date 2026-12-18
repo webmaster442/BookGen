@@ -1,0 +1,79 @@
+﻿// Protocol Buffers syntax-highlighting fixture, using proto2 for legacy features.
+syntax = "proto2";
+
+package bookgen.highlighting;
+
+import "google/protobuf/descriptor.proto";
+import public "google/protobuf/any.proto";
+import weak "google/protobuf/timestamp.proto";
+
+option java_package = 'example.bookgen';
+option java_multiple_files = true;
+option deprecated = false;
+
+/* A block comment can contain message, string, 0x2A, and = without
+   highlighting those contents as separate tokens. */
+
+// Custom options demonstrate extensions, qualified names, and parentheses.
+extend google.protobuf.MessageOptions {
+  optional string description = 50001;
+}
+
+message FeatureExample {
+  option (description) = "Escaped quote: \" and backslash: \\\"";
+
+  // Scalar types and decimal, hexadecimal, floating-point, and exponent literals.
+  optional double double_value = 1 [default = 1.25e+3];
+  optional float float_value = 2 [default = .5];
+  optional int32 int32_value = 3 [default = -42];
+  optional int64 int64_value = 4 [default = 0x2A];
+  optional uint32 uint32_value = 5 [default = 42];
+  optional uint64 uint64_value = 6;
+  optional sint32 sint32_value = 7;
+  optional sint64 sint64_value = 8;
+  optional fixed32 fixed32_value = 9;
+  optional fixed64 fixed64_value = 10;
+  optional sfixed32 sfixed32_value = 11;
+  optional sfixed64 sfixed64_value = 12;
+  optional bool bool_value = 13 [default = true];
+  optional string string_value = 14 [default = 'single-quoted text'];
+  optional bytes bytes_value = 15 [default = "\x41\n"];
+  optional double positive_infinity = 16 [default = inf];
+  optional double negative_infinity = 17 [default = -inf];
+  optional double not_a_number = 18 [default = nan];
+
+  required string name = 19;
+  repeated string tags = 20;
+  map<string, int32> counts = 21;
+
+  oneof result {
+    string text = 22;
+    int32 code = 23;
+  }
+
+  enum State {
+    UNKNOWN = 0;
+    READY = 1;
+    FAILED = 2;
+  }
+  optional State state = 24 [default = READY];
+
+  optional group LegacyDetails = 25 {
+    optional string note = 26;
+  }
+
+  reserved 27, 30 to 32;
+  reserved "old_field", "removed_field";
+  extensions 100 to max;
+}
+
+extend FeatureExample {
+  optional string extra_detail = 100;
+}
+
+service FeatureService {
+  rpc GetFeature(FeatureExample) returns (FeatureExample);
+  rpc WatchFeatures(stream FeatureExample) returns (stream FeatureExample);
+}
+
+// Editions use `edition = "2023";` instead of the proto2 syntax declaration.

@@ -1,0 +1,130 @@
+<link rel="stylesheet" href="default.css">
+<pre>
+<code>
+<span class="preprocessor">#nullable enable
+</span>
+<span class="keyword">using</span> <span class="identifier">System</span><span class="punctuation">;</span>
+<span class="keyword">using</span> <span class="identifier">System</span><span class="operator">.</span><span class="identifier">Collections</span><span class="operator">.</span><span class="identifier">Generic</span><span class="punctuation">;</span>
+<span class="keyword">using</span> <span class="identifier">System</span><span class="operator">.</span><span class="identifier">Linq</span><span class="punctuation">;</span>
+<span class="keyword">using</span> <span class="identifier">System</span><span class="operator">.</span><span class="identifier">Threading</span><span class="punctuation">;</span>
+<span class="keyword">using</span> <span class="identifier">System</span><span class="operator">.</span><span class="identifier">Threading</span><span class="operator">.</span><span class="identifier">Tasks</span><span class="punctuation">;</span>
+
+<span class="keyword">namespace</span> <span class="identifier">SyntaxHighlighting</span><span class="punctuation">;</span>
+
+<span class="comment">// A compact sample intended to exercise C# syntax highlighting.
+</span>
+<span class="punctuation">[</span><span class="identifier">Flags</span><span class="punctuation">]</span>
+<span class="keyword">public</span> <span class="keyword">enum</span> <span class="identifier">Permission</span>
+<span class="punctuation">{</span>
+    <span class="identifier">None</span> <span class="operator">=</span> <span class="number">0</span><span class="punctuation">,</span>
+    <span class="identifier">Read</span> <span class="operator">=</span> <span class="number">1</span><span class="punctuation">,</span>
+    <span class="identifier">Write</span> <span class="operator">=</span> <span class="number">2</span><span class="punctuation">,</span>
+    <span class="identifier">ReadWrite</span> <span class="operator">=</span> <span class="identifier">Read</span> <span class="operator">|</span> <span class="identifier">Write</span>
+<span class="punctuation">}</span>
+
+<span class="keyword">public</span> <span class="keyword">closed</span> <span class="keyword">record</span> <span class="keyword">class</span> <span class="identifier">Sensor</span><span class="punctuation">;</span>
+
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">record</span> <span class="keyword">class</span> <span class="identifier">Temperature</span><span class="punctuation">(</span><span class="type">double</span> <span class="identifier">Celsius</span><span class="punctuation">)</span> <span class="operator">:</span> <span class="identifier">Sensor</span><span class="punctuation">;</span>
+
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">record</span> <span class="keyword">class</span> <span class="identifier">Humidity</span><span class="punctuation">(</span><span class="type">double</span> <span class="identifier">Percent</span><span class="punctuation">)</span> <span class="operator">:</span> <span class="identifier">Sensor</span><span class="punctuation">;</span>
+
+<span class="keyword">public</span> <span class="keyword">record</span> <span class="keyword">class</span> <span class="identifier">Cat</span><span class="punctuation">(</span><span class="type">string</span> <span class="identifier">Name</span><span class="punctuation">)</span><span class="punctuation">;</span>
+
+<span class="keyword">public</span> <span class="keyword">record</span> <span class="keyword">class</span> <span class="identifier">Dog</span><span class="punctuation">(</span><span class="type">string</span> <span class="identifier">Name</span><span class="punctuation">,</span> <span class="type">string</span> <span class="identifier">Breed</span><span class="punctuation">)</span><span class="punctuation">;</span>
+
+<span class="keyword">public</span> <span class="keyword">record</span> <span class="keyword">class</span> <span class="identifier">Bird</span><span class="punctuation">(</span><span class="type">string</span> <span class="identifier">Name</span><span class="punctuation">)</span><span class="punctuation">;</span>
+
+<span class="keyword">public</span> <span class="keyword">union</span> <span class="identifier">Pet</span><span class="punctuation">(</span><span class="identifier">Cat</span><span class="punctuation">,</span> <span class="identifier">Dog</span><span class="punctuation">,</span> <span class="identifier">Bird</span><span class="punctuation">)</span><span class="punctuation">;</span>
+
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">record</span> <span class="identifier">Person</span><span class="punctuation">(</span><span class="type">int</span> <span class="identifier">Id</span><span class="punctuation">,</span> <span class="type">string</span> <span class="identifier">Name</span><span class="punctuation">,</span> <span class="type">bool</span> <span class="identifier">IsActive</span> <span class="operator">=</span> <span class="keyword">true</span><span class="punctuation">)</span><span class="punctuation">;</span>
+
+<span class="keyword">public</span> <span class="keyword">interface</span> <span class="identifier">IRepository</span><span class="operator">&lt;</span><span class="identifier">T</span><span class="operator">&gt;</span>
+<span class="punctuation">{</span>
+    <span class="identifier">T</span><span class="operator">?</span> <span class="identifier">Find</span><span class="punctuation">(</span><span class="type">int</span> <span class="identifier">id</span><span class="punctuation">)</span><span class="punctuation">;</span>
+<span class="punctuation">}</span>
+
+<span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">Directory</span> <span class="operator">:</span> <span class="identifier">IRepository</span><span class="operator">&lt;</span><span class="identifier">Person</span><span class="operator">&gt;</span>
+<span class="punctuation">{</span>
+    <span class="keyword">private</span> <span class="keyword">readonly</span> <span class="identifier">List</span><span class="operator">&lt;</span><span class="identifier">Person</span><span class="operator">&gt;</span> <span class="identifier">_people</span> <span class="operator">=</span> <span class="keyword">new</span><span class="punctuation">(</span><span class="punctuation">)</span>
+    <span class="punctuation">{</span>
+        <span class="keyword">new</span> <span class="identifier">Person</span><span class="punctuation">(</span><span class="number">1</span><span class="punctuation">,</span> <span class="string">&quot;Ada Lovelace&quot;</span><span class="punctuation">)</span><span class="punctuation">,</span>
+        <span class="keyword">new</span> <span class="identifier">Person</span><span class="punctuation">(</span><span class="number">2</span><span class="punctuation">,</span> <span class="string">&quot;Grace Hopper&quot;</span><span class="punctuation">,</span> <span class="keyword">false</span><span class="punctuation">)</span>
+    <span class="punctuation">}</span><span class="punctuation">;</span>
+
+    <span class="keyword">public</span> <span class="identifier">Person</span><span class="operator">?</span> <span class="identifier">Find</span><span class="punctuation">(</span><span class="type">int</span> <span class="identifier">id</span><span class="punctuation">)</span> <span class="operator">=&gt;</span>
+        <span class="identifier">_people</span><span class="operator">.</span><span class="identifier">FirstOrDefault</span><span class="punctuation">(</span><span class="identifier">person</span> <span class="operator">=&gt;</span> <span class="identifier">person</span><span class="operator">.</span><span class="identifier">Id</span> <span class="operator">==</span> <span class="identifier">id</span><span class="punctuation">)</span><span class="punctuation">;</span>
+
+    <span class="keyword">public</span> <span class="keyword">async</span> <span class="identifier">Task</span><span class="operator">&lt;</span><span class="type">string</span><span class="operator">&gt;</span> <span class="identifier">DescribeAsync</span><span class="punctuation">(</span>
+        <span class="type">int</span> <span class="identifier">id</span><span class="punctuation">,</span>
+        <span class="identifier">CancellationToken</span> <span class="identifier">cancellationToken</span> <span class="operator">=</span> <span class="keyword">default</span><span class="punctuation">)</span>
+    <span class="punctuation">{</span>
+        <span class="keyword">await</span> <span class="identifier">Task</span><span class="operator">.</span><span class="identifier">Yield</span><span class="punctuation">(</span><span class="punctuation">)</span><span class="punctuation">;</span>
+        <span class="identifier">cancellationToken</span><span class="operator">.</span><span class="identifier">ThrowIfCancellationRequested</span><span class="punctuation">(</span><span class="punctuation">)</span><span class="punctuation">;</span>
+
+        <span class="identifier">Person</span><span class="operator">?</span> <span class="identifier">person</span> <span class="operator">=</span> <span class="identifier">Find</span><span class="punctuation">(</span><span class="identifier">id</span><span class="punctuation">)</span><span class="punctuation">;</span>
+        <span class="keyword">if</span> <span class="punctuation">(</span><span class="identifier">person</span> <span class="keyword">is</span> <span class="keyword">null</span><span class="punctuation">)</span>
+            <span class="keyword">return</span> <span class="string">&quot;No person found.\n&quot;</span><span class="punctuation">;</span>
+
+        <span class="keyword">return</span> <span class="type">string</span><span class="operator">.</span><span class="identifier">Format</span><span class="punctuation">(</span><span class="string">&quot;{0}: {1}&quot;</span><span class="punctuation">,</span> <span class="identifier">person</span><span class="operator">.</span><span class="identifier">Id</span><span class="punctuation">,</span> <span class="identifier">person</span><span class="operator">.</span><span class="identifier">Name</span><span class="punctuation">)</span><span class="punctuation">;</span>
+    <span class="punctuation">}</span>
+
+    <span class="keyword">public</span> <span class="identifier">IEnumerable</span><span class="operator">&lt;</span><span class="type">string</span><span class="operator">&gt;</span> <span class="identifier">ActiveNames</span><span class="punctuation">(</span><span class="punctuation">)</span> <span class="operator">=&gt;</span>
+        <span class="keyword">from</span> <span class="identifier">person</span> <span class="keyword">in</span> <span class="identifier">_people</span>
+        <span class="keyword">where</span> <span class="identifier">person</span><span class="operator">.</span><span class="identifier">IsActive</span>
+        <span class="keyword">orderby</span> <span class="identifier">person</span><span class="operator">.</span><span class="identifier">Name</span> <span class="keyword">ascending</span>
+        <span class="keyword">select</span> <span class="identifier">person</span><span class="operator">.</span><span class="identifier">Name</span><span class="punctuation">;</span>
+
+    <span class="keyword">public</span> <span class="keyword">static</span> <span class="type">void</span> <span class="identifier">Main</span><span class="punctuation">(</span><span class="punctuation">)</span>
+    <span class="punctuation">{</span>
+        <span class="keyword">const</span> <span class="type">decimal</span> <span class="identifier">threshold</span> <span class="operator">=</span> <span class="number">1</span><span class="identifier">_000</span><span class="operator">.</span><span class="number">50m</span><span class="punctuation">;</span>
+        <span class="type">char</span> <span class="identifier">initial</span> <span class="operator">=</span> <span class="string">&#39;A&#39;</span><span class="punctuation">;</span>
+        <span class="type">double</span> <span class="identifier">ratio</span> <span class="operator">=</span> <span class="number">3.14</span><span class="punctuation">;</span>
+        <span class="type">bool</span> <span class="identifier">enabled</span> <span class="operator">=</span> <span class="keyword">true</span><span class="punctuation">;</span>
+        <span class="type">int</span> <span class="identifier">count</span> <span class="operator">=</span> <span class="number">0</span><span class="punctuation">;</span>
+
+        <span class="keyword">var</span> <span class="identifier">directory</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="identifier">Directory</span><span class="punctuation">(</span><span class="punctuation">)</span><span class="punctuation">;</span>
+        <span class="keyword">foreach</span> <span class="punctuation">(</span><span class="type">string</span> <span class="identifier">name</span> <span class="keyword">in</span> <span class="identifier">directory</span><span class="operator">.</span><span class="identifier">ActiveNames</span><span class="punctuation">(</span><span class="punctuation">)</span><span class="punctuation">)</span>
+        <span class="punctuation">{</span>
+            <span class="identifier">Console</span><span class="operator">.</span><span class="identifier">WriteLine</span><span class="punctuation">(</span><span class="string">&quot;{0}: {1}&quot;</span><span class="punctuation">,</span> <span class="identifier">initial</span><span class="punctuation">,</span> <span class="identifier">name</span><span class="punctuation">)</span><span class="punctuation">;</span>
+            <span class="identifier">count</span><span class="operator">++</span><span class="punctuation">;</span>
+        <span class="punctuation">}</span>
+
+        <span class="identifier">Permission</span> <span class="identifier">access</span> <span class="operator">=</span> <span class="identifier">Permission</span><span class="operator">.</span><span class="identifier">Read</span> <span class="operator">|</span> <span class="identifier">Permission</span><span class="operator">.</span><span class="identifier">Write</span><span class="punctuation">;</span>
+        <span class="keyword">switch</span> <span class="punctuation">(</span><span class="identifier">access</span><span class="punctuation">)</span>
+        <span class="punctuation">{</span>
+            <span class="keyword">case</span> <span class="identifier">Permission</span><span class="operator">.</span><span class="identifier">ReadWrite</span> <span class="keyword">when</span> <span class="identifier">enabled</span><span class="operator">:</span>
+                <span class="identifier">Console</span><span class="operator">.</span><span class="identifier">WriteLine</span><span class="punctuation">(</span><span class="string">&quot;Read and write are enabled.&quot;</span><span class="punctuation">)</span><span class="punctuation">;</span>
+                <span class="keyword">break</span><span class="punctuation">;</span>
+            <span class="keyword">case</span> <span class="identifier">Permission</span><span class="operator">.</span><span class="identifier">None</span><span class="operator">:</span>
+                <span class="identifier">Console</span><span class="operator">.</span><span class="identifier">WriteLine</span><span class="punctuation">(</span><span class="string">&quot;No access.&quot;</span><span class="punctuation">)</span><span class="punctuation">;</span>
+                <span class="keyword">break</span><span class="punctuation">;</span>
+            <span class="keyword">default</span><span class="operator">:</span>
+                <span class="identifier">Console</span><span class="operator">.</span><span class="identifier">WriteLine</span><span class="punctuation">(</span><span class="string">&quot;Other access.&quot;</span><span class="punctuation">)</span><span class="punctuation">;</span>
+                <span class="keyword">break</span><span class="punctuation">;</span>
+        <span class="punctuation">}</span>
+
+        <span class="keyword">try</span>
+        <span class="punctuation">{</span>
+            <span class="keyword">if</span> <span class="punctuation">(</span><span class="identifier">count</span> <span class="operator">&gt;</span> <span class="number">0</span> <span class="operator">&amp;&amp;</span> <span class="identifier">ratio</span> <span class="operator">&gt;=</span> <span class="number">1.0</span><span class="punctuation">)</span>
+                <span class="identifier">Console</span><span class="operator">.</span><span class="identifier">WriteLine</span><span class="punctuation">(</span><span class="identifier">threshold</span><span class="punctuation">)</span><span class="punctuation">;</span>
+        <span class="punctuation">}</span>
+        <span class="keyword">catch</span> <span class="punctuation">(</span><span class="identifier">InvalidOperationException</span> <span class="identifier">exception</span><span class="punctuation">)</span>
+        <span class="punctuation">{</span>
+            <span class="identifier">Console</span><span class="operator">.</span><span class="identifier">Error</span><span class="operator">.</span><span class="identifier">WriteLine</span><span class="punctuation">(</span><span class="identifier">exception</span><span class="operator">.</span><span class="identifier">Message</span><span class="punctuation">)</span><span class="punctuation">;</span>
+            <span class="keyword">throw</span><span class="punctuation">;</span>
+        <span class="punctuation">}</span>
+        <span class="keyword">finally</span>
+        <span class="punctuation">{</span>
+            <span class="identifier">Console</span><span class="operator">.</span><span class="identifier">WriteLine</span><span class="punctuation">(</span><span class="string">&quot;Finished.&quot;</span><span class="punctuation">)</span><span class="punctuation">;</span>
+        <span class="punctuation">}</span>
+    <span class="punctuation">}</span>
+<span class="punctuation">}</span>
+
+<span class="preprocessor">#if DEBUG
+</span>
+<span class="comment">// Preprocessor directives are highlighted separately.
+</span>
+<span class="preprocessor">#pragma warning disable CS0168
+</span>
+<span class="preprocessor">#endif</span></code>
+</pre>

@@ -1,0 +1,40 @@
+pre {
+    font-size: 1.5rem;
+}
+
+.keyword {
+    color: blue
+}
+
+.type {
+    color: teal;
+}
+
+.string {
+    color: orange;
+}
+
+.comment {
+    color: green;
+}
+
+.number {
+    color: darkkhaki;
+}
+
+.operator {
+    color: red;
+}
+
+.punctuation {
+    color: purple;
+}
+
+.identifier {
+    color: teal;
+    font-style: italic;
+}
+
+.preprocessor {
+    color: gray;
+}

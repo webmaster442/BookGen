@@ -74,10 +74,10 @@ public static class Extensions
 
     extension(IReadOnlyFileSystem fs)
     {
-        public async Task<T?> DeserializeAsync<T>(string path, JsonSerializerContext context)
+        public async Task<T?> DeserializeAsync<T>(string path)
         {
             await using Stream stream = fs.OpenReadStream(path);
-            T? result = await JsonSerializer.DeserializeAsync<T>(stream, JsonOptions.Create(context));
+            T? result = await JsonSerializer.DeserializeAsync<T>(stream, JsonOptions.Default);
             return result;
         }
 
@@ -152,19 +152,19 @@ public static class Extensions
 
         public async Task WriteJsonAsync(string path, JsonObject json)
         {
-            await fs.WriteAllTextAsync(path, json.ToJsonString(JsonOptions.SerializerOptions));
+            await fs.WriteAllTextAsync(path, json.ToJsonString(JsonOptions.Default));
         }
 
         public async Task WriteSchema<T>(string path)
         {
-            JsonNode node = JsonOptions.SerializerOptions.GetJsonSchemaAsNode(typeof(T), JsonOptions.ExporterOptions);
-            await fs.WriteAllTextAsync(path, node.ToJsonString(JsonOptions.SerializerOptions));
+            JsonNode node = JsonOptions.Default.GetJsonSchemaAsNode(typeof(T), JsonOptions.ExporterOptions);
+            await fs.WriteAllTextAsync(path, node.ToJsonString(JsonOptions.Default));
         }
 
-        public async Task SerializeAsync<T>(string path, T value, JsonSerializerContext context, bool writeSchema)
+        public async Task SerializeAsync<T>(string path, T value, bool writeSchema)
         {
             await using Stream stream = fs.CreateWriteStream(path);
-            await JsonSerializer.SerializeAsync(stream, value, JsonOptions.Create(context));
+            await JsonSerializer.SerializeAsync(stream, value, JsonOptions.Default);
             if (writeSchema)
             {
                 var newName = Path.ChangeExtension(path, ".schema.json");

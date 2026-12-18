@@ -168,7 +168,7 @@ internal sealed class VsCodeCommand : AsyncCommand<VsCodeCommand.Arguments>
                     "DavidAnson.vscode-markdownlint",
                 }
             };
-            await _writableFileSystem.SerializeAsync(extensionFile, extensions, SerializerContexts.RecommendedExtensionsContext.Default, writeSchema: false);
+            await _writableFileSystem.SerializeAsync(extensionFile, extensions, writeSchema: false);
         }
 
         if (arguments.CreateTasks)
@@ -217,7 +217,7 @@ internal sealed class VsCodeCommand : AsyncCommand<VsCodeCommand.Arguments>
                     OutputDirectory = "Output/Epub"
                 });
 
-            await _writableFileSystem.SerializeAsync(file, taskBuilder.Build(), SerializerContexts.VsCodeTaskContext.Default, writeSchema: false);
+            await _writableFileSystem.SerializeAsync(file, taskBuilder.Build(), writeSchema: false);
         }
 
         return ExitCodes.Success;

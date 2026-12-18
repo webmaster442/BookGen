@@ -39,6 +39,9 @@ public sealed class ReadOnlyWritableFileSystem : ReadOnlyFileSystem, IReadOnlyFi
         // do nothing
     }
 
+    public Stream OpenStream(string path, FileMode mode)
+        => new NullStream();
+
     public void WriteAllText(string path, string content)
     {
         // do nothing

@@ -60,4 +60,23 @@ internal static class Extensions
             return null;
         }
     }
+
+    extension(string str)
+    {
+        public ulong GetCacheKey()
+        {
+            const ulong ofset = 0xcbf29ce484222325;
+            const ulong prime = 0x00000100000001b3;
+
+            ulong hash = ofset;
+
+            foreach (char c in str)
+            {
+                hash ^= c;
+                hash *= prime;
+            }
+
+            return hash;
+        }
+    }
 }

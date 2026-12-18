@@ -9,6 +9,8 @@ namespace BookGen.Lib.Rendering.Markdown.Renderers.SyntaxRenderPlugins;
 
 internal abstract class SyntaxRendererPlugin
 {
+    public virtual bool IsPreRenderSwitchAware => false;
+
     public abstract string[] LanguageMonikers { get; }
 
     public abstract string Render(string code, string parsedLanguageMoniker);
