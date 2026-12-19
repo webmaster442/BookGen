@@ -29,7 +29,7 @@ jobs:
       run: |
         mkdir -p "./Assets/dictionaries"
         touch "./Assets/dictionaries/keep.file"
-        dotnet run --project ./Tools/DownloadAssets/DownloadAssets.csproj
+        dotnet run --project ./Tools/DownloadAssets/DownloadAssets.csproj --matching-platform-only
 
     - name: Restore dependencies
       run: dotnet restore

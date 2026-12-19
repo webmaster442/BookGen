@@ -11,6 +11,8 @@
     <File Path=".editorconfig" />
     <File Path=".gitattributes" />
     <File Path=".gitignore" />
+    <File Path="components.json" />
+    <File Path="components.schema.json" />
     <File Path="Directory.Packages.props" />
     <File Path="getting-started.md" />
   </Folder>

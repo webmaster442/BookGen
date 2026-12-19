@@ -50,6 +50,31 @@
           }
         }
       ]
+    },
+    {
+      "name": "PlantUmlServerClient",
+      "assetData": [
+        {
+          "url": "https://github.com/webmaster442/PlantUmlClient/releases/download/v1.2.0/plantumlclient_windows_x64_v1.2.0.zip",
+          "platform": "windowsX64",
+          "checksum": "8f8287e22b71a7f471921aeaf3decc83997cc2a16684b6111742b0ef067c2b83",
+          "action": {
+            "type": "extract",
+            "what": "PlantUmlClient.exe",
+            "where": "./Assets/tools/PlantUmlClient.exe"
+          }
+        },
+        {
+          "url": "https://github.com/webmaster442/PlantUmlClient/releases/download/v1.2.0/plantumlclient_linux_x64_v1.2.0.tar.gz",
+          "platform": "linuxX64",
+          "checksum": "ed12e4a5e8c75d979bb3d3f33449964d7d1648c022bb456327f7c79560cca082",
+          "action": {
+            "type": "extract",
+            "what": "PlantUmlClient",
+            "where": "./Assets/tools/PlantUmlClient"
+          }
+        }
+      ]
     }
   ],
   "platformIndependent": [
