@@ -8,6 +8,8 @@ using BookGen.Lib.Rendering.Images;
 
 using BookGen.Vfs;
 
+using Microsoft.Extensions.Logging;
+
 namespace BookGen.Lib.Rendering.Markdown.RenderInterop;
 
 public interface IRenderInterop : IDisposable
@@ -20,9 +22,9 @@ public interface IRenderInterop : IDisposable
     string PrismSyntaxHighlight(string code, string language);
     bool PreRenderCode { get; set; }
 
-    public static IRenderInterop CreateForSvg(IAssetSource assetSource, IRenderinteropSettingsResolver programPathResolver)
+    public static IRenderInterop CreateForSvg(IAssetSource assetSource, IRenderinteropSettingsResolver programPathResolver, ILogger logger)
     {
-        return new RenderInterop(assetSource, programPathResolver, new ImageConfig
+        return new RenderInterop(assetSource, programPathResolver, logger, new ImageConfig
         {
             SvgRecode = SvgRecodeOption.Passtrough,
         });

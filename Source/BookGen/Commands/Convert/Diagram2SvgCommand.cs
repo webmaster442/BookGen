@@ -28,6 +28,7 @@ internal sealed class Diagram2SvgCommand : AsyncCommand<Diagram2SvgCommand.Argum
             Unknown,
             Mermaid,
             Nomnoml,
+            Plantuml,
         }
 
         [Switch("i", "input", Required = true)]
@@ -39,7 +40,7 @@ internal sealed class Diagram2SvgCommand : AsyncCommand<Diagram2SvgCommand.Argum
         public string OutputFile { get; set; } = string.Empty;
 
         [Switch("t", "type", Required = true)]
-        [Description("Type of the diagram to render. Can be Mermaid or Nomnoml.")]
+        [Description("Type of the diagram to render. Can be Mermaid, Nomnoml, or Plantuml.")]
         public DiagramType Type { get; set; } = DiagramType.Unknown;
 
         public override ValidationResult Validate(IValidationContext context)
@@ -63,6 +64,8 @@ internal sealed class Diagram2SvgCommand : AsyncCommand<Diagram2SvgCommand.Argum
                     case ".mmd":
                     case ".mermaid":
                     case ".nomnoml":
+                    case ".puml":
+                    case ".plantuml":
                         // Infer the diagram type from the file extension
                         break;
                     default:
@@ -87,6 +90,7 @@ internal sealed class Diagram2SvgCommand : AsyncCommand<Diagram2SvgCommand.Argum
                 {
                     ".mmd" or ".mermaid" => DiagramType.Mermaid,
                     ".nomnoml" => DiagramType.Nomnoml,
+                    ".puml" or ".plantuml" => DiagramType.Plantuml,
                     _ => throw new System.Diagnostics.UnreachableException("Shouldn't happen"),
                 };
             }
@@ -105,7 +109,7 @@ internal sealed class Diagram2SvgCommand : AsyncCommand<Diagram2SvgCommand.Argum
         _fileSystem = fileSystem;
         _programPathResolver = programPathResolver;
         _assetSource = assetSource;
-        _renderInterop = IRenderInterop.CreateForSvg(_assetSource, _programPathResolver);
+        _renderInterop = IRenderInterop.CreateForSvg(_assetSource, _programPathResolver, _log);
     }
 
     public void Dispose()

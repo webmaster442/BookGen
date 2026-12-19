@@ -14,4 +14,6 @@ public interface IRenderinteropSettingsResolver
     bool TryResolveRatex([NotNullWhen(true)] out string? path);
     bool TryResolveMmdr([NotNullWhen(true)] out string? path);
     bool TryResolvePlantUml([NotNullWhen(true)] out string? path);
+    bool TryResolvePlantUmlClient([NotNullWhen(true)] out string? path);
+    PlantUmlSettings GetPlantUmlSettings();
 }

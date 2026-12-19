@@ -70,7 +70,7 @@ internal sealed class Math2SvgCommand : AsyncCommand<Math2SvgCommand.Arguments>,
         _fileSystem = fileSystem;
         _programPathResolver = programPathResolver;
         _assets = assetSource;
-        _renderInterop = IRenderInterop.CreateForSvg(_assets, _programPathResolver);
+        _renderInterop = IRenderInterop.CreateForSvg(_assets, _programPathResolver, _log);
     }
 
     public void Dispose()

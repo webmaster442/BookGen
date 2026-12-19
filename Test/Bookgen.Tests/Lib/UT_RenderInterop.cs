@@ -9,6 +9,10 @@ using BookGen.Lib.Domain.IO.Configuration;
 using BookGen.Lib.Rendering.Images;
 using BookGen.Lib.Rendering.Markdown.RenderInterop;
 
+using Microsoft.Extensions.Logging;
+
+using Moq;
+
 namespace Bookgen.Tests.Lib;
 
 [TestFixture]
@@ -17,16 +21,18 @@ internal class UT_RenderInterop
     private RenderInterop _sut;
     private ImageConfig _config;
     private TestEnvironment _environment;
+    private Mock<ILogger> _loggerMock;
 
     [SetUp]
     public void Setup()
     {
         _environment = new TestEnvironment();
+        _loggerMock = new Mock<ILogger>();
         _config = new ImageConfig
         {
             SvgRecode = SvgRecodeOption.Passtrough,
         };
-        _sut = new RenderInterop(_environment, _environment.ProgramPathResolver, _config);
+        _sut = new RenderInterop(_environment, _environment.RenderInteropSettings, _loggerMock.Object, _config);
     }
 
     [TearDown]

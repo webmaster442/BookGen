@@ -16,6 +16,6 @@ public interface IBookEnvironment : IAssetSource, IDisposable
     TableOfContents TableOfContents { get; }
     IWritableFileSystem Source { get; }
     IWritableFileSystem Output { get; }
-    IRenderinteropSettingsResolver ProgramPathResolver { get; }
+    IRenderinteropSettingsResolver RenderInteropSettings { get; }
     public abstract static bool IsBookGenFolder(string folder);
 }

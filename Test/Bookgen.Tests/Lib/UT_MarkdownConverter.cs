@@ -8,6 +8,8 @@ using BookGen.Lib.Rendering.Images;
 using BookGen.Lib.Rendering.Markdown;
 using BookGen.Lib.Rendering.Markdown.RenderInterop;
 
+using Microsoft.Extensions.Logging;
+
 using Moq;
 
 namespace Bookgen.Tests.Lib;
@@ -15,6 +17,7 @@ namespace Bookgen.Tests.Lib;
 internal class UT_MarkdownConverter
 {
     private Mock<IImgService> _imgServiceMock;
+    private Mock<ILogger> _loggerMock;
     private TestEnvironment _testEnvironment;
     private string _markdown;
     private string _soruceCode;
@@ -26,6 +29,7 @@ internal class UT_MarkdownConverter
     {
         _testEnvironment = new TestEnvironment();
         _imgServiceMock = new Mock<IImgService>(MockBehavior.Strict);
+        _loggerMock = new Mock<ILogger>(MockBehavior.Strict);
         _imgServiceMock.Setup(x => x.GetImageEmbedData("img.svg")).Returns(new ImageResult
         {
             Data = "<svg></svg>",
@@ -80,7 +84,7 @@ internal class UT_MarkdownConverter
     [Test]
     public void EnsureThat_Css_ClassesAreAplied()
     {
-        using var interop = new RenderInterop(_testEnvironment, _testEnvironment.ProgramPathResolver, new ImageConfig());
+        using var interop = new RenderInterop(_testEnvironment, _testEnvironment.RenderInteropSettings, _loggerMock.Object, new ImageConfig());
         var settings = new MarkdownRenderSettings(_imgServiceMock.Object)
         {
             CssClasses = new CssClasses
@@ -122,7 +126,7 @@ internal class UT_MarkdownConverter
     [Test]
     public void EnsureThat_DeleteFirstH1_HostUrlTargeting_Works()
     {
-        using var interop = new RenderInterop(_testEnvironment, _testEnvironment.ProgramPathResolver, new ImageConfig());
+        using var interop = new RenderInterop(_testEnvironment, _testEnvironment.RenderInteropSettings, _loggerMock.Object, new ImageConfig());
         var settings = new MarkdownRenderSettings(_imgServiceMock.Object)
         {
             CssClasses = new CssClasses(),
@@ -159,7 +163,7 @@ internal class UT_MarkdownConverter
     [Test]
     public void EnsureThat_SourceCode_Works()
     {
-        using var interop = new RenderInterop(_testEnvironment, _testEnvironment.ProgramPathResolver, new ImageConfig());
+        using var interop = new RenderInterop(_testEnvironment, _testEnvironment.RenderInteropSettings, _loggerMock.Object, new ImageConfig());
         var settings = new MarkdownRenderSettings(_imgServiceMock.Object)
         {
             CssClasses = new CssClasses(),
@@ -188,7 +192,7 @@ internal class UT_MarkdownConverter
     [Test]
     public void EnsureThat_SourceCode_PreRender_Works()
     {
-        using var interop = new RenderInterop(_testEnvironment, _testEnvironment.ProgramPathResolver, new ImageConfig());
+        using var interop = new RenderInterop(_testEnvironment, _testEnvironment.RenderInteropSettings, _loggerMock.Object, new ImageConfig());
         var settings = new MarkdownRenderSettings(_imgServiceMock.Object)
         {
             CssClasses = new CssClasses(),
@@ -215,7 +219,7 @@ internal class UT_MarkdownConverter
     [Test]
     public void EnsureThat_Toc_NormalCase_RendersCorrectly()
     {
-        using var interop = new RenderInterop(_testEnvironment, _testEnvironment.ProgramPathResolver, new ImageConfig());
+        using var interop = new RenderInterop(_testEnvironment, _testEnvironment.RenderInteropSettings, _loggerMock.Object, new ImageConfig());
         var settings = new MarkdownRenderSettings(_imgServiceMock.Object)
         {
             CssClasses = new CssClasses(),
@@ -333,7 +337,7 @@ internal class UT_MarkdownConverter
     [Test]
     public void EnsureThat_Toc_WithTitle_RendersCorrectly()
     {
-        using var interop = new RenderInterop(_testEnvironment, _testEnvironment.ProgramPathResolver, new ImageConfig());
+        using var interop = new RenderInterop(_testEnvironment, _testEnvironment.RenderInteropSettings, _loggerMock.Object, new ImageConfig());
         var settings = new MarkdownRenderSettings(_imgServiceMock.Object)
         {
             CssClasses = new CssClasses(),
@@ -454,7 +458,7 @@ internal class UT_MarkdownConverter
     [Test]
     public void EnsureThat_Toc_Limited_RendersCorrectly()
     {
-        using var interop = new RenderInterop(_testEnvironment, _testEnvironment.ProgramPathResolver, new ImageConfig());
+        using var interop = new RenderInterop(_testEnvironment, _testEnvironment.RenderInteropSettings, _loggerMock.Object, new ImageConfig());
         var settings = new MarkdownRenderSettings(_imgServiceMock.Object)
         {
             CssClasses = new CssClasses(),

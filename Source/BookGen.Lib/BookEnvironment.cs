@@ -32,7 +32,7 @@ public sealed class BookEnvironment : IBookEnvironment
         _source = soruceFolder;
         Output = output;
         _assets = assets;
-        ProgramPathResolver = programPathResolver;
+        RenderInteropSettings = programPathResolver;
         AssetNames = assets.SelectMany(a => a.AssetNames).Distinct().ToArray();
     }
 
@@ -46,7 +46,7 @@ public sealed class BookEnvironment : IBookEnvironment
 
     public IWritableFileSystem Output => _isInitialized ? field : throw new InvalidOperationException(Error);
 
-    public IRenderinteropSettingsResolver ProgramPathResolver => _isInitialized ? field : throw new InvalidOperationException(Error);
+    public IRenderinteropSettingsResolver RenderInteropSettings => _isInitialized ? field : throw new InvalidOperationException(Error);
 
     public IReadOnlyList<string> AssetNames { get; }
 

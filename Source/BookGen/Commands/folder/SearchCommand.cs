@@ -80,7 +80,7 @@ internal sealed class SearchCommand : AsyncCommand<SearchCommand.Arguments>
 
         var imgService = new ImgService(env.Source, _logger, imageConfig);
 
-        using var renderInterop = new RenderInterop(_assetSource, _programPathResolver, imageConfig);
+        using var renderInterop = new RenderInterop(_assetSource, _programPathResolver, _logger, imageConfig);
 
         var settings = new MarkdownRenderSettings(imgService)
         {

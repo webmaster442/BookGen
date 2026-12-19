@@ -12,6 +12,8 @@ using BookGen.Lib.Rendering.Images;
 
 using BookGen.Vfs;
 
+using Microsoft.Extensions.Logging;
+
 using SkiaSharp;
 
 namespace BookGen.Lib.Rendering.Markdown.RenderInterop;
@@ -19,17 +21,20 @@ namespace BookGen.Lib.Rendering.Markdown.RenderInterop;
 public sealed class RenderInterop : IRenderInterop
 {
     private readonly IAssetSource _assetSource;
-    private readonly IRenderinteropSettingsResolver _programPathResolver;
+    private readonly IRenderinteropSettingsResolver _interopSettings;
+    private readonly ILogger _logger;
     private readonly JavascriptEngine _javascriptEngine;
     private readonly HashSet<string> _loadedScripts;
     private bool _disposed;
 
     public RenderInterop(IAssetSource assetSource,
-                         IRenderinteropSettingsResolver programPathResolver,
+                         IRenderinteropSettingsResolver renderInteropSettings,
+                         ILogger logger,
                          ImageConfig imageConfig)
     {
         _assetSource = assetSource;
-        _programPathResolver = programPathResolver;
+        _interopSettings = renderInteropSettings;
+        _logger = logger;
         ImageConfig = imageConfig;
         _javascriptEngine = new JavascriptEngine(assetSource);
         _loadedScripts = new HashSet<string>();
@@ -94,7 +99,7 @@ public sealed class RenderInterop : IRenderInterop
         };
     }
 
-    private static string RunBinaryAndCaptureStdOut(string binaryName, string arguments, string stdin)
+    private string RunBinaryAndCaptureStdOut(string binaryName, string arguments, string stdin)
     {
         if (!File.Exists(binaryName))
         {
@@ -136,16 +141,23 @@ public sealed class RenderInterop : IRenderInterop
         return Validate(process.ExitCode, output, binaryName);
     }
 
-    private static string Validate(int exitCode, string output, string binaryName)
+    private string Validate(int exitCode, string output, string binaryName)
     {
         if (exitCode != 0)
         {
+            _logger.LogError("{BinaryName} exited with code {ExitCode}", binaryName, exitCode);
             return ErrorSvg($"{binaryName} exited with code {exitCode}");
         }
 
-        return !output.Contains("<svg") || !output.Contains("</svg>")
-            ? ErrorSvg($"{binaryName} did not return valid SVG output")
-            : output;
+        if (!output.Contains("<svg") || !output.Contains("</svg>"))
+        {
+            _logger.LogError("{BinaryName} did not return valid SVG output", binaryName);
+            return ErrorSvg($"{binaryName} did not return valid SVG output");
+        }
+        else
+        {
+            return output;
+        }
     }
 
     private static string ErrorSvg(string message)
@@ -225,8 +237,9 @@ public sealed class RenderInterop : IRenderInterop
     {
         ObjectDisposedException.ThrowIf(_disposed, nameof(RenderInterop));
 
-        if (!_programPathResolver.TryResolveRatex(out string? ratexPath))
+        if (!_interopSettings.TryResolveRatex(out string? ratexPath))
         {
+            _logger.LogError("Ratex binary not found");
             return EncodeSvg(ErrorSvg("Ratex binary not found"), ImageConfig);
         }
 
@@ -239,8 +252,9 @@ public sealed class RenderInterop : IRenderInterop
     {
         ObjectDisposedException.ThrowIf(_disposed, nameof(RenderInterop));
 
-        if (!_programPathResolver.TryResolveMmdr(out string? mmmdrPath))
+        if (!_interopSettings.TryResolveMmdr(out string? mmmdrPath))
         {
+            _logger.LogError("Mmmdr binary not found");
             return EncodeSvg(ErrorSvg("Mmmdr binary not found"), ImageConfig);
         }
 
@@ -252,12 +266,34 @@ public sealed class RenderInterop : IRenderInterop
     {
         ObjectDisposedException.ThrowIf(_disposed, nameof(RenderInterop));
 
-        if (!_programPathResolver.TryResolvePlantUml(out string? plantUmlPath))
-        {
-            return EncodeSvg(ErrorSvg("PlantUML binary not found"), ImageConfig);
-        }
+        PlantUmlSettings settings = _interopSettings.GetPlantUmlSettings();
 
-        string svg = RunBinaryAndCaptureStdOut(plantUmlPath, "--svg -pipe", plantUml);
-        return EncodeSvg(svg, ImageConfig);
+        if (settings.UseServerRendering)
+        {
+            if (!_interopSettings.TryResolvePlantUmlClient(out string? client))
+            {
+                _logger.LogError("PlantUML client binary not found");
+                return EncodeSvg(ErrorSvg("PlantUML client binary not found"), ImageConfig);
+            }
+
+
+            string method = settings.PlantUmlServerMethod == PlantUmlSettings.ServerMethod.POST ? " --post" : string.Empty;
+            string args = $"--server \"{settings.PlantUmlServerPath}\"{method}";
+
+            string svg = RunBinaryAndCaptureStdOut(client, args, plantUml);
+            return EncodeSvg(svg, ImageConfig);
+
+        }
+        else
+        {
+            if (!_interopSettings.TryResolvePlantUml(out string? plantUmlPath))
+            {
+                _logger.LogError("PlantUML binary not found");
+                return EncodeSvg(ErrorSvg("PlantUML binary not found"), ImageConfig);
+            }
+
+            string svg = RunBinaryAndCaptureStdOut(plantUmlPath, "--svg -pipe", plantUml);
+            return EncodeSvg(svg, ImageConfig);
+        }
     }
 }

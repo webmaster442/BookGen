@@ -69,7 +69,7 @@ internal sealed class QrCodeCommand : AsyncCommand<QrCodeCommand.Arguments>, IDi
         _fileSystem = fileSystem;
         _programPathResolver = programPathResolver;
         _assetSource = assetSource;
-        _renderInteop = IRenderInterop.CreateForSvg(_assetSource, _programPathResolver);
+        _renderInteop = IRenderInterop.CreateForSvg(_assetSource, _programPathResolver, _log);
     }
 
     public void Dispose()

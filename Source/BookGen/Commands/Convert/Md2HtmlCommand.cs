@@ -129,7 +129,7 @@ internal sealed class Md2HtmlCommand : Command<Md2HtmlCommand.Arguments>, IDispo
         _programPathResolver = programPathResolver;
         _assetSource = assetSource;
         _templateEngine = new TemplateEngine(log, assetSource);
-        _renderInterop = new RenderInterop(_assetSource, _programPathResolver, new ImageConfig());
+        _renderInterop = new RenderInterop(_assetSource, _programPathResolver, _log, new ImageConfig());
     }
 
     public void Dispose()
