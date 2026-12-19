@@ -81,7 +81,7 @@ ioc.AddSingleton<IFileSystemFactory, FileSystemFactory>();
 ioc.AddTransient<IWritableFileSystem, FileSystem>();
 ioc.AddTransient<IReadOnlyFileSystem, FileSystem>();
 ioc.AddTransient<IApiClient, ApiClient>();
-ioc.AddTransient<IProgramPathResolver, ProgramPathResolver>();
+ioc.AddTransient<IRenderinteropSettingsResolver, RenderinteropSettingsResolver>();
 ioc.AddKeyedSingleton<IAssetSource>("dictionaries", (provider, key) =>
 {
     var dictionaries = Path.Combine(AppContext.BaseDirectory, "dictionaries.zip");

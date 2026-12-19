@@ -20,7 +20,7 @@ public interface IRenderInterop : IDisposable
     string PrismSyntaxHighlight(string code, string language);
     bool PreRenderCode { get; set; }
 
-    public static IRenderInterop CreateForSvg(IAssetSource assetSource, IProgramPathResolver programPathResolver)
+    public static IRenderInterop CreateForSvg(IAssetSource assetSource, IRenderinteropSettingsResolver programPathResolver)
     {
         return new RenderInterop(assetSource, programPathResolver, new ImageConfig
         {

@@ -34,9 +34,9 @@ internal sealed partial class LinksCommand : AsyncCommand<LinksCommand.Arguments
 
     private readonly IWritableFileSystem _soruce;
     private readonly ILogger _logger;
-    private readonly IProgramPathResolver _programPathResolver;
+    private readonly IRenderinteropSettingsResolver _programPathResolver;
 
-    public LinksCommand(IWritableFileSystem soruce, IProgramPathResolver programPathResolver, ILogger logger)
+    public LinksCommand(IWritableFileSystem soruce, IRenderinteropSettingsResolver programPathResolver, ILogger logger)
     {
         _soruce = soruce;
         _programPathResolver = programPathResolver;

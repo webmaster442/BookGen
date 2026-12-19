@@ -21,7 +21,7 @@ internal sealed class BuildFeedCommand : BuildCommandBase
 {
     public BuildFeedCommand(IWritableFileSystem soruce,
                             IWritableFileSystem target,
-                            IProgramPathResolver programPathResolver,
+                            IRenderinteropSettingsResolver programPathResolver,
                             ILogger logger,
                             IAssetSource assetSource,
                             IMemoryCache memoryCache)

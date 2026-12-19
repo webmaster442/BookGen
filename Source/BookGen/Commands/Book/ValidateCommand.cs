@@ -22,9 +22,9 @@ internal sealed class ValidateCommand : AsyncCommand<BookGenArgumentBase>
 {
     private readonly IWritableFileSystem _writableFileSystem;
     private readonly ILogger _logger;
-    private readonly IProgramPathResolver _programPathResolver;
+    private readonly IRenderinteropSettingsResolver _programPathResolver;
 
-    public ValidateCommand(IWritableFileSystem writableFileSystem, IProgramPathResolver programPathResolver, ILogger logger)
+    public ValidateCommand(IWritableFileSystem writableFileSystem, IRenderinteropSettingsResolver programPathResolver, ILogger logger)
     {
         _writableFileSystem = writableFileSystem;
         _programPathResolver = programPathResolver;

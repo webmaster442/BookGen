@@ -95,11 +95,11 @@ internal sealed class Diagram2SvgCommand : AsyncCommand<Diagram2SvgCommand.Argum
 
     private readonly ILogger _log;
     private readonly IWritableFileSystem _fileSystem;
-    private readonly IProgramPathResolver _programPathResolver;
+    private readonly IRenderinteropSettingsResolver _programPathResolver;
     private readonly IAssetSource _assetSource;
     private readonly IRenderInterop _renderInterop;
 
-    public Diagram2SvgCommand(ILogger log, IWritableFileSystem fileSystem, IProgramPathResolver programPathResolver, IAssetSource assetSource)
+    public Diagram2SvgCommand(ILogger log, IWritableFileSystem fileSystem, IRenderinteropSettingsResolver programPathResolver, IAssetSource assetSource)
     {
         _log = log;
         _fileSystem = fileSystem;

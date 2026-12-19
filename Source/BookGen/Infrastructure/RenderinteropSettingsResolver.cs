@@ -10,7 +10,7 @@ using BookGen.Lib;
 
 namespace BookGen.Infrastructure;
 
-public sealed class ProgramPathResolver : IProgramPathResolver
+public sealed class RenderinteropSettingsResolver : IRenderinteropSettingsResolver
 {
     private readonly DotEnvSettings _appSettings;
 
@@ -26,7 +26,7 @@ public sealed class ProgramPathResolver : IProgramPathResolver
     private const string MmdrKey = "MmdrPath";
     private const string PlantUmlKey = "PlantUmlPath";
 
-    public ProgramPathResolver(DotEnvSettings appSettings)
+    public RenderinteropSettingsResolver(DotEnvSettings appSettings)
     {
         _appSettings = appSettings;
     }

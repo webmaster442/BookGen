@@ -26,7 +26,7 @@ public sealed class BookEnvironment : IBookEnvironment
 
     public BookEnvironment(IWritableFileSystem soruceFolder,
                            IWritableFileSystem output,
-                           IProgramPathResolver programPathResolver,
+                           IRenderinteropSettingsResolver programPathResolver,
                            params IAssetSource[] assets)
     {
         _source = soruceFolder;
@@ -46,7 +46,7 @@ public sealed class BookEnvironment : IBookEnvironment
 
     public IWritableFileSystem Output => _isInitialized ? field : throw new InvalidOperationException(Error);
 
-    public IProgramPathResolver ProgramPathResolver => _isInitialized ? field : throw new InvalidOperationException(Error);
+    public IRenderinteropSettingsResolver ProgramPathResolver => _isInitialized ? field : throw new InvalidOperationException(Error);
 
     public IReadOnlyList<string> AssetNames { get; }
 

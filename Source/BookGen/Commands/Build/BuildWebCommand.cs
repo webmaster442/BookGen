@@ -21,7 +21,7 @@ internal sealed class BuildWebCommand : BuildCommandBase
 {
     public BuildWebCommand(IWritableFileSystem soruce,
                            IWritableFileSystem target,
-                           IProgramPathResolver programPathResolver,
+                           IRenderinteropSettingsResolver programPathResolver,
                            ILogger logger,
                            IAssetSource assetSource,
                            IMemoryCache memoryCache)

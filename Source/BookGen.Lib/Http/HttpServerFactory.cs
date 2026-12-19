@@ -68,7 +68,7 @@ public static class HttpServerFactory
 
     public static IHttpServer CreateServerForPreview(IReadOnlyFileSystem source,
                                                      ILogger logger,
-                                                     IProgramPathResolver programPathResolver,
+                                                     IRenderinteropSettingsResolver programPathResolver,
                                                      IAssetSource assetSource)
     {
         var server = new HttpServer(ChoosePort(PreviewPort), logger, localHostOnly: true);

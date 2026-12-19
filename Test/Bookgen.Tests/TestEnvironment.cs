@@ -29,7 +29,7 @@ internal class TestEnvironment : IBookEnvironment
 
     public IReadOnlyList<string> AssetNames => _assetSoruce.AssetNames;
 
-    public IProgramPathResolver ProgramPathResolver { get; }
+    public IRenderinteropSettingsResolver ProgramPathResolver { get; }
 
     public void Dispose()
     {
@@ -41,7 +41,7 @@ internal class TestEnvironment : IBookEnvironment
     public TestEnvironment()
     {
         _assetSoruce = new ZipAssetSoruce(Path.Combine(AppContext.BaseDirectory, "assets.zip"));
-        ProgramPathResolver = new ProgramPathResolver(new BookGen.Cli.Dotenv.DotEnvSettings());
+        ProgramPathResolver = new RenderinteropSettingsResolver(new BookGen.Cli.Dotenv.DotEnvSettings());
     }
 
     public bool TryGetAsset(string name, [NotNullWhen(true)] out string? content)

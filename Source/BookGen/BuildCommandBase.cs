@@ -25,11 +25,11 @@ internal abstract class BuildCommandBase : AsyncCommand<BuildArguments>
     protected readonly ILogger _logger;
     protected readonly IAssetSource _assetSource;
     protected readonly IMemoryCache _memoryCache;
-    private readonly IProgramPathResolver _programPathResolver;
+    private readonly IRenderinteropSettingsResolver _programPathResolver;
 
     public BuildCommandBase(IWritableFileSystem soruce,
                             IWritableFileSystem target,
-                            IProgramPathResolver programPathResolver,
+                            IRenderinteropSettingsResolver programPathResolver,
                             ILogger logger,
                             IAssetSource assetSource,
                             IMemoryCache memoryCache)

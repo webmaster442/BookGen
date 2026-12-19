@@ -19,13 +19,13 @@ namespace BookGen.Lib.Rendering.Markdown.RenderInterop;
 public sealed class RenderInterop : IRenderInterop
 {
     private readonly IAssetSource _assetSource;
-    private readonly IProgramPathResolver _programPathResolver;
+    private readonly IRenderinteropSettingsResolver _programPathResolver;
     private readonly JavascriptEngine _javascriptEngine;
     private readonly HashSet<string> _loadedScripts;
     private bool _disposed;
 
     public RenderInterop(IAssetSource assetSource,
-                         IProgramPathResolver programPathResolver,
+                         IRenderinteropSettingsResolver programPathResolver,
                          ImageConfig imageConfig)
     {
         _assetSource = assetSource;

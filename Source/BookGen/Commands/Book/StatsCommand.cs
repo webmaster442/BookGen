@@ -26,10 +26,10 @@ namespace BookGen.Commands.Book;
 internal sealed class StatsCommand : AsyncCommand<BookGenArgumentBase>
 {
     private readonly IWritableFileSystem _soruce;
-    private readonly IProgramPathResolver _programPathResolver;
+    private readonly IRenderinteropSettingsResolver _programPathResolver;
     private readonly ILogger _logger;
 
-    public StatsCommand(IWritableFileSystem soruce, IProgramPathResolver programPathResolver, ILogger logger)
+    public StatsCommand(IWritableFileSystem soruce, IRenderinteropSettingsResolver programPathResolver, ILogger logger)
     {
         _soruce = soruce;
         _programPathResolver = programPathResolver;

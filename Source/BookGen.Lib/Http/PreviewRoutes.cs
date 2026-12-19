@@ -37,7 +37,7 @@ internal sealed class PreviewRoutes : IDisposable, IRouteProvider
 
     public PreviewRoutes(IReadOnlyFileSystem source,
                          ILogger logger,
-                         IProgramPathResolver programPathResolver,
+                         IRenderinteropSettingsResolver programPathResolver,
                          IAssetSource assetSource)
     {
         _allowedFiles = new List<string>();

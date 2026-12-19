@@ -7,7 +7,7 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace BookGen.Lib;
 
-public interface IProgramPathResolver
+public interface IRenderinteropSettingsResolver
 {
     bool TryResolvePythonPath([NotNullWhen(true)] out string? path);
     bool TryResolveNodeJsPath([NotNullWhen(true)] out string? path);

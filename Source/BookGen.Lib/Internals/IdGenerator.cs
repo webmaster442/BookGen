@@ -3,9 +3,6 @@
 // This code is licensed under MIT license (see LICENSE for details)
 //-----------------------------------------------------------------------------
 
-using System.Security.Cryptography;
-using System.Text;
-
 using BookGen.Lib.Rendering.Images;
 
 namespace BookGen.Lib.Internals;
@@ -36,11 +33,5 @@ internal static class IdGenerator
             hash = (hash ^ chr) * prime;
         }
         return Convert.ToHexString(BitConverter.GetBytes(hash));
-    }
-
-    public static string Generate128BitId(string input)
-    {
-        var hashBytes = SHA1.HashData(Encoding.UTF8.GetBytes(input));
-        return Convert.ToHexString(hashBytes);
     }
 }

@@ -21,7 +21,7 @@ internal abstract class CommandTestBase<TCommand> where TCommand : ICommand
     protected readonly Mock<IAssetSource> AssetSourceMock = new Mock<IAssetSource>(MockBehavior.Strict);
     protected readonly Mock<ICommandRunnerProxy> CommandRunnerProxyMock = new Mock<ICommandRunnerProxy>(MockBehavior.Strict);
     protected readonly Mock<IFileSystemFactory> FilesystemFactoryMock = new Mock<IFileSystemFactory>(MockBehavior.Strict);
-    protected readonly Mock<IProgramPathResolver> ProgramPathResolverMock = new Mock<IProgramPathResolver>(MockBehavior.Strict);
+    protected readonly Mock<IRenderinteropSettingsResolver> ProgramPathResolverMock = new Mock<IRenderinteropSettingsResolver>(MockBehavior.Strict);
 
     protected ICommand Command { get; private set; }
 
