@@ -4,15 +4,15 @@
     "net11.0": {
       "AngleSharp": {
         "type": "Direct",
-        "requested": "[1.11.0, )",
-        "resolved": "1.11.0",
-        "contentHash": "1wEWfvt74q9RNAgWYLC9lfS1rT/CNfFw2rvjLJTaZEKRJ3qf35iTbwjH15VTQDwv48CjekHQIcVbxuD/GSiWcQ=="
+        "requested": "[1.11.2, )",
+        "resolved": "1.11.2",
+        "contentHash": "Ny7ABb9kPRu93VQj53mjrQ1fhymWaFtYRg2ZqaV3CKEOYrqe5NLKhJSp0MluU3Hj0edPkqbG8XwHezYpnGvVIQ=="
       },
       "Markdig": {
         "type": "Direct",
-        "requested": "[1.6.0, )",
-        "resolved": "1.6.0",
-        "contentHash": "rJEpDfPM8wrfXUgkNejjg2bJN9bciy44uVyRwKUI+92CnSmbaLeJTLPYcCdvgM4RFsKrhs8d2H2hO78yZpMl3g=="
+        "requested": "[1.8.0, )",
+        "resolved": "1.8.0",
+        "contentHash": "FSbvOVANd1gIM1kPUaMnAQra4kxmvy/OVj3tS7ZpijDH5rk8Hs253y7aMpmQwGy8myOXM/a6VMcACu45hzP/OQ=="
       },
       "Microsoft.ClearScript": {
         "type": "Direct",
@@ -50,9 +50,9 @@
       },
       "Roslynator.Analyzers": {
         "type": "Direct",
-        "requested": "[5.0.1, )",
-        "resolved": "5.0.1",
-        "contentHash": "sCZ0Di4B937wKa9pwKbdsE6Njr8A/FdCLw28+yDKyMaDZ/f8JWxcFn6NOCukzKhCG/eA6M2DbXlKkrPi0g0lIA=="
+        "requested": "[5.1.0, )",
+        "resolved": "5.1.0",
+        "contentHash": "hNU0wdJkQpr3VUAYwOboaIReWSLKmKH6kybXggES3dLZ9J9vtfVsZvCRyl7QMaKgsOMgjPwVc9BiUCth+tmefQ=="
       },
       "SkiaSharp": {
         "type": "Direct",
@@ -78,32 +78,32 @@
       },
       "Svg.Skia": {
         "type": "Direct",
-        "requested": "[5.2.5, )",
-        "resolved": "5.2.5",
-        "contentHash": "mbe04sNFrtQ4OtKnTzen0F7Kk/2+8H+jJNs7MQirUlrgZERt9UEbceHlPkfvDwQJitripQGO8mC8KQmemFOvzg==",
+        "requested": "[6.0.0, )",
+        "resolved": "6.0.0",
+        "contentHash": "vAS1Vu8wN7LXixIMSq4kMyy/z/Cd93Rhg67QmeToCiuGiXO81oYpMu4Xzu48sAbZ9d+S2HD3Zm7r2jCmFk57RA==",
         "dependencies": {
           "HarfBuzzSharp": "14.4.0",
           "HarfBuzzSharp.NativeAssets.Linux": "14.4.0",
           "HarfBuzzSharp.NativeAssets.Win32": "14.4.0",
           "HarfBuzzSharp.NativeAssets.macOS": "14.4.0",
           "SkiaSharp": "4.151.1",
-          "Svg.Animation": "5.2.5",
-          "Svg.Custom": "5.2.5",
-          "Svg.Model": "5.2.5",
-          "Svg.SceneGraph": "5.2.5"
+          "Svg.Animation": "6.0.0",
+          "Svg.Custom": "6.0.0",
+          "Svg.Model": "6.0.0",
+          "Svg.SceneGraph": "6.0.0"
         }
       },
       "System.ServiceModel.Syndication": {
         "type": "Direct",
-        "requested": "[11.0.0, )",
-        "resolved": "11.0.0",
-        "contentHash": "RnkcaURU+HnI0abs8UPA5BPf7xzjeXNX8JYUDm82jFd+fhf7BisngGiRrKET/QCN/OZ10fy+28jblXceM5o+EA=="
+        "requested": "[11.0.1, )",
+        "resolved": "11.0.1",
+        "contentHash": "xEo0rfUha2deEwzoUANUUUN+/4DvEhLC3/C3H7mm3SKysqjmhv3YACejBbQg7n4hhv0Io95bsWIHk8qH36Td+Q=="
       },
       "YamlDotNet": {
         "type": "Direct",
-        "requested": "[18.1.1, )",
-        "resolved": "18.1.1",
-        "contentHash": "K/mJp2XLo+4WXQqCIQmY1wBg5rUOq/sNcVUqF5jukMswYKVVzOPMVMDTBfTCOvyLIk9CXSVemJBaIMu2aDHQIg=="
+        "requested": "[18.1.2, )",
+        "resolved": "18.1.2",
+        "contentHash": "tICOyA2dfHxfaz1zYUQuos988sMUk/EMjmZ+BR97Y0I6vdjwSdAsIiZM5ev8abxYc+8Sbej1mYCYT2J3sjJ98w=="
       },
       "ExCSS": {
         "type": "Transitive",
@@ -182,8 +182,8 @@
       },
       "ShimSkiaSharp": {
         "type": "Transitive",
-        "resolved": "5.2.5",
-        "contentHash": "iFO4RCNstCcDXhhiXQkIoKeq40DWBXlpIqZPSHkyd24wgwMk+oe+qbExaGofXdB2gZV9Ca3gbmRpXxxQWs0l1Q=="
+        "resolved": "6.0.0",
+        "contentHash": "Gbxvaq0f5/cNsk52/p39bd6beU6d6xlClT0oGDteBoL8m3SjwLxMktuAs3AUlGXt9U9ro7DrrZTuiXta3R7RAA=="
       },
       "SkiaSharp.NativeAssets.macOS": {
         "type": "Transitive",
@@ -197,40 +197,40 @@
       },
       "Svg.Animation": {
         "type": "Transitive",
-        "resolved": "5.2.5",
-        "contentHash": "tIcTpRk9syRdhMrD8+W+qemEDFH54+W5wN2EBWA5w0h67cvYHSnU4C4AIMH3SvDn00rvFsLN4uzyXAgaGsZLCg==",
+        "resolved": "6.0.0",
+        "contentHash": "gfrPjB5KklmBGBJ/YLRyrjraJeC6Tmt8SIBoir/ajlc4eVxNL24P5gtXm4peyTUwd2cluLs97J/mbqUWmiWsEA==",
         "dependencies": {
-          "ShimSkiaSharp": "5.2.5",
+          "ShimSkiaSharp": "6.0.0",
           "SkiaSharp": "4.151.1",
-          "Svg.Custom": "5.2.5",
-          "Svg.Model": "5.2.5"
+          "Svg.Custom": "6.0.0",
+          "Svg.Model": "6.0.0"
         }
       },
       "Svg.Custom": {
         "type": "Transitive",
-        "resolved": "5.2.5",
-        "contentHash": "H+j1q8tjq5xPuRr+Mv28f21M+KCKEXvhiCAw1pxljXBtJ0qk9dV+c0dATAWAe1ZBdDKNTmcJoIcaNwH2SSVt3w==",
+        "resolved": "6.0.0",
+        "contentHash": "SxcUNyU/JySL3OTeUeZTJFA3Vhgwx+RbPkmKOcV3rC1/QFhBPNeTNaJ/p3unU0wxJVeVcTq1uc1P2O1uGTe/vg==",
         "dependencies": {
           "ExCSS": "4.3.2"
         }
       },
       "Svg.Model": {
         "type": "Transitive",
-        "resolved": "5.2.5",
-        "contentHash": "joLSAtp5/iPwDBSJa85sorOBWl/iED95y1Y965tHpx/9MzGa9VU3e0doewsri5n9hILtTvlaljifOjmKSRLRIw==",
+        "resolved": "6.0.0",
+        "contentHash": "TRQYPcAs7nM1t1GbaXgD3XV9I3Ykxt2ntKRhWQ4s9pU2qQoJTgCfomR6oaEMw/BzJgFhtO42H6eBxyvSpW0H7w==",
         "dependencies": {
-          "ShimSkiaSharp": "5.2.5",
-          "Svg.Custom": "5.2.5"
+          "ShimSkiaSharp": "6.0.0",
+          "Svg.Custom": "6.0.0"
         }
       },
       "Svg.SceneGraph": {
         "type": "Transitive",
-        "resolved": "5.2.5",
-        "contentHash": "4PdooCOlE9wXO1FT47Uf7XySSOY/3uLWaJkm+jPtFVbww66x1b5rb4bOQ40eIUgWwMnCziQtZiILCrue8LfJaQ==",
+        "resolved": "6.0.0",
+        "contentHash": "By05lYmy3R9nj0x+iqaGzbP2BEB3rqy/Cb/gdULoix3yNZcVZzfdXO2UHY+QF/Mnl/9uIxx7liXYtoh5W0NzxA==",
         "dependencies": {
-          "ShimSkiaSharp": "5.2.5",
-          "Svg.Custom": "5.2.5",
-          "Svg.Model": "5.2.5"
+          "ShimSkiaSharp": "6.0.0",
+          "Svg.Custom": "6.0.0",
+          "Svg.Model": "6.0.0"
         }
       },
       "bookgen.shell.shared": {
