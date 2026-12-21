@@ -125,6 +125,7 @@ internal sealed class Diagram2SvgCommand : AsyncCommand<Diagram2SvgCommand.Argum
         {
             Arguments.DiagramType.Mermaid => _renderInterop.RenderMermaid(inputContent),
             Arguments.DiagramType.Nomnoml => _renderInterop.RenderNomnoml(inputContent),
+            Arguments.DiagramType.Plantuml => _renderInterop.RenderPlantUml(inputContent),
             _ => throw new InvalidOperationException($"Unsupported diagram type: {arguments.Type}"),
         };
 

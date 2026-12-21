@@ -188,12 +188,11 @@ internal class Csharp : C
                     pos++;
 
                 var text = source.Slice(start, pos - start).ToString();
-                var word = text.TrimStart('@');
 
                 TokenType type = TokenType.Identifier;
-                if (BuiltInTypes.Contains(word))
+                if (BuiltInTypes.Contains(text))
                     type = TokenType.Type;
-                else if (Keywords.Contains(word))
+                else if (Keywords.Contains(text))
                     type = TokenType.Keyword;
 
                 tokens.Add(new Token(type, text));

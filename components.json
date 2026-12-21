@@ -82,22 +82,22 @@
       "action": "download",
       "targetFolder": "./Assets/dictionaries",
       "urls": [
-        "https://github.com/LibreOffice/dictionaries/blob/master/en/en_GB.aff",
-        "https://github.com/LibreOffice/dictionaries/blob/master/en/en_GB.dic",
-        "https://github.com/LibreOffice/dictionaries/blob/master/en/en_US.aff",
-        "https://github.com/LibreOffice/dictionaries/blob/master/en/en_US.dic",
-        "https://github.com/LibreOffice/dictionaries/blob/master/hu_HU/hu_HU.aff",
-        "https://github.com/LibreOffice/dictionaries/blob/master/hu_HU/hu_HU.dic",
-        "https://github.com/LibreOffice/dictionaries/blob/master/hr_HR/hr_HR.aff",
-        "https://github.com/LibreOffice/dictionaries/blob/master/hr_HR/hr_HR.dic",
-        "https://github.com/LibreOffice/dictionaries/blob/master/it_IT/it_IT.aff",
-        "https://github.com/LibreOffice/dictionaries/blob/master/it_IT/it_IT.dic",
-        "https://github.com/LibreOffice/dictionaries/blob/master/nl_NL/nl_NL.aff",
-        "https://github.com/LibreOffice/dictionaries/blob/master/nl_NL/nl_NL.dic",
-        "https://github.com/LibreOffice/dictionaries/blob/master/de/de_DE_frami.aff",
-        "https://github.com/LibreOffice/dictionaries/blob/master/de/de_DE_frami.dic",
-        "https://github.com/LibreOffice/dictionaries/blob/master/es/es_ES.aff",
-        "https://github.com/LibreOffice/dictionaries/blob/master/es/es_ES.dic"
+        "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/en/en_GB.aff",
+        "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/en/en_GB.dic",
+        "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/en/en_US.aff",
+        "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/en/en_US.dic",
+        "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/hu_HU/hu_HU.aff",
+        "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/hu_HU/hu_HU.dic",
+        "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/hr_HR/hr_HR.aff",
+        "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/hr_HR/hr_HR.dic",
+        "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/it_IT/it_IT.aff",
+        "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/it_IT/it_IT.dic",
+        "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/nl_NL/nl_NL.aff",
+        "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/nl_NL/nl_NL.dic",
+        "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/de/de_DE_frami.aff",
+        "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/de/de_DE_frami.dic",
+        "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/es/es_ES.aff",
+        "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/es/es_ES.dic"
       ]
     }
   ]

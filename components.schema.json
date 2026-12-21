@@ -8,6 +8,9 @@
       "items": {
         "type": "object",
         "properties": {
+          "$schema": {
+            "type": "string"
+          },
           "name": {
             "type": "string",
             "minLength": 3
@@ -66,14 +69,14 @@
                 "action"
               ],
               "additionalProperties": false
-            }
+            },
+            "required": [
+              "name",
+              "assetData"
+            ]
           }
         }
-      },
-      "required": [
-        "name",
-        "assetData"
-      ]
+      }
     },
     "platformIndependent": {
       "type": "array",

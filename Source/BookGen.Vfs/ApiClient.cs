@@ -87,13 +87,10 @@ public sealed class ApiClient : IApiClient
     {
         ObjectDisposedException.ThrowIf(_disposed, nameof(ApiClient));
 
-        using HttpResponseMessage? response = await _client.GetAsync(url);
+        using HttpResponseMessage? response = await _client.GetAsync(url, cancellationToken);
 
-        if (response.IsSuccessStatusCode)
-        {
-            return await response.Content.ReadAsStringAsync(cancellationToken);
-        }
-
-        throw CreateExceptionBasedOnStatusCode(response, url);
+        return response.IsSuccessStatusCode
+            ? await response.Content.ReadAsStringAsync(cancellationToken)
+            : throw CreateExceptionBasedOnStatusCode(response, url);
     }
 }

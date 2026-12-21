@@ -32,6 +32,22 @@ public class UT_Syntaxhighlighter
     }
 
     [Test]
+    public void EnsureThat_Highlight_Correctly_Highlights_ContinuedPreprocessor_c_cpp(
+        [Values("c", "cpp")] string language,
+        [Values("\n", "\r\n")] string lineEnding)
+    {
+        var highlighter = new SyntaxHighlighter(new HtmlClassesRenderer());
+        var source = $"#define VALUE \\{lineEnding}    (1 + \\{lineEnding}    2){lineEnding}int n;";
+        var actual = highlighter.Highlight(source, language);
+        var directiveEnd = lineEnding == "\r\n" ? "\r" : "";
+        var expected = $"<pre>{Environment.NewLine}<code>{Environment.NewLine}" +
+            $"<span class=\"preprocessor\">#define VALUE \\{lineEnding}    (1 + \\{lineEnding}    2){directiveEnd}</span>\n" +
+            $"<span class=\"type\">int</span> <span class=\"identifier\">n</span><span class=\"punctuation\">;</span></code>{Environment.NewLine}</pre>{Environment.NewLine}";
+
+        Assert.That(actual, Is.EqualTo(expected));
+    }
+
+    [Test]
     public void EnsureThat_Highlight_Correctly_Highlights_DigitSeparators_c_cpp(
         [Values("c", "cpp")] string language,
         [Values("1'000", "1'000'000", "0'123'456", "0b1010'0110", "0B1'0",
@@ -49,6 +65,35 @@ public class UT_Syntaxhighlighter
             "<span class=\"type\">char</span> <span class=\"identifier\">c</span>" +
             "<span class=\"operator\">=</span><span class=\"string\">&#39;x&#39;</span>" +
             "<span class=\"punctuation\">;</span></code>\n</pre>\n";
+
+        Assert.That(actual.ReplaceLineEndings("\n"), Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void EnsureThat_Highlight_Correctly_Highlights_UnsignedLongLongSuffix_c_cpp(
+        [Values("c", "cpp")] string language,
+        [Values("42", "052", "0x2a", "0b1010")] string number,
+        [Values("ULL", "Ull", "uLL", "ull", "LLU", "LLu", "llU", "llu")] string suffix,
+        [Values("", "tail")] string trailingIdentifier)
+    {
+        var highlighter = new SyntaxHighlighter(new HtmlClassesRenderer());
+        var actual = highlighter.Highlight(number + suffix + trailingIdentifier, language);
+        var trailingHtml = trailingIdentifier.Length == 0 ? "" : $"<span class=\"identifier\">{trailingIdentifier}</span>";
+        var expected = $"<pre>\n<code>\n<span class=\"number\">{number}{suffix}</span>" +
+            $"{trailingHtml}</code>\n</pre>\n";
+
+        Assert.That(actual.ReplaceLineEndings("\n"), Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void EnsureThat_Highlight_DoesNotExtendInvalidLongLongSuffix_c_cpp(
+        [Values("c", "cpp")] string language,
+        [Values("ULl", "UlL", "LlU", "lLu")] string suffix)
+    {
+        var highlighter = new SyntaxHighlighter(new HtmlClassesRenderer());
+        var actual = highlighter.Highlight("42" + suffix, language);
+        var expected = $"<pre>\n<code>\n<span class=\"number\">42{suffix[..2]}</span>" +
+            $"<span class=\"identifier\">{suffix[2]}</span></code>\n</pre>\n";
 
         Assert.That(actual.ReplaceLineEndings("\n"), Is.EqualTo(expected));
     }
@@ -114,14 +159,38 @@ public class UT_Syntaxhighlighter
         Assert.That(actual.ReplaceLineEndings("\n"), Is.EqualTo(expected));
     }
 
-    [Test]
-    public void EnsureThat_Highlight_Correctly_Highlights_CsharpVerbatimIdentifier()
+    [TestCase("name", "identifier")]
+    [TestCase("class", "keyword")]
+    [TestCase("var", "keyword")]
+    [TestCase("true", "keyword")]
+    [TestCase("int", "type")]
+    [TestCase("string", "type")]
+    public void EnsureThat_Highlight_Correctly_Highlights_CsharpVerbatimIdentifier(string word, string unescapedClass)
     {
         var highlighter = new SyntaxHighlighter(new HtmlClassesRenderer());
-        var actual = highlighter.Highlight("@name", "csharp");
+        var actual = highlighter.Highlight($"@{word} {word}", "csharp");
 
         Assert.That(actual.ReplaceLineEndings("\n"), Is.EqualTo(
-            "<pre>\n<code>\n<span class=\"identifier\">@name</span></code>\n</pre>\n"));
+            $"<pre>\n<code>\n<span class=\"identifier\">@{word}</span> " +
+            $"<span class=\"{unescapedClass}\">{word}</span></code>\n</pre>\n"));
+    }
+
+    [TestCase("0x2A", "")]
+    [TestCase("0XFF", "")]
+    [TestCase("0x0123456789abcdefABCDEF", "")]
+    [TestCase("0XaBcDeF", "G")]
+    [TestCase("0x2", "G")]
+    [TestCase("42", "abc")]
+    [TestCase("1e6", "tail")]
+    public void EnsureThat_Highlight_Correctly_Highlights_PowershellNumbers(string number, string trailingIdentifier)
+    {
+        var highlighter = new SyntaxHighlighter(new HtmlClassesRenderer());
+        var actual = highlighter.Highlight(number + trailingIdentifier + ";", "powershell");
+        var trailingHtml = trailingIdentifier.Length == 0 ? "" : $"<span class=\"identifier\">{trailingIdentifier}</span>";
+        var expected = $"<pre>\n<code>\n<span class=\"number\">{number}</span>{trailingHtml}" +
+            "<span class=\"punctuation\">;</span></code>\n</pre>\n";
+
+        Assert.That(actual.ReplaceLineEndings("\n"), Is.EqualTo(expected));
     }
 
     [Test]

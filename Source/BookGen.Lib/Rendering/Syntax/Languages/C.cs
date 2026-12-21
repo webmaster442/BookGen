@@ -80,10 +80,18 @@ internal class C : ILanguageDefinition
                 // Read rest of line (including line continuations with \)
                 while (pos < source.Length)
                 {
-                    if (source[pos] == '\\' && pos + 1 < source.Length && source[pos + 1] == '\n')
+                    if (source[pos] == '\\' && pos + 1 < source.Length)
                     {
-                        pos += 2;
-                        continue;
+                        if (source[pos + 1] == '\n')
+                        {
+                            pos += 2;
+                            continue;
+                        }
+                        if (source[pos + 1] == '\r' && pos + 2 < source.Length && source[pos + 2] == '\n')
+                        {
+                            pos += 3;
+                            continue;
+                        }
                     }
                     if (source[pos] == '\n')
                         break;
@@ -249,9 +257,20 @@ internal class C : ILanguageDefinition
 
                     if (current == 'L' || current == 'U' || current == 'F' || current == 'l' || current == 'u' || current == 'f')
                     {
-                        pos++;
-                        if (pos < source.Length && (source[pos] == 'L' || source[pos] == 'l' || source[pos] == 'U' || source[pos] == 'u'))
+                        if (pos + 2 < source.Length &&
+                            (((current == 'U' || current == 'u') &&
+                              (source[pos + 1] == 'L' || source[pos + 1] == 'l') && source[pos + 2] == source[pos + 1]) ||
+                             ((current == 'L' || current == 'l') && source[pos + 1] == current &&
+                              (source[pos + 2] == 'U' || source[pos + 2] == 'u'))))
+                        {
+                            pos += 3;
+                        }
+                        else
+                        {
                             pos++;
+                            if (pos < source.Length && (source[pos] == 'L' || source[pos] == 'l' || source[pos] == 'U' || source[pos] == 'u'))
+                                pos++;
+                        }
                         break;
                     }
 

@@ -108,7 +108,7 @@ public sealed class RenderinteropSettingsResolver : IRenderinteropSettingsResolv
         return new PlantUmlSettings
         {
             PlantUmlServerMethod = _appSettings.GetEnumValueOrDefault<PlantUmlSettings.ServerMethod>("PlantUmlServerRenderingMethod", PlantUmlSettings.ServerMethod.GET),
-            PlantUmlServerPath = _appSettings.GetValueOrDefault("PlantUmlServerRenderingUrl", "http://www.plantuml.com/plantuml"),
+            PlantUmlServerPath = _appSettings.GetValueOrDefault("PlantUmlServerRenderingUrl", "https://www.plantuml.com/plantuml"),
             UseServerRendering = _appSettings.GetValueOrDefault("PlantUmlServerRendering", false)
         };
     }

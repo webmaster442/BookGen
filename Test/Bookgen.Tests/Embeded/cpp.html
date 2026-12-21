@@ -19,8 +19,8 @@
 <span class="preprocessor">#define CONCAT(a, b) a##b
 </span>
 <span class="preprocessor">#define MULTILINE(x) \
+    ((x) + 1)
 </span>
-    <span class="punctuation">(</span><span class="punctuation">(</span><span class="identifier">x</span><span class="punctuation">)</span> <span class="operator">+</span> <span class="number">1</span><span class="punctuation">)</span>
 
 <span class="preprocessor">#if defined(FEATURE_VALUE)
 </span>
@@ -112,7 +112,7 @@
     <span class="type">int</span> <span class="identifier">uppercase_binary</span> <span class="operator">=</span> <span class="number">0B101010</span><span class="punctuation">;</span>
     <span class="type">unsigned</span> <span class="type">int</span> <span class="identifier">unsigned_value</span> <span class="operator">=</span> <span class="number">42U</span><span class="punctuation">;</span>
     <span class="type">long</span> <span class="identifier">long_value</span> <span class="operator">=</span> <span class="number">42LL</span><span class="punctuation">;</span>
-    <span class="type">unsigned</span> <span class="type">long</span> <span class="type">long</span> <span class="identifier">ull_value</span> <span class="operator">=</span> <span class="number">42UL</span><span class="identifier">L</span><span class="punctuation">;</span>
+    <span class="type">unsigned</span> <span class="type">long</span> <span class="type">long</span> <span class="identifier">ull_value</span> <span class="operator">=</span> <span class="number">42ULL</span><span class="punctuation">;</span>
     <span class="type">float</span> <span class="identifier">float_value</span> <span class="operator">=</span> <span class="number">42.0F</span><span class="punctuation">;</span>
     <span class="type">float</span> <span class="identifier">exponent_float</span> <span class="operator">=</span> <span class="number">1.25e-3f</span><span class="punctuation">;</span>
     <span class="type">double</span> <span class="identifier">exponent_double</span> <span class="operator">=</span> <span class="number">6.02E23</span><span class="punctuation">;</span>

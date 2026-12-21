@@ -235,21 +235,30 @@ internal sealed class Powershell : ILanguageDefinition
             if (char.IsDigit(ch))
             {
                 var start = pos;
-                while (pos < source.Length)
+                if (ch == '0' && pos + 1 < source.Length && (source[pos + 1] == 'x' || source[pos + 1] == 'X'))
                 {
-                    var current = source[pos];
-                    if (char.IsDigit(current) || current == 'e' || current == 'E' ||
-                        current == 'x' || current == 'X')
-                    {
+                    pos += 2;
+                    while (pos < source.Length && char.IsAsciiHexDigit(source[pos]))
                         pos++;
-                        continue;
-                    }
-                    if (current == '.' && pos + 1 < source.Length && char.IsDigit(source[pos + 1]))
+                }
+                else
+                {
+                    while (pos < source.Length)
                     {
-                        pos++;
-                        continue;
+                        var current = source[pos];
+                        if (char.IsDigit(current) || current == 'e' || current == 'E' ||
+                            current == 'x' || current == 'X')
+                        {
+                            pos++;
+                            continue;
+                        }
+                        if (current == '.' && pos + 1 < source.Length && char.IsDigit(source[pos + 1]))
+                        {
+                            pos++;
+                            continue;
+                        }
+                        break;
                     }
-                    break;
                 }
 
                 tokens.Add(new Token(TokenType.Number, source[start..pos].ToString()));
