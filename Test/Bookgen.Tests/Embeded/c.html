@@ -1,0 +1,389 @@
+﻿<link rel="stylesheet" href="default.css">
+<pre>
+<code>
+<span class="comment">// C language syntax highlighter test fixture
+</span>
+<span class="comment">// This file intentionally covers feature categories and does not need to compile.
+</span>
+
+<span class="preprocessor">#include &lt;stdio.h&gt;
+</span>
+<span class="preprocessor">#include &quot;feature_test.h&quot;
+</span>
+<span class="preprocessor">#define FEATURE_VALUE 42
+</span>
+<span class="preprocessor">#define STRINGIFY(x) #x
+</span>
+<span class="preprocessor">#define CONCAT(a, b) a##b
+</span>
+<span class="preprocessor">#define MULTILINE(x) \
+    ((x) + 1)
+</span>
+
+<span class="preprocessor">#if defined(FEATURE_VALUE)
+</span>
+<span class="preprocessor">#pragma once
+</span>
+<span class="preprocessor">#elif 0
+</span>
+<span class="preprocessor">#error &quot;disabled branch&quot;
+</span>
+<span class="preprocessor">#else
+</span>
+<span class="preprocessor">#warning &quot;fallback&quot;
+</span>
+<span class="preprocessor">#endif
+</span>
+
+<span class="comment">/* Block comment: keywords and operators are text here: if else + += &amp;&amp; */</span>
+
+<span class="comment">/* Standard scalar types */</span>
+<span class="type">void</span> <span class="identifier">_VoidFunction</span><span class="punctuation">(</span><span class="type">void</span><span class="punctuation">)</span><span class="punctuation">;</span>
+<span class="type">char</span> <span class="identifier">character</span><span class="punctuation">;</span>
+<span class="type">signed</span> <span class="type">char</span> <span class="identifier">signed_character</span><span class="punctuation">;</span>
+<span class="type">unsigned</span> <span class="type">char</span> <span class="identifier">unsigned_character</span><span class="punctuation">;</span>
+<span class="type">short</span> <span class="identifier">signed_short</span><span class="punctuation">;</span>
+<span class="type">unsigned</span> <span class="type">short</span> <span class="identifier">unsigned_short</span><span class="punctuation">;</span>
+<span class="type">int</span> <span class="identifier">integer</span><span class="punctuation">;</span>
+<span class="type">signed</span> <span class="type">int</span> <span class="identifier">signed_integer</span><span class="punctuation">;</span>
+<span class="type">unsigned</span> <span class="type">int</span> <span class="identifier">unsigned_integer</span><span class="punctuation">;</span>
+<span class="type">long</span> <span class="identifier">signed_long</span><span class="punctuation">;</span>
+<span class="type">unsigned</span> <span class="type">long</span> <span class="identifier">unsigned_long</span><span class="punctuation">;</span>
+<span class="type">float</span> <span class="identifier">floating</span><span class="punctuation">;</span>
+<span class="type">double</span> <span class="identifier">double_precision</span><span class="punctuation">;</span>
+<span class="type">long</span> <span class="type">double</span> <span class="identifier">extended_precision</span><span class="punctuation">;</span>
+<span class="keyword">_Bool</span> <span class="identifier">boolean</span><span class="punctuation">;</span>
+<span class="keyword">_Complex</span> <span class="identifier">complex</span><span class="punctuation">;</span>
+<span class="keyword">_Imaginary</span> <span class="identifier">imaginary</span><span class="punctuation">;</span>
+<span class="type">wchar_t</span> <span class="identifier">wide_character</span><span class="punctuation">;</span>
+<span class="type">wint_t</span> <span class="identifier">wide_integer</span><span class="punctuation">;</span>
+<span class="type">size_t</span> <span class="identifier">size_value</span><span class="punctuation">;</span>
+<span class="type">ssize_t</span> <span class="identifier">ssize_value</span><span class="punctuation">;</span>
+<span class="type">ptrdiff_t</span> <span class="identifier">difference</span><span class="punctuation">;</span>
+<span class="type">intptr_t</span> <span class="identifier">signed_pointer_integer</span><span class="punctuation">;</span>
+<span class="type">uintptr_t</span> <span class="identifier">unsigned_pointer_integer</span><span class="punctuation">;</span>
+
+<span class="comment">/* Fixed-width and least/fast types */</span>
+<span class="type">int8_t</span> <span class="identifier">i8</span><span class="punctuation">;</span>
+<span class="type">int16_t</span> <span class="identifier">i16</span><span class="punctuation">;</span>
+<span class="type">int32_t</span> <span class="identifier">i32</span><span class="punctuation">;</span>
+<span class="type">int64_t</span> <span class="identifier">i64</span><span class="punctuation">;</span>
+<span class="type">uint8_t</span> <span class="identifier">u8</span><span class="punctuation">;</span>
+<span class="type">uint16_t</span> <span class="identifier">u16</span><span class="punctuation">;</span>
+<span class="type">uint32_t</span> <span class="identifier">u32</span><span class="punctuation">;</span>
+<span class="type">uint64_t</span> <span class="identifier">u64</span><span class="punctuation">;</span>
+<span class="type">int_least8_t</span> <span class="identifier">il8</span><span class="punctuation">;</span>
+<span class="type">int_least16_t</span> <span class="identifier">il16</span><span class="punctuation">;</span>
+<span class="type">int_least32_t</span> <span class="identifier">il32</span><span class="punctuation">;</span>
+<span class="type">int_least64_t</span> <span class="identifier">il64</span><span class="punctuation">;</span>
+<span class="type">uint_least8_t</span> <span class="identifier">ul8</span><span class="punctuation">;</span>
+<span class="type">uint_least16_t</span> <span class="identifier">ul16</span><span class="punctuation">;</span>
+<span class="type">uint_least32_t</span> <span class="identifier">ul32</span><span class="punctuation">;</span>
+<span class="type">uint_least64_t</span> <span class="identifier">ul64</span><span class="punctuation">;</span>
+<span class="type">int_fast8_t</span> <span class="identifier">if8</span><span class="punctuation">;</span>
+<span class="type">int_fast16_t</span> <span class="identifier">if16</span><span class="punctuation">;</span>
+<span class="type">int_fast32_t</span> <span class="identifier">if32</span><span class="punctuation">;</span>
+<span class="type">int_fast64_t</span> <span class="identifier">if64</span><span class="punctuation">;</span>
+<span class="type">uint_fast8_t</span> <span class="identifier">uf8</span><span class="punctuation">;</span>
+<span class="type">uint_fast16_t</span> <span class="identifier">uf16</span><span class="punctuation">;</span>
+<span class="type">uint_fast32_t</span> <span class="identifier">uf32</span><span class="punctuation">;</span>
+<span class="type">uint_fast64_t</span> <span class="identifier">uf64</span><span class="punctuation">;</span>
+<span class="type">intmax_t</span> <span class="identifier">maximum_signed</span><span class="punctuation">;</span>
+<span class="type">uintmax_t</span> <span class="identifier">maximum_unsigned</span><span class="punctuation">;</span>
+<span class="type">char8_t</span> <span class="identifier">utf8_character</span><span class="punctuation">;</span>
+<span class="type">char16_t</span> <span class="identifier">utf16_character</span><span class="punctuation">;</span>
+<span class="type">char32_t</span> <span class="identifier">utf32_character</span><span class="punctuation">;</span>
+<span class="type">time_t</span> <span class="identifier">time_value</span><span class="punctuation">;</span>
+<span class="type">clock_t</span> <span class="identifier">clock_value</span><span class="punctuation">;</span>
+<span class="type">va_list</span> <span class="identifier">argument_list</span><span class="punctuation">;</span>
+<span class="type">bool</span> <span class="identifier">c_bool</span><span class="punctuation">;</span>
+<span class="type">FILE</span> <span class="identifier">file_object</span><span class="punctuation">;</span>
+
+<span class="comment">/* C23 decimal and floating types */</span>
+<span class="type">_Decimal32</span> <span class="identifier">decimal32_value</span><span class="punctuation">;</span>
+<span class="type">_Decimal64</span> <span class="identifier">decimal64_value</span><span class="punctuation">;</span>
+<span class="type">_Decimal128</span> <span class="identifier">decimal128_value</span><span class="punctuation">;</span>
+<span class="type">_Float16</span> <span class="identifier">float16_value</span><span class="punctuation">;</span>
+<span class="type">_Float32</span> <span class="identifier">float32_value</span><span class="punctuation">;</span>
+<span class="type">_Float64</span> <span class="identifier">float64_value</span><span class="punctuation">;</span>
+<span class="type">_Float128</span> <span class="identifier">float128_value</span><span class="punctuation">;</span>
+<span class="keyword">_BitInt</span><span class="punctuation">(</span><span class="number">128</span><span class="punctuation">)</span> <span class="identifier">bit_integer</span><span class="punctuation">;</span>
+<span class="type">__int128</span> <span class="identifier">compiler_int128</span><span class="punctuation">;</span>
+<span class="type">__uint128_t</span> <span class="identifier">compiler_uint128</span><span class="punctuation">;</span>
+
+<span class="comment">/* Literals */</span>
+<span class="type">void</span> <span class="identifier">literals</span><span class="punctuation">(</span><span class="type">void</span><span class="punctuation">)</span>
+<span class="punctuation">{</span>
+    <span class="type">int</span> <span class="identifier">decimal_integer</span> <span class="operator">=</span> <span class="number">42</span><span class="punctuation">;</span>
+    <span class="type">int</span> <span class="identifier">octal_integer</span> <span class="operator">=</span> <span class="number">052</span><span class="punctuation">;</span>
+    <span class="type">int</span> <span class="identifier">hex_integer</span> <span class="operator">=</span> <span class="number">0x2A</span><span class="punctuation">;</span>
+    <span class="type">int</span> <span class="identifier">uppercase_hex_integer</span> <span class="operator">=</span> <span class="number">0X2A</span><span class="punctuation">;</span>
+    <span class="type">int</span> <span class="identifier">binary_integer</span> <span class="operator">=</span> <span class="number">0b101010</span><span class="punctuation">;</span>
+    <span class="type">int</span> <span class="identifier">uppercase_binary_integer</span> <span class="operator">=</span> <span class="number">0B101010</span><span class="punctuation">;</span>
+    <span class="type">unsigned</span> <span class="type">int</span> <span class="identifier">unsigned_integer_l</span> <span class="operator">=</span> <span class="number">42U</span><span class="punctuation">;</span>
+    <span class="type">long</span> <span class="identifier">long_integer</span> <span class="operator">=</span> <span class="number">42L</span><span class="punctuation">;</span>
+    <span class="type">long</span> <span class="type">long</span> <span class="identifier">long_long_integer</span> <span class="operator">=</span> <span class="number">42LL</span><span class="punctuation">;</span>
+    <span class="type">unsigned</span> <span class="type">long</span> <span class="type">long</span> <span class="identifier">ull_integer</span> <span class="operator">=</span> <span class="number">42ULL</span><span class="punctuation">;</span>
+    <span class="type">float</span> <span class="identifier">float_value</span> <span class="operator">=</span> <span class="number">42.0F</span><span class="punctuation">;</span>
+    <span class="type">float</span> <span class="identifier">exponent_float</span> <span class="operator">=</span> <span class="number">1.25e-3f</span><span class="punctuation">;</span>
+    <span class="type">double</span> <span class="identifier">exponent_double</span> <span class="operator">=</span> <span class="number">6.02E23</span><span class="punctuation">;</span>
+    <span class="type">double</span> <span class="identifier">hex_float</span> <span class="operator">=</span> <span class="number">0x1.fp3</span><span class="punctuation">;</span>
+
+    <span class="type">char</span> <span class="identifier">newline</span> <span class="operator">=</span> <span class="string">&#39;\n&#39;</span><span class="punctuation">;</span>
+    <span class="type">char</span> <span class="identifier">quote</span> <span class="operator">=</span> <span class="string">&#39;\&#39;&#39;</span><span class="punctuation">;</span>
+    <span class="type">char</span> <span class="identifier">escaped_backslash</span> <span class="operator">=</span> <span class="string">&#39;\\&#39;</span><span class="punctuation">;</span>
+    <span class="type">char</span> <span class="identifier">hexadecimal_escape</span> <span class="operator">=</span> <span class="string">&#39;\x41&#39;</span><span class="punctuation">;</span>
+    <span class="type">char</span> <span class="identifier">octal_escape</span> <span class="operator">=</span> <span class="string">&#39;\101&#39;</span><span class="punctuation">;</span>
+    <span class="keyword">const</span> <span class="type">char</span> <span class="operator">*</span><span class="identifier">text</span> <span class="operator">=</span> <span class="string">&quot;plain text&quot;</span><span class="punctuation">;</span>
+    <span class="keyword">const</span> <span class="type">char</span> <span class="operator">*</span><span class="identifier">escaped_text</span> <span class="operator">=</span> <span class="string">&quot;line\ntab\tquote:\&quot;backslash:\\&quot;</span><span class="punctuation">;</span>
+
+    <span class="type">int</span> <span class="identifier">true_value</span> <span class="operator">=</span> <span class="keyword">true</span><span class="punctuation">;</span>
+    <span class="type">int</span> <span class="identifier">false_value</span> <span class="operator">=</span> <span class="keyword">false</span><span class="punctuation">;</span>
+    <span class="type">void</span> <span class="operator">*</span><span class="identifier">null_pointer</span> <span class="operator">=</span> <span class="type">NULL</span><span class="punctuation">;</span>
+    <span class="type">void</span> <span class="operator">*</span><span class="identifier">c23_null_pointer</span> <span class="operator">=</span> <span class="keyword">nullptr</span><span class="punctuation">;</span>
+<span class="punctuation">}</span>
+
+<span class="comment">/* Storage classes and declaration specifiers */</span>
+<span class="keyword">static</span> <span class="type">int</span> <span class="identifier">static_variable</span><span class="punctuation">;</span>
+<span class="keyword">extern</span> <span class="type">int</span> <span class="identifier">external_variable</span><span class="punctuation">;</span>
+<span class="keyword">auto</span> <span class="type">int</span> <span class="identifier">automatic_variable</span><span class="punctuation">;</span>
+<span class="keyword">register</span> <span class="type">int</span> <span class="identifier">register_variable</span><span class="punctuation">;</span>
+<span class="keyword">const</span> <span class="keyword">volatile</span> <span class="type">int</span> <span class="operator">*</span><span class="identifier">qualified_pointer</span><span class="punctuation">;</span>
+<span class="keyword">restrict</span> <span class="type">int</span> <span class="operator">*</span><span class="identifier">restricted_pointer</span><span class="punctuation">;</span>
+<span class="keyword">_Atomic</span> <span class="type">int</span> <span class="identifier">atomic_variable</span><span class="punctuation">;</span>
+<span class="keyword">_Thread_local</span> <span class="type">int</span> <span class="identifier">thread_local_variable</span><span class="punctuation">;</span>
+<span class="keyword">thread_local</span> <span class="type">int</span> <span class="identifier">extension_thread_local</span><span class="punctuation">;</span>
+<span class="keyword">inline</span> <span class="type">int</span> <span class="identifier">inline_function</span><span class="punctuation">(</span><span class="type">int</span> <span class="identifier">value</span><span class="punctuation">)</span><span class="punctuation">;</span>
+<span class="keyword">_Noreturn</span> <span class="type">void</span> <span class="identifier">noreturn_function</span><span class="punctuation">(</span><span class="type">void</span><span class="punctuation">)</span><span class="punctuation">;</span>
+
+<span class="comment">/* Struct, union, enum, and typedef */</span>
+<span class="keyword">typedef</span> <span class="keyword">struct</span> <span class="identifier">NamedStruct</span>
+<span class="punctuation">{</span>
+    <span class="type">int</span> <span class="identifier">member</span><span class="punctuation">;</span>
+    <span class="keyword">struct</span> <span class="identifier">NamedStruct</span> <span class="operator">*</span><span class="identifier">next</span><span class="punctuation">;</span>
+    <span class="type">unsigned</span> <span class="identifier">bit_field</span> <span class="operator">:</span> <span class="number">3</span><span class="punctuation">;</span>
+<span class="punctuation">}</span> <span class="identifier">NamedStructAlias</span><span class="punctuation">;</span>
+
+<span class="keyword">typedef</span> <span class="keyword">union</span> <span class="identifier">NamedUnion</span>
+<span class="punctuation">{</span>
+    <span class="type">int</span> <span class="identifier">integer_member</span><span class="punctuation">;</span>
+    <span class="type">float</span> <span class="identifier">float_member</span><span class="punctuation">;</span>
+<span class="punctuation">}</span> <span class="identifier">NamedUnionAlias</span><span class="punctuation">;</span>
+
+<span class="keyword">enum</span> <span class="identifier">NamedEnum</span>
+<span class="punctuation">{</span>
+    <span class="identifier">ENUM_FIRST</span> <span class="operator">=</span> <span class="number">1</span><span class="punctuation">,</span>
+    <span class="identifier">ENUM_SECOND</span><span class="punctuation">,</span>
+    <span class="identifier">ENUM_DEFAULT</span> <span class="operator">=</span> <span class="number">99</span>
+<span class="punctuation">}</span><span class="punctuation">;</span>
+
+<span class="keyword">typedef</span> <span class="keyword">enum</span> <span class="identifier">NamedEnum</span> <span class="identifier">EnumAlias</span><span class="punctuation">;</span>
+
+<span class="comment">/* Pointers, arrays, function pointers, and declarators */</span>
+<span class="keyword">static</span> <span class="type">int</span> <span class="identifier">array</span><span class="punctuation">[</span><span class="number">10</span><span class="punctuation">]</span><span class="punctuation">;</span>
+<span class="keyword">static</span> <span class="type">int</span> <span class="identifier">multidimensional_array</span><span class="punctuation">[</span><span class="number">2</span><span class="punctuation">]</span><span class="punctuation">[</span><span class="number">3</span><span class="punctuation">]</span><span class="punctuation">;</span>
+<span class="keyword">static</span> <span class="type">int</span> <span class="operator">*</span><span class="identifier">pointer</span><span class="punctuation">;</span>
+<span class="keyword">static</span> <span class="type">int</span> <span class="operator">**</span><span class="identifier">pointer_to_pointer</span><span class="punctuation">;</span>
+<span class="type">int</span> <span class="punctuation">(</span><span class="operator">*</span><span class="identifier">function_pointer</span><span class="punctuation">)</span><span class="punctuation">(</span><span class="type">int</span><span class="punctuation">,</span> <span class="type">double</span><span class="punctuation">)</span><span class="punctuation">;</span>
+<span class="type">int</span> <span class="punctuation">(</span><span class="operator">*</span><span class="identifier">array_of_function_pointers</span><span class="punctuation">[</span><span class="number">4</span><span class="punctuation">]</span><span class="punctuation">)</span><span class="punctuation">(</span><span class="type">int</span><span class="punctuation">)</span><span class="punctuation">;</span>
+<span class="type">int</span> <span class="operator">*</span><span class="identifier">array_of_pointers</span><span class="punctuation">[</span><span class="number">4</span><span class="punctuation">]</span><span class="punctuation">;</span>
+<span class="type">int</span> <span class="punctuation">(</span><span class="operator">*</span><span class="identifier">pointer_to_array</span><span class="punctuation">)</span><span class="punctuation">[</span><span class="number">4</span><span class="punctuation">]</span><span class="punctuation">;</span>
+<span class="type">int</span> <span class="identifier">function_taking_pointer</span><span class="punctuation">(</span><span class="type">int</span> <span class="operator">*</span><span class="identifier">value</span><span class="punctuation">)</span><span class="punctuation">;</span>
+<span class="type">int</span> <span class="identifier">function_taking_array</span><span class="punctuation">(</span><span class="type">int</span> <span class="identifier">value</span><span class="punctuation">[</span><span class="number">10</span><span class="punctuation">]</span><span class="punctuation">)</span><span class="punctuation">;</span>
+
+<span class="comment">/* Statements and control-flow keywords */</span>
+<span class="type">int</span> <span class="identifier">control_flow</span><span class="punctuation">(</span><span class="type">int</span> <span class="identifier">value</span><span class="punctuation">)</span>
+<span class="punctuation">{</span>
+    <span class="keyword">if</span> <span class="punctuation">(</span><span class="identifier">value</span> <span class="operator">&lt;</span> <span class="number">0</span><span class="punctuation">)</span>
+        <span class="keyword">goto</span> <span class="identifier">negative</span><span class="punctuation">;</span>
+    <span class="keyword">else</span> <span class="keyword">if</span> <span class="punctuation">(</span><span class="identifier">value</span> <span class="operator">==</span> <span class="number">0</span><span class="punctuation">)</span>
+        <span class="identifier">value</span> <span class="operator">=</span> <span class="number">1</span><span class="punctuation">;</span>
+    <span class="keyword">else</span>
+        <span class="identifier">value</span> <span class="operator">+=</span> <span class="number">1</span><span class="punctuation">;</span>
+
+    <span class="keyword">switch</span> <span class="punctuation">(</span><span class="identifier">value</span><span class="punctuation">)</span>
+    <span class="punctuation">{</span>
+        <span class="keyword">case</span> <span class="number">1</span><span class="operator">:</span>
+            <span class="keyword">break</span><span class="punctuation">;</span>
+        <span class="keyword">case</span> <span class="number">2</span><span class="operator">:</span>
+            <span class="keyword">continue</span><span class="punctuation">;</span>
+        <span class="keyword">default</span><span class="operator">:</span>
+            <span class="identifier">value</span> <span class="operator">=</span> <span class="operator">-</span><span class="number">1</span><span class="punctuation">;</span>
+    <span class="punctuation">}</span>
+
+    <span class="keyword">for</span> <span class="punctuation">(</span><span class="type">int</span> <span class="identifier">i</span> <span class="operator">=</span> <span class="number">0</span><span class="punctuation">;</span> <span class="identifier">i</span> <span class="operator">&lt;</span> <span class="number">10</span><span class="punctuation">;</span> <span class="operator">++</span><span class="identifier">i</span><span class="punctuation">)</span>
+    <span class="punctuation">{</span>
+        <span class="keyword">if</span> <span class="punctuation">(</span><span class="identifier">i</span> <span class="operator">==</span> <span class="number">4</span><span class="punctuation">)</span>
+            <span class="keyword">continue</span><span class="punctuation">;</span>
+        <span class="keyword">if</span> <span class="punctuation">(</span><span class="identifier">i</span> <span class="operator">==</span> <span class="number">8</span><span class="punctuation">)</span>
+            <span class="keyword">break</span><span class="punctuation">;</span>
+    <span class="punctuation">}</span>
+
+    <span class="keyword">while</span> <span class="punctuation">(</span><span class="identifier">value</span> <span class="operator">&lt;</span> <span class="number">100</span><span class="punctuation">)</span>
+        <span class="identifier">value</span> <span class="operator">*=</span> <span class="number">2</span><span class="punctuation">;</span>
+
+    <span class="keyword">do</span>
+    <span class="punctuation">{</span>
+        <span class="identifier">value</span> <span class="operator">/=</span> <span class="number">2</span><span class="punctuation">;</span>
+    <span class="punctuation">}</span> <span class="keyword">while</span> <span class="punctuation">(</span><span class="identifier">value</span> <span class="operator">&gt;</span> <span class="number">1</span><span class="punctuation">)</span><span class="punctuation">;</span>
+
+<span class="identifier">negative</span><span class="operator">:</span>
+    <span class="keyword">return</span> <span class="identifier">value</span><span class="punctuation">;</span>
+<span class="punctuation">}</span>
+
+<span class="comment">/* Operators: arithmetic */</span>
+<span class="type">void</span> <span class="identifier">arithmetic_operators</span><span class="punctuation">(</span><span class="type">int</span> <span class="identifier">a</span><span class="punctuation">,</span> <span class="type">int</span> <span class="identifier">b</span><span class="punctuation">)</span>
+<span class="punctuation">{</span>
+    <span class="type">int</span> <span class="identifier">result</span><span class="punctuation">;</span>
+    <span class="identifier">result</span> <span class="operator">=</span> <span class="identifier">a</span> <span class="operator">+</span> <span class="identifier">b</span><span class="punctuation">;</span>
+    <span class="identifier">result</span> <span class="operator">=</span> <span class="identifier">a</span> <span class="operator">-</span> <span class="identifier">b</span><span class="punctuation">;</span>
+    <span class="identifier">result</span> <span class="operator">=</span> <span class="identifier">a</span> <span class="operator">*</span> <span class="identifier">b</span><span class="punctuation">;</span>
+    <span class="identifier">result</span> <span class="operator">=</span> <span class="identifier">a</span> <span class="operator">/</span> <span class="identifier">b</span><span class="punctuation">;</span>
+    <span class="identifier">result</span> <span class="operator">=</span> <span class="identifier">a</span> <span class="operator">%</span> <span class="identifier">b</span><span class="punctuation">;</span>
+    <span class="identifier">result</span> <span class="operator">=</span> <span class="operator">+</span><span class="identifier">a</span><span class="punctuation">;</span>
+    <span class="identifier">result</span> <span class="operator">=</span> <span class="operator">-</span><span class="identifier">b</span><span class="punctuation">;</span>
+    <span class="identifier">result</span><span class="operator">++</span><span class="punctuation">;</span>
+    <span class="operator">++</span><span class="identifier">result</span><span class="punctuation">;</span>
+    <span class="identifier">result</span><span class="operator">--</span><span class="punctuation">;</span>
+    <span class="operator">--</span><span class="identifier">result</span><span class="punctuation">;</span>
+<span class="punctuation">}</span>
+
+<span class="comment">/* Operators: assignment and compound assignment */</span>
+<span class="type">void</span> <span class="identifier">assignment_operators</span><span class="punctuation">(</span><span class="type">int</span> <span class="identifier">a</span><span class="punctuation">)</span>
+<span class="punctuation">{</span>
+    <span class="type">int</span> <span class="identifier">r</span> <span class="operator">=</span> <span class="identifier">a</span><span class="punctuation">;</span>
+    <span class="identifier">r</span> <span class="operator">+=</span> <span class="identifier">a</span><span class="punctuation">;</span>
+    <span class="identifier">r</span> <span class="operator">-=</span> <span class="identifier">a</span><span class="punctuation">;</span>
+    <span class="identifier">r</span> <span class="operator">*=</span> <span class="identifier">a</span><span class="punctuation">;</span>
+    <span class="identifier">r</span> <span class="operator">/=</span> <span class="identifier">a</span><span class="punctuation">;</span>
+    <span class="identifier">r</span> <span class="operator">%=</span> <span class="identifier">a</span><span class="punctuation">;</span>
+    <span class="identifier">r</span> <span class="operator">&lt;&lt;=</span> <span class="number">1</span><span class="punctuation">;</span>
+    <span class="identifier">r</span> <span class="operator">&gt;&gt;=</span> <span class="number">1</span><span class="punctuation">;</span>
+    <span class="identifier">r</span> <span class="operator">&amp;=</span> <span class="identifier">a</span><span class="punctuation">;</span>
+    <span class="identifier">r</span> <span class="operator">|=</span> <span class="identifier">a</span><span class="punctuation">;</span>
+    <span class="identifier">r</span> <span class="operator">^=</span> <span class="identifier">a</span><span class="punctuation">;</span>
+<span class="punctuation">}</span>
+
+<span class="comment">/* Operators: comparison and logical */</span>
+<span class="type">void</span> <span class="identifier">comparison_operators</span><span class="punctuation">(</span><span class="type">int</span> <span class="identifier">a</span><span class="punctuation">,</span> <span class="type">int</span> <span class="identifier">b</span><span class="punctuation">)</span>
+<span class="punctuation">{</span>
+    <span class="type">int</span> <span class="identifier">result</span><span class="punctuation">;</span>
+    <span class="identifier">result</span> <span class="operator">=</span> <span class="identifier">a</span> <span class="operator">==</span> <span class="identifier">b</span><span class="punctuation">;</span>
+    <span class="identifier">result</span> <span class="operator">=</span> <span class="identifier">a</span> <span class="operator">!=</span> <span class="identifier">b</span><span class="punctuation">;</span>
+    <span class="identifier">result</span> <span class="operator">=</span> <span class="identifier">a</span> <span class="operator">&lt;</span> <span class="identifier">b</span><span class="punctuation">;</span>
+    <span class="identifier">result</span> <span class="operator">=</span> <span class="identifier">a</span> <span class="operator">&lt;=</span> <span class="identifier">b</span><span class="punctuation">;</span>
+    <span class="identifier">result</span> <span class="operator">=</span> <span class="identifier">a</span> <span class="operator">&gt;</span> <span class="identifier">b</span><span class="punctuation">;</span>
+    <span class="identifier">result</span> <span class="operator">=</span> <span class="identifier">a</span> <span class="operator">&gt;=</span> <span class="identifier">b</span><span class="punctuation">;</span>
+    <span class="identifier">result</span> <span class="operator">=</span> <span class="identifier">a</span> <span class="operator">&amp;&amp;</span> <span class="identifier">b</span><span class="punctuation">;</span>
+    <span class="identifier">result</span> <span class="operator">=</span> <span class="identifier">a</span> <span class="operator">||</span> <span class="identifier">b</span><span class="punctuation">;</span>
+    <span class="identifier">result</span> <span class="operator">=</span> <span class="operator">!</span><span class="identifier">a</span><span class="punctuation">;</span>
+<span class="punctuation">}</span>
+
+<span class="comment">/* Operators: bitwise, shift, ternary, comma, and size */</span>
+<span class="type">void</span> <span class="identifier">bitwise_operators</span><span class="punctuation">(</span><span class="type">unsigned</span> <span class="type">int</span> <span class="identifier">a</span><span class="punctuation">,</span> <span class="type">unsigned</span> <span class="type">int</span> <span class="identifier">b</span><span class="punctuation">)</span>
+<span class="punctuation">{</span>
+    <span class="type">unsigned</span> <span class="type">int</span> <span class="identifier">result</span><span class="punctuation">;</span>
+    <span class="identifier">result</span> <span class="operator">=</span> <span class="identifier">a</span> <span class="operator">&amp;</span> <span class="identifier">b</span><span class="punctuation">;</span>
+    <span class="identifier">result</span> <span class="operator">=</span> <span class="identifier">a</span> <span class="operator">|</span> <span class="identifier">b</span><span class="punctuation">;</span>
+    <span class="identifier">result</span> <span class="operator">=</span> <span class="identifier">a</span> <span class="operator">^</span> <span class="identifier">b</span><span class="punctuation">;</span>
+    <span class="identifier">result</span> <span class="operator">=</span> <span class="operator">~</span><span class="identifier">a</span><span class="punctuation">;</span>
+    <span class="identifier">result</span> <span class="operator">=</span> <span class="identifier">a</span> <span class="operator">&lt;&lt;</span> <span class="number">2</span><span class="punctuation">;</span>
+    <span class="identifier">result</span> <span class="operator">=</span> <span class="identifier">b</span> <span class="operator">&gt;&gt;</span> <span class="number">2</span><span class="punctuation">;</span>
+    <span class="identifier">result</span> <span class="operator">=</span> <span class="punctuation">(</span><span class="identifier">a</span> <span class="operator">&gt;</span> <span class="identifier">b</span><span class="punctuation">)</span> <span class="operator">?</span> <span class="identifier">a</span> <span class="operator">:</span> <span class="identifier">b</span><span class="punctuation">;</span>
+    <span class="identifier">result</span> <span class="operator">=</span> <span class="punctuation">(</span><span class="keyword">sizeof</span><span class="punctuation">(</span><span class="type">unsigned</span> <span class="type">int</span><span class="punctuation">)</span><span class="punctuation">,</span> <span class="keyword">sizeof</span><span class="punctuation">(</span><span class="identifier">result</span><span class="punctuation">)</span><span class="punctuation">)</span><span class="punctuation">;</span>
+<span class="punctuation">}</span>
+
+<span class="comment">/* Operators: address, dereference, member access, and subscripting */</span>
+<span class="type">void</span> <span class="identifier">member_operators</span><span class="punctuation">(</span><span class="identifier">NamedStruct</span> <span class="operator">*</span><span class="identifier">object</span><span class="punctuation">)</span>
+<span class="punctuation">{</span>
+    <span class="type">int</span> <span class="identifier">value</span> <span class="operator">=</span> <span class="identifier">object</span><span class="operator">-&gt;</span><span class="identifier">member</span><span class="punctuation">;</span>
+    <span class="identifier">NamedStructAlias</span> <span class="identifier">copy</span> <span class="operator">=</span> <span class="operator">*</span><span class="identifier">object</span><span class="punctuation">;</span>
+    <span class="identifier">value</span> <span class="operator">=</span> <span class="identifier">object</span><span class="operator">.</span><span class="identifier">member</span><span class="punctuation">;</span>
+    <span class="identifier">value</span> <span class="operator">=</span> <span class="identifier">object</span><span class="punctuation">[</span><span class="number">0</span><span class="punctuation">]</span><span class="operator">.</span><span class="identifier">member</span><span class="punctuation">;</span>
+    <span class="type">int</span> <span class="operator">*</span><span class="identifier">address</span> <span class="operator">=</span> <span class="operator">&amp;</span><span class="identifier">value</span><span class="punctuation">;</span>
+    <span class="type">int</span> <span class="identifier">dereferenced</span> <span class="operator">=</span> <span class="operator">*</span><span class="identifier">address</span><span class="punctuation">;</span>
+<span class="punctuation">}</span>
+
+<span class="comment">/* sizeof and alignas/alignof */</span>
+<span class="type">void</span> <span class="identifier">size_operators</span><span class="punctuation">(</span><span class="type">void</span><span class="punctuation">)</span>
+<span class="punctuation">{</span>
+    <span class="keyword">_Alignas</span><span class="punctuation">(</span><span class="type">long</span> <span class="type">double</span><span class="punctuation">)</span> <span class="keyword">alignas</span><span class="punctuation">(</span><span class="number">16</span><span class="punctuation">)</span> <span class="type">char</span> <span class="identifier">aligned_buffer</span><span class="punctuation">[</span><span class="number">64</span><span class="punctuation">]</span><span class="punctuation">;</span>
+    <span class="type">size_t</span> <span class="identifier">size1</span> <span class="operator">=</span> <span class="keyword">sizeof</span><span class="punctuation">(</span><span class="identifier">aligned_buffer</span><span class="punctuation">)</span><span class="punctuation">;</span>
+    <span class="type">size_t</span> <span class="identifier">size2</span> <span class="operator">=</span> <span class="keyword">sizeof</span><span class="punctuation">(</span><span class="identifier">aligned_buffer</span><span class="punctuation">[</span><span class="number">0</span><span class="punctuation">]</span><span class="punctuation">)</span><span class="punctuation">;</span>
+    <span class="type">size_t</span> <span class="identifier">alignment1</span> <span class="operator">=</span> <span class="keyword">alignof</span><span class="punctuation">(</span><span class="identifier">aligned_buffer</span><span class="punctuation">)</span><span class="punctuation">;</span>
+    <span class="type">size_t</span> <span class="identifier">alignment2</span> <span class="operator">=</span> <span class="keyword">_Alignof</span><span class="punctuation">(</span><span class="type">long</span> <span class="type">double</span><span class="punctuation">)</span><span class="punctuation">;</span>
+    <span class="type">size_t</span> <span class="identifier">offset</span> <span class="operator">=</span> <span class="identifier">offsetof</span><span class="punctuation">(</span><span class="identifier">NamedStruct</span><span class="punctuation">,</span> <span class="identifier">member</span><span class="punctuation">)</span><span class="punctuation">;</span>
+<span class="punctuation">}</span>
+
+<span class="comment">/* C11 and C23 standard constructs */</span>
+<span class="type">void</span> <span class="identifier">standard_constructs</span><span class="punctuation">(</span><span class="type">void</span><span class="punctuation">)</span>
+<span class="punctuation">{</span>
+    <span class="keyword">_Static_assert</span><span class="punctuation">(</span><span class="number">1</span><span class="punctuation">,</span> <span class="string">&quot;compile-time assertion&quot;</span><span class="punctuation">)</span><span class="punctuation">;</span>
+    <span class="keyword">static_assert</span><span class="punctuation">(</span><span class="keyword">true</span><span class="punctuation">,</span> <span class="string">&quot;C23 assertion&quot;</span><span class="punctuation">)</span><span class="punctuation">;</span>
+
+    <span class="keyword">_Atomic</span> <span class="type">int</span> <span class="identifier">atomic_value</span><span class="punctuation">;</span>
+    <span class="punctuation">(</span><span class="type">void</span><span class="punctuation">)</span><span class="identifier">atomic_value</span><span class="punctuation">;</span>
+
+    <span class="type">int</span> <span class="identifier">generic_value</span> <span class="operator">=</span> <span class="keyword">_Generic</span><span class="punctuation">(</span><span class="number">1</span><span class="punctuation">,</span>
+        <span class="type">int</span><span class="operator">:</span> <span class="number">10</span><span class="punctuation">,</span>
+        <span class="type">double</span><span class="operator">:</span> <span class="number">20</span><span class="punctuation">,</span>
+        <span class="keyword">default</span><span class="operator">:</span> <span class="number">30</span><span class="punctuation">)</span><span class="punctuation">;</span>
+
+    <span class="keyword">alignas</span><span class="punctuation">(</span><span class="number">8</span><span class="punctuation">)</span> <span class="type">int</span> <span class="identifier">c23_aligned</span><span class="punctuation">;</span>
+    <span class="keyword">constexpr</span> <span class="type">int</span> <span class="identifier">c23_constant</span> <span class="operator">=</span> <span class="number">7</span><span class="punctuation">;</span>
+
+    <span class="keyword">_Noreturn</span> <span class="type">void</span> <span class="identifier">impossible</span><span class="punctuation">(</span><span class="type">void</span><span class="punctuation">)</span><span class="punctuation">;</span>
+<span class="punctuation">}</span>
+
+<span class="comment">/* Decimal and complex built-in forms */</span>
+<span class="type">void</span> <span class="identifier">decimal_constructs</span><span class="punctuation">(</span><span class="type">void</span><span class="punctuation">)</span>
+<span class="punctuation">{</span>
+    <span class="type">_Decimal32</span> <span class="identifier">d32</span> <span class="operator">=</span> <span class="number">1.25</span><span class="identifier">df</span><span class="punctuation">;</span>
+    <span class="type">_Decimal64</span> <span class="identifier">d64</span> <span class="operator">=</span> <span class="number">2.50</span><span class="identifier">dd</span><span class="punctuation">;</span>
+    <span class="type">_Decimal128</span> <span class="identifier">d128</span> <span class="operator">=</span> <span class="number">3.75</span><span class="identifier">dl</span><span class="punctuation">;</span>
+<span class="punctuation">}</span>
+
+<span class="comment">/* GNU and compiler extension keywords */</span>
+<span class="keyword">__extension__</span> <span class="keyword">typedef</span> <span class="type">__int128</span> <span class="identifier">native_128</span><span class="punctuation">;</span>
+<span class="keyword">__typeof__</span><span class="punctuation">(</span><span class="type">int</span><span class="punctuation">)</span> <span class="identifier">typeof_alias</span><span class="punctuation">;</span>
+<span class="keyword">__typeof_unqual__</span><span class="punctuation">(</span><span class="keyword">const</span> <span class="type">int</span><span class="punctuation">)</span> <span class="identifier">unqualified_type_alias</span><span class="punctuation">;</span>
+<span class="keyword">typeof</span><span class="punctuation">(</span><span class="type">int</span><span class="punctuation">)</span> <span class="identifier">typeof_alias_c</span><span class="punctuation">;</span>
+<span class="keyword">typeof_unqual</span><span class="punctuation">(</span><span class="keyword">const</span> <span class="type">int</span><span class="punctuation">)</span> <span class="identifier">unqualified_type_alias_c</span><span class="punctuation">;</span>
+
+<span class="keyword">__attribute__</span><span class="punctuation">(</span><span class="punctuation">(</span><span class="identifier">aligned</span><span class="punctuation">(</span><span class="number">16</span><span class="punctuation">)</span><span class="punctuation">,</span> <span class="identifier">used</span><span class="punctuation">)</span><span class="punctuation">)</span> <span class="type">int</span> <span class="identifier">attributed_variable</span><span class="punctuation">;</span>
+<span class="keyword">__declspec</span><span class="punctuation">(</span><span class="identifier">align</span><span class="punctuation">(</span><span class="number">16</span><span class="punctuation">)</span><span class="punctuation">)</span> <span class="type">int</span> <span class="identifier">declspec_variable</span><span class="punctuation">;</span>
+
+<span class="keyword">__asm__</span> <span class="keyword">volatile</span><span class="punctuation">(</span><span class="string">&quot;nop&quot;</span><span class="punctuation">)</span><span class="punctuation">;</span>
+<span class="keyword">asm</span><span class="punctuation">(</span><span class="string">&quot;nop&quot;</span><span class="punctuation">)</span><span class="punctuation">;</span>
+
+<span class="comment">/* Preprocessor pragma forms */</span>
+<span class="preprocessor">#pragma pack(push, 1)
+</span>
+<span class="keyword">struct</span> <span class="identifier">PackedStruct</span>
+<span class="punctuation">{</span>
+    <span class="type">char</span> <span class="identifier">first</span><span class="punctuation">;</span>
+    <span class="type">int</span> <span class="identifier">second</span><span class="punctuation">;</span>
+<span class="punctuation">}</span><span class="punctuation">;</span>
+<span class="preprocessor">#pragma pack(pop)
+</span>
+
+<span class="preprocessor">#ifdef EXISTING_MACRO
+</span>
+    <span class="type">int</span> <span class="identifier">conditional_true</span><span class="punctuation">;</span>
+<span class="preprocessor">#endif
+</span>
+
+<span class="preprocessor">#ifndef EXISTING_MACRO
+</span>
+    <span class="type">int</span> <span class="identifier">conditional_false</span><span class="punctuation">;</span>
+<span class="preprocessor">#endif
+</span>
+
+<span class="preprocessor">#undef TEMPORARY_MACRO
+</span>
+
+<span class="preprocessor">#define TEMPORARY_MACRO 123
+</span>
+<span class="identifier">TEMPORARY_MACRO</span>
+</code>
+</pre>

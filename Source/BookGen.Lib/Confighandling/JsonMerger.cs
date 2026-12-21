@@ -7,12 +7,6 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 
-
-//-----------------------------------------------------------------------------
-// (c) 2019-2026 Ruzsinszki Gábor
-// This code is licensed under MIT license (see LICENSE for details)
-//-----------------------------------------------------------------------------
-
 using BookGen.Vfs;
 
 namespace BookGen.Lib.Confighandling;
@@ -86,6 +80,6 @@ internal sealed class JsonMerger
         throw new InvalidOperationException("Merging resulted in invalid object");
     }
 
-    public T? Deserialize<T>(JsonSerializerContext jsonSerializerContext)
-        => JsonSerializer.Deserialize<T>(_baseObject, JsonOptions.Create(jsonSerializerContext));
+    public T? Deserialize<T>()
+        => _baseObject.Deserialize<T>(JsonOptions.Default);
 }

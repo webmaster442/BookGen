@@ -32,7 +32,7 @@ internal sealed class CreateItems : PipeLineStep<SyndicationFeedState>
         var imgService = new ImgService(environment.Source, logger, environment.Configuration.FeedConfig.Images);
         var cached = new CachedImageService(imgService, _memoryCache);
 
-        using var renderInterop = new RenderInterop(environment, environment.ProgramPathResolver, environment.Configuration.FeedConfig.Images);
+        using var renderInterop = new RenderInterop(environment, environment.RenderInteropSettings, logger, environment.Configuration.FeedConfig.Images);
 
         var settings = new MarkdownRenderSettings(cached)
         {

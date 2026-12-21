@@ -30,7 +30,7 @@ internal sealed class RenderIndexPage : PipeLineStep<StaticWebState>
         var cached = new CachedImageService(imgService, _memoryCache);
         var renderer = new TemplateEngine(logger, environment);
 
-        using var renderInterop = new RenderInterop(environment, environment.ProgramPathResolver, environment.Configuration.StaticWebsiteConfig.Images);
+        using var renderInterop = new RenderInterop(environment, environment.RenderInteropSettings, logger, environment.Configuration.StaticWebsiteConfig.Images);
 
         var settings = new MarkdownRenderSettings(cached)
         {

@@ -21,7 +21,7 @@ internal sealed class BuildEpub : BuildCommandBase
 {
     public BuildEpub(IWritableFileSystem soruce,
                      IWritableFileSystem target,
-                     IProgramPathResolver programPathResolver,
+                     IRenderinteropSettingsResolver programPathResolver,
                      ILogger logger,
                      IAssetSource assetSource,
                      IMemoryCache memoryCache)

@@ -23,12 +23,12 @@ internal sealed class PreviewCommand : AsyncCommand<BookGenArgumentBase>
 {
     private readonly IWritableFileSystem _fs;
     private readonly ILogger _log;
-    private readonly IProgramPathResolver _programPathResolver;
+    private readonly IRenderinteropSettingsResolver _programPathResolver;
     private readonly IAssetSource _assetSource;
 
     public PreviewCommand(IWritableFileSystem source,
                           ILogger logger,
-                          IProgramPathResolver programPathResolver,
+                          IRenderinteropSettingsResolver programPathResolver,
                           IAssetSource assetSource)
     {
         _fs = source;

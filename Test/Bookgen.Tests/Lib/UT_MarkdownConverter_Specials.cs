@@ -3,12 +3,12 @@
 // This code is licensed under MIT license (see LICENSE for details)
 //-----------------------------------------------------------------------------
 
-using AngleSharp.Html;
-
 using BookGen.Lib.Domain.IO.Configuration;
 using BookGen.Lib.Rendering.Images;
 using BookGen.Lib.Rendering.Markdown;
 using BookGen.Lib.Rendering.Markdown.RenderInterop;
+
+using Microsoft.Extensions.Logging;
 
 using Moq;
 
@@ -18,6 +18,7 @@ namespace Bookgen.Tests.Lib;
 internal sealed class UT_MarkdownConverter_Specials
 {
     private Mock<IImgService> _imgServiceMock;
+    private Mock<ILogger> _loggerMock;
     private MarkdownRenderSettings _settings;
     private TestEnvironment _testEnvironment;
     private RenderInterop _renderInterop;
@@ -28,7 +29,8 @@ internal sealed class UT_MarkdownConverter_Specials
     {
         _testEnvironment = new TestEnvironment();
         _imgServiceMock = new Mock<IImgService>(MockBehavior.Strict);
-        _renderInterop = new RenderInterop(_testEnvironment, _testEnvironment.ProgramPathResolver, new ImageConfig()
+        _loggerMock = new Mock<ILogger>(MockBehavior.Strict);
+        _renderInterop = new RenderInterop(_testEnvironment, _testEnvironment.RenderInteropSettings, _loggerMock.Object, new ImageConfig()
         {
             SvgRecode = SvgRecodeOption.AsPng
         });
@@ -98,7 +100,7 @@ internal sealed class UT_MarkdownConverter_Specials
             ```
             """;
 
-        using var interop = new RenderInterop(_testEnvironment, _testEnvironment.ProgramPathResolver, new ImageConfig
+        using var interop = new RenderInterop(_testEnvironment, _testEnvironment.RenderInteropSettings, _loggerMock.Object, new ImageConfig
         {
             SvgRecode = SvgRecodeOption.Passtrough
         });
@@ -184,7 +186,7 @@ internal sealed class UT_MarkdownConverter_Specials
     [TestCase("Press <<Ctrl+O>> to open <http://www.example.com>", "<p>Press <kbd>Ctrl+O</kbd> to open <a href=\"http://www.example.com\">http://www.example.com</a></p>\n")]
     public void EnsureThat_Kbd_Tag_Works(string input, string expected)
     {
-        using var interop = new RenderInterop(_testEnvironment, _testEnvironment.ProgramPathResolver, new ImageConfig
+        using var interop = new RenderInterop(_testEnvironment, _testEnvironment.RenderInteropSettings, _loggerMock.Object, new ImageConfig
         {
             SvgRecode = SvgRecodeOption.Passtrough
         });
@@ -208,7 +210,7 @@ internal sealed class UT_MarkdownConverter_Specials
     [Test]
     public void EnsureThat_Math_Block_Works()
     {
-        using var interop = new RenderInterop(_testEnvironment, _testEnvironment.ProgramPathResolver, new ImageConfig
+        using var interop = new RenderInterop(_testEnvironment, _testEnvironment.RenderInteropSettings, _loggerMock.Object, new ImageConfig
         {
             SvgRecode = SvgRecodeOption.Passtrough
         });
@@ -275,7 +277,7 @@ internal sealed class UT_MarkdownConverter_Specials
     [TestCase(Ssv)]
     public void EnsureThat_Language_Csv_Works(string input)
     {
-        using var interop = new RenderInterop(_testEnvironment, _testEnvironment.ProgramPathResolver, new ImageConfig
+        using var interop = new RenderInterop(_testEnvironment, _testEnvironment.RenderInteropSettings, _loggerMock.Object, new ImageConfig
         {
             SvgRecode = SvgRecodeOption.Passtrough
         });

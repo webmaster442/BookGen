@@ -63,11 +63,35 @@ public sealed class DotEnvSettings
         return defaultValue;
     }
 
+    public TValue GetEnumValueOrDefault<TValue>(string key, TValue defaultValue)
+        where TValue : struct, Enum
+    {
+        if (_keyValues.TryGetValue(key, out string? value) 
+            && Enum.TryParse<TValue>(value, out TValue parsedValue))
+        {
+            return parsedValue;
+        }
+        return defaultValue;
+    }
+
     public bool TryGetValue<TValue>(string key, [MaybeNullWhen(false)] out TValue? value)
         where TValue : IParsable<TValue>
     {
         if (_keyValues.TryGetValue(key, out string? strValue)
             && TValue.TryParse(strValue, null, out TValue? parsedValue))
+        {
+            value = parsedValue;
+            return true;
+        }
+        value = default;
+        return false;
+    }
+
+    public bool TryGetEnumValue<TValue>(string key, [MaybeNullWhen(false)] out TValue? value)
+        where TValue : struct, Enum
+    {
+        if (_keyValues.TryGetValue(key, out string? strValue)
+            && Enum.TryParse<TValue>(strValue, out TValue parsedValue))
         {
             value = parsedValue;
             return true;

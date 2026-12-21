@@ -23,7 +23,7 @@ internal sealed class Math2SvgCommand : AsyncCommand<Math2SvgCommand.Arguments>,
 {
     private readonly ILogger _log;
     private readonly IWritableFileSystem _fileSystem;
-    private readonly IProgramPathResolver _programPathResolver;
+    private readonly IRenderinteropSettingsResolver _programPathResolver;
     private readonly IAssetSource _assets;
 
     internal sealed class Arguments : ArgumentsBase
@@ -64,13 +64,13 @@ internal sealed class Math2SvgCommand : AsyncCommand<Math2SvgCommand.Arguments>,
 
     private readonly IRenderInterop _renderInterop;
 
-    public Math2SvgCommand(ILogger log, IWritableFileSystem fileSystem, IProgramPathResolver programPathResolver, IAssetSource assetSource)
+    public Math2SvgCommand(ILogger log, IWritableFileSystem fileSystem, IRenderinteropSettingsResolver programPathResolver, IAssetSource assetSource)
     {
         _log = log;
         _fileSystem = fileSystem;
         _programPathResolver = programPathResolver;
         _assets = assetSource;
-        _renderInterop = IRenderInterop.CreateForSvg(_assets, _programPathResolver);
+        _renderInterop = IRenderInterop.CreateForSvg(_assets, _programPathResolver, _log);
     }
 
     public void Dispose()

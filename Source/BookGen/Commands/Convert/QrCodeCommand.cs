@@ -61,15 +61,15 @@ internal sealed class QrCodeCommand : AsyncCommand<QrCodeCommand.Arguments>, IDi
     private readonly IWritableFileSystem _fileSystem;
     private readonly IAssetSource _assetSource;
     private readonly IRenderInterop _renderInteop;
-    private readonly IProgramPathResolver _programPathResolver;
+    private readonly IRenderinteropSettingsResolver _programPathResolver;
 
-    public QrCodeCommand(ILogger log, IWritableFileSystem fileSystem, IProgramPathResolver programPathResolver, IAssetSource assetSource)
+    public QrCodeCommand(ILogger log, IWritableFileSystem fileSystem, IRenderinteropSettingsResolver programPathResolver, IAssetSource assetSource)
     {
         _log = log;
         _fileSystem = fileSystem;
         _programPathResolver = programPathResolver;
         _assetSource = assetSource;
-        _renderInteop = IRenderInterop.CreateForSvg(_assetSource, _programPathResolver);
+        _renderInteop = IRenderInterop.CreateForSvg(_assetSource, _programPathResolver, _log);
     }
 
     public void Dispose()

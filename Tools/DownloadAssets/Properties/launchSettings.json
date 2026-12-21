@@ -1,0 +1,16 @@
+{
+  "profiles": {
+    "DownloadAssets": {
+      "commandName": "Project"
+    },
+    "DownloadAssets Vs debug": {
+      "commandName": "Project",
+      "workingDirectory": "../../"
+    },
+    "PlatformOnly Vs debug": {
+      "commandName": "Project",
+      "commandLineArgs": "--matching-platform-only",
+      "workingDirectory": "../../"
+    }
+  }
+}

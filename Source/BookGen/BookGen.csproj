@@ -15,6 +15,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- .NET 11 Crossgen2 fails on ClearScript.Windows.Core; keep it as IL for runtime JIT compilation. -->
+    <PublishReadyToRunExclude Include="ClearScript.Windows.Core.dll" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\BookGen.Api\BookGen.Api.csproj" />
     <ProjectReference Include="..\BookGen.Cli\BookGen.Cli.csproj" />
     <ProjectReference Include="..\BookGen.Contents\BookGen.Contents.csproj" />

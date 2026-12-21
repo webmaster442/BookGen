@@ -126,7 +126,7 @@ internal sealed class CreateWpPages : PipeLineStep<WpState>
         var cached = new CachedImageService(imgService, _memoryCache);
         var renderer = new TemplateEngine(logger, environment);
 
-        using var renderInterop = new RenderInterop(environment, environment.ProgramPathResolver, environment.Configuration.WordpressConfig.Images);
+        using var renderInterop = new RenderInterop(environment, environment.RenderInteropSettings, logger, environment.Configuration.WordpressConfig.Images);
 
         var settings = new MarkdownRenderSettings(cached)
         {

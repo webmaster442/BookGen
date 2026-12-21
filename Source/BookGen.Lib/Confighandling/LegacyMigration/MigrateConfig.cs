@@ -58,7 +58,7 @@ internal sealed class MigrateConfig : IMigrationStep
             }
         };
 
-        await foler.SerializeAsync(FileNameConstants.ConfigFile, config, SerializerContexts.ConfigContext.Default, writeSchema: true);
+        await foler.SerializeAsync(FileNameConstants.ConfigFile, config, writeSchema: true);
 
         return true;
     }

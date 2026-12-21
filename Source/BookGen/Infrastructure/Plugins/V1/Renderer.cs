@@ -42,7 +42,7 @@ internal sealed class Renderer : IRenderer
         var imgService = new ImgService(environment.Source, logger, imgConfig);
         var cachedImageService = new CachedImageService(imgService, memoryCache);
 
-        _renderInterop = new RenderInterop(environment, environment.ProgramPathResolver, imgConfig);
+        _renderInterop = new RenderInterop(environment, environment.RenderInteropSettings, logger, imgConfig);
 
         _markdownRenderSettings = new MarkdownRenderSettings(cachedImageService)
         {

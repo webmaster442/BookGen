@@ -64,7 +64,7 @@ public class UT_JsonMerger
         JsonMerger sut = new JsonMerger(node1!);
         sut.Merge(nodeOverlay!);
 
-        Config? result = sut.Deserialize<Config>(SerializerContexts.ConfigContext.Default);
+        Config? result = sut.Deserialize<Config>();
 
         Assert.That(result, Is.Not.Null);
 

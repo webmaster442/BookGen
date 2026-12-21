@@ -11,18 +11,10 @@ namespace BookGen.Shellprog.CommandCode.Organize;
 internal sealed class RuleLoader
 {
     private readonly string _ruleFile;
-    private readonly JsonSerializerOptions _options;
     private const string RuleName = ".organize";
 
     public RuleLoader(string folder)
     {
-        _options = new JsonSerializerOptions
-        {
-            WriteIndented = true,
-            ReadCommentHandling = JsonCommentHandling.Skip,
-            AllowTrailingCommas = true,
-            PropertyNamingPolicy = JsonNamingPolicy.CamelCase
-        };
         _ruleFile = Path.Combine(folder, RuleName);
     }
 
@@ -42,7 +34,7 @@ internal sealed class RuleLoader
 
     private void CreateDefaultFile()
     {
-        var collection = JsonSerializer.Serialize(DefaultRulesProvider.Defaults.ToArray(), _options);
+        var collection = JsonSerializer.Serialize(DefaultRulesProvider.Defaults.ToArray(), OrganizeRuleJsonContext.Default.OrganizeRuleArray);
         File.WriteAllText(_ruleFile, collection);
     }
 
@@ -57,7 +49,7 @@ internal sealed class RuleLoader
 
     private OrganizeRule[] Deserialize()
     {
-        OrganizeRule[]? collection = JsonSerializer.Deserialize<OrganizeRule[]>(File.ReadAllText(_ruleFile), _options);
+        OrganizeRule[]? collection = JsonSerializer.Deserialize<OrganizeRule[]>(File.ReadAllText(_ruleFile), OrganizeRuleJsonContext.Default.OrganizeRuleArray);
         return collection?.Length > 0 ? collection : [];
     }
 }

@@ -38,7 +38,7 @@ internal sealed class RenderPagesForPostProcess : PipeLineStep<PostProcessState>
 
         var cached = new CachedImageService(imgService, _memoryCache);
 
-        using var renderInterop = new RenderInterop(environment, environment.ProgramPathResolver, imgConfig);
+        using var renderInterop = new RenderInterop(environment, environment.RenderInteropSettings, logger, imgConfig);
 
         var settings = new MarkdownRenderSettings(cached)
         {

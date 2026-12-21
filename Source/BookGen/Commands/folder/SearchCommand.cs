@@ -52,9 +52,9 @@ internal sealed class SearchCommand : AsyncCommand<SearchCommand.Arguments>
     private readonly IWritableFileSystem _soruce;
     private readonly ILogger _logger;
     private readonly IAssetSource _assetSource;
-    private readonly IProgramPathResolver _programPathResolver;
+    private readonly IRenderinteropSettingsResolver _programPathResolver;
 
-    public SearchCommand(IWritableFileSystem soruce, IProgramPathResolver programPathResolver, ILogger logger, IAssetSource assetSource)
+    public SearchCommand(IWritableFileSystem soruce, IRenderinteropSettingsResolver programPathResolver, ILogger logger, IAssetSource assetSource)
     {
         _soruce = soruce;
         _programPathResolver = programPathResolver;
@@ -80,7 +80,7 @@ internal sealed class SearchCommand : AsyncCommand<SearchCommand.Arguments>
 
         var imgService = new ImgService(env.Source, _logger, imageConfig);
 
-        using var renderInterop = new RenderInterop(_assetSource, _programPathResolver, imageConfig);
+        using var renderInterop = new RenderInterop(_assetSource, _programPathResolver, _logger, imageConfig);
 
         var settings = new MarkdownRenderSettings(imgService)
         {

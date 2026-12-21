@@ -1,0 +1,418 @@
+﻿// C++ syntax highlighter feature fixture
+// This file intentionally covers feature categories and does not need to compile.
+
+#include <iostream>
+#include <vector>
+#include "feature.hpp"
+#define FEATURE_VALUE 42
+#define STRINGIFY(x) #x
+#define CONCAT(a, b) a##b
+#define MULTILINE(x) \
+    ((x) + 1)
+
+#if defined(FEATURE_VALUE)
+#pragma once
+#elif 0
+#error "disabled branch"
+#else
+#warning "fallback"
+#endif
+
+/* Block comment: keywords and operators are text here: class namespace :: */
+
+/* C and C++ scalar types */
+void base_types()
+{
+    void* void_pointer;
+    char c;
+    signed char signed_c;
+    unsigned char unsigned_c;
+    wchar_t wide_character;
+    char8_t utf8_character;
+    char16_t utf16_character;
+    char32_t utf32_character;
+    short short_value;
+    int integer;
+    long long_value;
+    float floating;
+    double double_value;
+    signed signed_value;
+    unsigned unsigned_value;
+    bool boolean;
+    size_t size_value;
+    ptrdiff_t difference;
+    nullptr_t null_pointer_type;
+}
+
+/* C++ standard library types */
+std::string text;
+std::wstring wide_text;
+std::u16string text16;
+std::u32string text32;
+std::string_view view;
+std::wstring_view wide_view;
+std::vector<int> numbers;
+std::array<int, 4> fixed_numbers;
+std::deque<double> doubles;
+std::list<int> integers;
+std::forward_list<int> forward_integers;
+std::map<std::string, int> dictionary;
+std::unordered_map<std::string, int> unordered_dictionary;
+std::set<int> ordered_set;
+std::unordered_set<int> hash_set;
+std::pair<int, std::string> pair_value;
+std::tuple<int, double, std::string> tuple_value;
+std::optional<int> maybe;
+std::variant<int, double> alternative;
+std::any value;
+std::span<int> slice;
+std::unique_ptr<int> unique;
+std::shared_ptr<int> shared;
+std::weak_ptr<int> weak;
+std::initializer_list<int> init_list;
+std::reference_wrapper<int> reference;
+std::function<int(int)> callback;
+std::thread worker;
+std::atomic<int> atomic_value;
+std::mutex mutex_value;
+std::promise<int> promise_value;
+std::future<int> future_value;
+std::chrono::milliseconds duration;
+std::filesystem::path file_path;
+std::numeric_limits<int>::max();
+
+/* Literals: numeric, character, string, prefixed, and raw */
+void literals()
+{
+    int decimal = 42;
+    int separators = 1'000'000;
+    int octal = 052;
+    int hex = 0x2A;
+    int uppercase_hex = 0X2A;
+    int binary = 0b101010;
+    int uppercase_binary = 0B101010;
+    unsigned int unsigned_value = 42U;
+    long long_value = 42LL;
+    unsigned long long ull_value = 42ULL;
+    float float_value = 42.0F;
+    float exponent_float = 1.25e-3f;
+    double exponent_double = 6.02E23;
+    double hex_float = 0x1.fp3;
+
+    char newline = '\n';
+    char quote = '\'';
+    char escaped_backslash = '\\';
+    wchar_t wide = L'x';
+    char16_t utf16 = u'x';
+    char32_t utf32 = U'x';
+
+    const char* text = "plain text";
+    const char* escaped = "line\ntab\tquote:\"backslash:\\";
+    const wchar_t* wide_text = L"wide text";
+    const char* utf8_text = u8"UTF-8 text";
+    const char16_t* utf16_text = u"UTF-16 text";
+    const char32_t* utf32_text = U"UTF-32 text";
+    const char* raw_text = R"(raw string content)";
+    const char* tagged_raw = R"tag(raw ( content ) tag)tag";
+    const wchar_t* wide_raw = LR"delimiter(wide raw text)delimiter";
+    const char* utf16_raw = uR"(UTF-16 raw text)";
+    const char* utf32_raw = UR"(UTF-32 raw text)";
+
+    bool truth = true;
+    bool lie = false;
+    int* null_pointer = nullptr;
+    int* old_null_pointer = NULL;
+}
+
+/* Preprocessor, names, namespaces, and scope resolution */
+namespace first {
+namespace second {
+
+class NamedClass
+{
+public:
+    NamedClass() noexcept : value(0) {}
+    explicit NamedClass(int initial) : value(initial) {}
+    virtual ~NamedClass() = default;
+
+    NamedClass(const NamedClass&) = delete;
+    NamedClass(NamedClass&&) = default;
+
+    int get() const noexcept { return value; }
+    void set(int new_value) { value = new_value; }
+
+private:
+    mutable int value;
+};
+
+int NamedClass::get() const noexcept
+{
+    return value;
+}
+
+}
+}
+
+using first::second::NamedClass;
+using IntegerList = std::vector<int>;
+namespace alias = first::second;
+
+/* Classes, structs, enums, and inheritance */
+typedef first::second::NamedClass ClassAlias;
+
+enum class Color : unsigned int
+{
+    Red,
+    Green,
+    Blue = 99
+};
+
+struct Base
+{
+    virtual int method() const = 0;
+};
+
+struct Derived : Base
+{
+    int method() const override { return 7; }
+};
+
+struct FinalDerived final : Derived
+{
+    int method() const final override { return 9; }
+};
+
+/* Templates and compile-time constructs */
+template<typename T>
+concept Numeric = requires(T value)
+{
+    value + value;
+    value - value;
+};
+
+template<template<typename> class Container, typename T>
+class TemplateClass
+{
+public:
+    Container<T> items;
+
+    template<typename U>
+    U convert(U value)
+    {
+        return value;
+    }
+};
+
+constexpr int compile_time_value = 7;
+consteval int compile_time_only(int value)
+{
+    return value + 1;
+}
+
+constinit int initialized_at_start = 10;
+static_assert(sizeof(int) >= 4, "unexpected int size");
+
+template<Numeric T>
+T add(T left, T right)
+{
+    if constexpr (sizeof(T) > sizeof(char))
+        return left + right;
+    else
+        return T{};
+}
+
+/* Storage classes and declaration specifiers */
+static int static_variable;
+extern int external_variable;
+thread_local int thread_variable;
+register int register_variable;
+const volatile int* qualified_pointer;
+inline int inline_function(int value) { return value; }
+
+/* Pointers, references, arrays, and function pointers */
+int array[10];
+int multidimensional[2][3];
+int* pointer;
+int& reference = array[0];
+int&& rvalue_reference = 42;
+int** pointer_to_pointer;
+int (*function_pointer)(int, double);
+int (*array_of_function_pointers[4])(int);
+int* array_of_pointers[4];
+int (*pointer_to_array)[4];
+int function_taking_pointer(int* value);
+int function_taking_array(int value[10]);
+
+/* Statements, exceptions, and control flow */
+int control_flow(int value)
+{
+    if (value < 0)
+        goto negative;
+    else if (value == 0)
+        value = 1;
+    else
+        value += 1;
+
+    switch (value)
+    {
+        case 1:
+            break;
+        case 2:
+            continue;
+        default:
+            value = -1;
+    }
+
+    for (int i = 0; i < 10; ++i)
+    {
+        if (i == 4)
+            continue;
+        if (i == 8)
+            break;
+    }
+
+    while (value < 100)
+        value *= 2;
+
+    do
+    {
+        value /= 2;
+    } while (value > 1);
+
+    try
+    {
+        throw std::runtime_error("failure");
+    }
+    catch (const std::exception& error)
+    {
+        return 0;
+    }
+
+negative:
+    return value;
+}
+
+/* Arithmetic, assignment, and increment operators */
+void arithmetic_operators(int a, int b)
+{
+    int result = a + b;
+    result = a - b;
+    result = a * b;
+    result = a / b;
+    result = a % b;
+    result = +a;
+    result = -b;
+    result++;
+    ++result;
+    result--;
+    --result;
+    result += a;
+    result -= a;
+    result *= a;
+    result /= a;
+    result %= a;
+}
+
+/* Comparison, logical, bitwise, shift, ternary, and comma operators */
+void comparison_operators(int a, int b)
+{
+    bool equal = a == b;
+    bool not_equal = a != b;
+    bool less = a < b;
+    bool less_equal = a <= b;
+    bool greater = a > b;
+    bool greater_equal = a >= b;
+    bool logical_and = equal and true;
+    bool logical_or = equal or false;
+    bool logical_not = not equal;
+
+    unsigned int ua = static_cast<unsigned int>(a);
+    ua &= static_cast<unsigned int>(b);
+    ua |= b;
+    ua ^= b;
+    ua <<= 2;
+    ua >>= 2;
+    ua <<= 1;
+    int complement = ~a;
+    int selected = (a > b) ? a : b;
+    int comma_result = (a++, b);
+}
+
+/* Alternative operator keywords and compound assignments */
+void alternative_operators(int& a, int& b)
+{
+    a and_eq b;
+    a or_eq b;
+    a xor_eq b;
+    bool test = (a bitand b) != 0;
+    test = (a bitor b) != 0;
+    test = (compl a) != 0;
+    test = a not_eq b;
+}
+
+/* Address, dereference, member access, scope, and pointer-to-member operators */
+void member_operators(Derived& object, Derived* pointer_object)
+{
+    int value = object.method();
+    value = pointer_object->method();
+    value = object[0];
+    int* address = &value;
+    int dereferenced = *address;
+    Derived copy = *pointer_object;
+
+    int Base::*member_pointer = &Base::method;
+    int (Derived::*method_pointer)() const = &Derived::method;
+    value = object.*member_pointer;
+    value = pointer_object->*method_pointer;
+}
+
+/* sizeof, alignas, alignof, decltype, casts, and new/delete */
+void special_operators()
+{
+    alignas(16) char aligned_buffer[64];
+    size_t size_value = sizeof(aligned_buffer);
+    size_t element_size = sizeof(aligned_buffer[0]);
+    size_t alignment1 = alignof(aligned_buffer);
+    size_t alignment2 = __alignof__(aligned_buffer);
+
+    decltype(aligned_buffer) copy;
+    int* allocated = new int(42);
+    delete allocated;
+
+    int* array_allocated = new int[10];
+    delete[] array_allocated;
+
+    const void* cv = static_cast<const void*>(allocated);
+    int reinterpreted = reinterpret_cast<int>(cv);
+    int const_removed = const_cast<int&>(reinterpret_cast<int&>(reinterpreted));
+    int dynamic_value = dynamic_cast<Derived*>(nullptr)->method();
+}
+
+/* Lambdas, structured bindings, and modern C++ constructs */
+auto lambda = [](int x, int y) noexcept -> int
+{
+    if (x > y)
+        return x;
+    return y;
+};
+
+void coroutines()
+{
+    co_await lambda;
+    co_yield lambda;
+    co_return;
+}
+
+void structured_binding(std::pair<int, std::string> pair_value)
+{
+    auto [number, name] = pair_value;
+    (void)number;
+    (void)name;
+}
+
+/* Unknown identifiers remain identifiers */
+void unknown_identifiers()
+{
+    UserDefinedType value;
+    value.member = 123;
+}

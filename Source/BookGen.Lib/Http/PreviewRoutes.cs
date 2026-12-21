@@ -37,7 +37,7 @@ internal sealed class PreviewRoutes : IDisposable, IRouteProvider
 
     public PreviewRoutes(IReadOnlyFileSystem source,
                          ILogger logger,
-                         IProgramPathResolver programPathResolver,
+                         IRenderinteropSettingsResolver programPathResolver,
                          IAssetSource assetSource)
     {
         _allowedFiles = new List<string>();
@@ -52,7 +52,7 @@ internal sealed class PreviewRoutes : IDisposable, IRouteProvider
 
         var imgService = new ImgService(source, _logger, imageConfig);
 
-        _renderInterop = new RenderInterop(assetSource, programPathResolver, imageConfig);
+        _renderInterop = new RenderInterop(assetSource, programPathResolver, _logger, imageConfig);
 
         _renderSettings = new MarkdownRenderSettings(imgService)
         {

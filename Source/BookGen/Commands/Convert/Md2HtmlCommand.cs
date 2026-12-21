@@ -115,13 +115,13 @@ internal sealed class Md2HtmlCommand : Command<Md2HtmlCommand.Arguments>, IDispo
     private readonly IWritableFileSystem _fileSystem;
     private readonly IAssetSource _assetSource;
     private readonly TemplateEngine _templateEngine;
-    private readonly IProgramPathResolver _programPathResolver;
+    private readonly IRenderinteropSettingsResolver _programPathResolver;
     private readonly RenderInterop _renderInterop;
 
     private const string TitleTag = "{{Title}}";
     private const string ContentTag = "{{Content}}";
 
-    public Md2HtmlCommand(ILogger log, IFileSystemFactory fileSystemFactory, IProgramPathResolver programPathResolver, IAssetSource assetSource)
+    public Md2HtmlCommand(ILogger log, IFileSystemFactory fileSystemFactory, IRenderinteropSettingsResolver programPathResolver, IAssetSource assetSource)
     {
         _log = log;
         _fileSystemFactory = fileSystemFactory;
@@ -129,7 +129,7 @@ internal sealed class Md2HtmlCommand : Command<Md2HtmlCommand.Arguments>, IDispo
         _programPathResolver = programPathResolver;
         _assetSource = assetSource;
         _templateEngine = new TemplateEngine(log, assetSource);
-        _renderInterop = new RenderInterop(_assetSource, _programPathResolver, new ImageConfig());
+        _renderInterop = new RenderInterop(_assetSource, _programPathResolver, _log, new ImageConfig());
     }
 
     public void Dispose()

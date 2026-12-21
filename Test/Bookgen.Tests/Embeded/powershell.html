@@ -1,0 +1,99 @@
+<link rel="stylesheet" href="default.css">
+<pre>
+<code>
+<span class="comment"># PowerShell syntax highlighter feature fixture; this file is illustrative and need not run.
+</span>
+<span class="comment"># Line comments include tokens that should remain comments: if -eq Get-Item $value.
+</span>
+
+<span class="comment">&lt;#
+Block comment coverage: keywords, variables ($value), strings (&#39;text&#39;), and operators (-and +).
+The content of this block should be highlighted as a single comment.
+#&gt;</span>
+
+<span class="comment"># Keywords (case-insensitive), including declaration and flow-control words.
+</span>
+<span class="keyword">begin</span> <span class="keyword">break</span> <span class="keyword">catch</span> <span class="keyword">class</span> <span class="keyword">configuration</span> <span class="keyword">continue</span> <span class="keyword">data</span> <span class="keyword">define</span> <span class="keyword">do</span> <span class="keyword">dynamicparam</span> <span class="keyword">else</span> <span class="keyword">elseif</span> <span class="keyword">end</span> <span class="keyword">enum</span> <span class="keyword">exit</span>
+<span class="keyword">filter</span> <span class="keyword">finally</span> <span class="keyword">for</span> <span class="keyword">foreach</span> <span class="keyword">from</span> <span class="keyword">function</span> <span class="keyword">hidden</span> <span class="keyword">if</span> <span class="keyword">in</span> <span class="keyword">inlinescript</span> <span class="keyword">parallel</span> <span class="keyword">param</span> <span class="keyword">process</span> <span class="keyword">return</span> <span class="keyword">sequence</span>
+<span class="keyword">static</span> <span class="keyword">switch</span> <span class="keyword">throw</span> <span class="keyword">trap</span> <span class="keyword">try</span> <span class="keyword">until</span> <span class="keyword">using</span> <span class="keyword">var</span> <span class="keyword">while</span> <span class="keyword">workflow</span>
+
+<span class="comment"># Identifiers, cmdlet-like names, and function-like declarations.
+</span>
+<span class="keyword">function</span> <span class="keyword">Invoke-FeatureDemo</span> <span class="punctuation">{</span>
+    <span class="keyword">param</span><span class="punctuation">(</span><span class="type">$InputObject</span><span class="punctuation">,</span> <span class="punctuation">[</span><span class="identifier">string</span><span class="punctuation">]</span> <span class="type">-Name</span><span class="punctuation">,</span> <span class="punctuation">[</span><span class="identifier">int</span><span class="punctuation">]</span> <span class="type">-Count</span><span class="punctuation">)</span>
+    <span class="type">$localValue</span> <span class="operator">=</span> <span class="type">$InputObject</span>
+    <span class="keyword">Get-ChildItem</span> <span class="type">-Path</span> <span class="operator">.</span> <span class="type">-Recurse</span>
+    <span class="keyword">Set-Item</span> <span class="type">-Path</span> <span class="identifier">Variable</span><span class="operator">:</span><span class="identifier">sample</span> <span class="type">-Value</span> <span class="type">$localValue</span>
+    <span class="keyword">Write-Output</span> <span class="string">&quot;Function name and cmdlet-like tokens are highlighted.&quot;</span>
+    <span class="keyword">return</span> <span class="type">$localValue</span>
+<span class="punctuation">}</span>
+
+<span class="comment"># Variables: ordinary, scoped, provider-qualified, braced, and special forms.
+</span>
+<span class="type">$plainName</span> <span class="operator">=</span> <span class="number">1</span>
+<span class="type">$script:scopedName</span> <span class="operator">=</span> <span class="number">2</span>
+<span class="type">$env:PATH</span>
+<span class="type">$global:sharedValue</span>
+<span class="type">${name with spaces}</span>
+<span class="type">$true</span> <span class="type">$false</span> <span class="type">$null</span> <span class="type">$this</span>
+<span class="type">$</span><span class="operator">?</span> <span class="type">$</span>
+
+<span class="comment"># Single-quoted strings, including doubled quotes; interpolation is not performed.
+</span>
+<span class="string">&#39;single-quoted string&#39;</span>
+<span class="string">&#39;it&#39;&#39;s a doubled quote; $plainName is literal here&#39;</span>
+
+<span class="comment"># Double-quoted strings and backtick escapes.
+</span>
+<span class="string">&quot;double-quoted string with $plainName and $(Get-Date)&quot;</span>
+<span class="string">&quot;escaped quote: `&quot; and escaped dollar: `$plainName&quot;</span>
+<span class="string">&quot;escaped backtick: ``&quot;</span>
+
+<span class="comment"># Single-quoted and double-quoted here-strings.
+</span>
+<span class="type">$singleHereString</span> <span class="operator">=</span> <span class="string">@&#39;
+Here-string content: $plainName, &#39;quotes&#39;, and -eq remain inside one string token.
+&#39;@</span>
+<span class="type">$doubleHereString</span> <span class="operator">=</span> <span class="string">@&quot;
+Interpolated-style content: $plainName and `&quot;escaped quotes`&quot;.
+&quot;@</span>
+
+<span class="comment"># Numeric forms recognized by this tokenizer.
+</span>
+<span class="number">42</span> <span class="number">0</span> <span class="number">123456</span> <span class="number">3.14159</span> <span class="number">1e6</span> <span class="number">2E3</span> <span class="number">0x2A</span> <span class="number">0XFF</span>
+
+<span class="comment"># Named parameters (Type tokens) and comparison/logical/string operators (Operator tokens).
+</span>
+<span class="type">-Path</span> <span class="type">-LiteralPath</span> <span class="type">-Recurse</span> <span class="type">-Force</span> <span class="type">-ErrorAction</span> <span class="type">-WhatIf</span> <span class="type">-Verbose</span>
+<span class="type">$a</span> <span class="operator">-eq</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-ne</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-gt</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-ge</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-lt</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-le</span> <span class="type">$b</span>
+<span class="type">$a</span> <span class="operator">-like</span> <span class="string">&#39;*item*&#39;</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-notlike</span> <span class="string">&#39;*skip*&#39;</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-match</span> <span class="string">&#39;item&#39;</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-notmatch</span> <span class="string">&#39;skip&#39;</span>
+<span class="type">$a</span> <span class="operator">-contains</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-notcontains</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-in</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-notin</span> <span class="type">$b</span>
+<span class="type">$a</span> <span class="operator">-replace</span> <span class="string">&#39;old&#39;</span><span class="punctuation">,</span> <span class="string">&#39;new&#39;</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-wildcard</span> <span class="string">&#39;item*&#39;</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-notwildcard</span> <span class="string">&#39;skip*&#39;</span>
+<span class="type">$a</span> <span class="operator">-and</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-or</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="operator">-not</span> <span class="type">$a</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-xor</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-band</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-bor</span> <span class="type">$b</span>
+<span class="operator">-bnot</span> <span class="type">$a</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-bxor</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-join</span> <span class="string">&#39;,&#39;</span><span class="punctuation">;</span> <span class="string">&#39;a,b&#39;</span> <span class="operator">-split</span> <span class="string">&#39;,&#39;</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-is</span> <span class="punctuation">[</span><span class="identifier">string</span><span class="punctuation">]</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-isnot</span> <span class="punctuation">[</span><span class="identifier">int</span><span class="punctuation">]</span>
+<span class="type">$a</span> <span class="operator">-as</span> <span class="punctuation">[</span><span class="identifier">string</span><span class="punctuation">]</span><span class="punctuation">;</span> <span class="string">&#39;{0}&#39;</span> <span class="operator">-f</span> <span class="type">$a</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-shl</span> <span class="number">1</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-shr</span> <span class="number">1</span>
+<span class="type">$a</span> <span class="operator">-ceq</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-cne</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-cgt</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-cge</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-clt</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-cle</span> <span class="type">$b</span>
+<span class="type">$a</span> <span class="operator">-ieq</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-ine</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-igt</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-ige</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-ilt</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-ile</span> <span class="type">$b</span>
+<span class="type">$a</span> <span class="operator">-clike</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-cnotlike</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-ilike</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-inotlike</span> <span class="type">$b</span>
+<span class="type">$a</span> <span class="operator">-cmatch</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-cnotmatch</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-imatch</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-inotmatch</span> <span class="type">$b</span>
+<span class="type">$a</span> <span class="operator">-ccontains</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-cnotcontains</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-icontains</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-inotcontains</span> <span class="type">$b</span>
+<span class="type">$a</span> <span class="operator">-cin</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-cnotin</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-iin</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-inotin</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-creplace</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-ireplace</span> <span class="type">$b</span>
+<span class="type">$a</span> <span class="operator">-cwildcard</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-cnotwildcard</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-iwildcard</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-inotwildcard</span> <span class="type">$b</span>
+
+<span class="comment"># Symbol operators, including compound and multi-character forms.
+</span>
+<span class="type">$a</span> <span class="operator">=</span> <span class="number">1</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">+</span> <span class="number">2</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-</span> <span class="number">2</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">*</span> <span class="number">2</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">/</span> <span class="number">2</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">%</span> <span class="number">2</span>
+<span class="type">$a</span> <span class="operator">+=</span> <span class="number">1</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-=</span> <span class="number">1</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">*=</span> <span class="number">2</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">/=</span> <span class="number">2</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">%=</span> <span class="number">2</span><span class="punctuation">;</span> <span class="type">$a</span><span class="operator">++</span> <span class="punctuation">;</span> <span class="type">$a</span><span class="operator">--</span>
+<span class="type">$a</span> <span class="operator">==</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">!=</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">&lt;&gt;</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">&lt;</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">&gt;</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">&lt;=</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">&gt;=</span> <span class="type">$b</span>
+<span class="type">$a</span> <span class="operator">-</span> <span class="number">1</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">-join</span> <span class="string">&#39;:&#39;</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">&amp;</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">|</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">^</span> <span class="type">$b</span><span class="punctuation">;</span> <span class="operator">~</span> <span class="type">$a</span><span class="punctuation">;</span> <span class="operator">!</span><span class="type">$a</span>
+<span class="type">$a</span> <span class="operator">?</span> <span class="type">$b</span> <span class="operator">:</span> <span class="type">$c</span><span class="punctuation">;</span> <span class="type">$object</span><span class="operator">.</span><span class="identifier">Property</span><span class="punctuation">;</span> <span class="type">$object::StaticMember</span><span class="punctuation">;</span> <span class="type">$a</span><span class="operator">..</span><span class="type">$b</span><span class="punctuation">;</span> <span class="type">$a</span><span class="operator">?.</span><span class="identifier">Property</span><span class="punctuation">;</span> <span class="type">$a</span> <span class="operator">??</span> <span class="type">$b</span>
+
+<span class="comment"># Punctuation: braces, parentheses, brackets, semicolons, commas, at-signs, and backticks.
+</span>
+<span class="punctuation">{</span> <span class="punctuation">(</span> <span class="punctuation">[</span> <span class="punctuation">]</span> <span class="punctuation">)</span> <span class="punctuation">}</span><span class="punctuation">;</span> <span class="punctuation">,</span> <span class="punctuation">@</span> <span class="punctuation">`</span>
+
+<span class="comment"># Unknown-character path: the Euro sign is intentionally outside the lexer&#39;s token classes.
+</span>
+€
+</code>
+</pre>

@@ -9,6 +9,7 @@ namespace BookGen.Vfs;
 
 public interface IApiClient : IDisposable
 {
+    Task<string> DownloadStringAsync(Uri url, CancellationToken cancellationToken);
     Task<T> DownloadJsonAsync<T>(Uri url, JsonSerializerOptions? options = null) where T : class;
     Task DownloadFileTo(Uri url, Stream target, IProgress<long> progress, CancellationToken cancellationToken);
 }

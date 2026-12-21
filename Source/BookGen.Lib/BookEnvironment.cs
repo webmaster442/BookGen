@@ -26,13 +26,13 @@ public sealed class BookEnvironment : IBookEnvironment
 
     public BookEnvironment(IWritableFileSystem soruceFolder,
                            IWritableFileSystem output,
-                           IProgramPathResolver programPathResolver,
+                           IRenderinteropSettingsResolver programPathResolver,
                            params IAssetSource[] assets)
     {
         _source = soruceFolder;
         Output = output;
         _assets = assets;
-        ProgramPathResolver = programPathResolver;
+        RenderInteropSettings = programPathResolver;
         AssetNames = assets.SelectMany(a => a.AssetNames).Distinct().ToArray();
     }
 
@@ -46,7 +46,7 @@ public sealed class BookEnvironment : IBookEnvironment
 
     public IWritableFileSystem Output => _isInitialized ? field : throw new InvalidOperationException(Error);
 
-    public IProgramPathResolver ProgramPathResolver => _isInitialized ? field : throw new InvalidOperationException(Error);
+    public IRenderinteropSettingsResolver RenderInteropSettings => _isInitialized ? field : throw new InvalidOperationException(Error);
 
     public IReadOnlyList<string> AssetNames { get; }
 
@@ -102,7 +102,7 @@ public sealed class BookEnvironment : IBookEnvironment
             configMerger.Merge(overlayConfig);
         }
 
-        Config? config = configMerger.Deserialize<Config>(SerializerContexts.ConfigContext.Default);
+        Config? config = configMerger.Deserialize<Config>();
 
         if (config == null)
         {
@@ -115,7 +115,7 @@ public sealed class BookEnvironment : IBookEnvironment
             return status;
         }
 
-        TableOfContents? toc = await _source.DeserializeAsync<TableOfContents>(FileNameConstants.TableOfContents, SerializerContexts.TableOfContentsContext.Default);
+        TableOfContents? toc = await _source.DeserializeAsync<TableOfContents>(FileNameConstants.TableOfContents);
         if (toc == null)
         {
             status.Add($"{FileNameConstants.TableOfContents} file load failed");

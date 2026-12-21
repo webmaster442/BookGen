@@ -77,7 +77,9 @@ jobs:
     #   modify them (or add more) to build your code if your project, please refer to the EXAMPLE below for guidance.
 
     - run: |
-        sh ./download-assets-pipeline.sh
+        mkdir -p "./Assets/dictionaries"
+        touch "./Assets/dictionaries/keep.file"
+        dotnet run --project ./Tools/DownloadAssets/DownloadAssets.csproj --matching-platform-only
         dotnet build
 
     - name: Perform CodeQL Analysis

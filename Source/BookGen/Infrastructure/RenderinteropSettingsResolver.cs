@@ -10,7 +10,7 @@ using BookGen.Lib;
 
 namespace BookGen.Infrastructure;
 
-public sealed class ProgramPathResolver : IProgramPathResolver
+public sealed class RenderinteropSettingsResolver : IRenderinteropSettingsResolver
 {
     private readonly DotEnvSettings _appSettings;
 
@@ -19,14 +19,16 @@ public sealed class ProgramPathResolver : IProgramPathResolver
     private const string RatexExecutableName = "ratex-svg";
     private const string MmdrExecutableName = "mmdr";
     private const string PlantUmlExecutableName = "plantuml";
+    private const string PlantUmlClientExecutableName = "PlantUmlClient";
 
     private const string NodeJsKey = "NodeJsPath";
     private const string PythonKey = "PythonPath";
     private const string RatexKey = "RatexPath";
     private const string MmdrKey = "MmdrPath";
     private const string PlantUmlKey = "PlantUmlPath";
+    private const string PlantUmlClientKey = "PlantUmlClientPath";
 
-    public ProgramPathResolver(DotEnvSettings appSettings)
+    public RenderinteropSettingsResolver(DotEnvSettings appSettings)
     {
         _appSettings = appSettings;
     }
@@ -93,5 +95,21 @@ public sealed class ProgramPathResolver : IProgramPathResolver
     {
         path = Resolve(PlantUmlKey, PlantUmlExecutableName);
         return path != null;
+    }
+
+    public bool TryResolvePlantUmlClient([NotNullWhen(true)] out string? path)
+    {
+        path = Resolve(PlantUmlClientKey, PlantUmlClientExecutableName);
+        return path != null;
+    }
+
+    public PlantUmlSettings GetPlantUmlSettings()
+    {
+        return new PlantUmlSettings
+        {
+            PlantUmlServerMethod = _appSettings.GetEnumValueOrDefault<PlantUmlSettings.ServerMethod>("PlantUmlServerRenderingMethod", PlantUmlSettings.ServerMethod.GET),
+            PlantUmlServerPath = _appSettings.GetValueOrDefault("PlantUmlServerRenderingUrl", "https://www.plantuml.com/plantuml"),
+            UseServerRendering = _appSettings.GetValueOrDefault("PlantUmlServerRendering", false)
+        };
     }
 }

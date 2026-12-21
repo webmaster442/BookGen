@@ -21,7 +21,7 @@ internal sealed class BuildWordpressCommand : BuildCommandBase
 {
     public BuildWordpressCommand(IWritableFileSystem soruce,
                                  IWritableFileSystem target,
-                                 IProgramPathResolver programPathResolver,
+                                 IRenderinteropSettingsResolver programPathResolver,
                                  ILogger logger,
                                  IAssetSource assetSource,
                                  IMemoryCache memoryCache)

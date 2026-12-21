@@ -73,6 +73,12 @@ public sealed class FileSystem : ReadOnlyFileSystem, IReadOnlyFileSystem, IWrita
         CreatePathIfNeeded(actualPath);
         return File.Create(actualPath);
     }
+    public Stream OpenStream(string path, FileMode mode)
+    {
+        var actualPath = GetAndValidateFullNameInScope(path);
+        CreatePathIfNeeded(actualPath);
+        return File.Open(actualPath, mode);
+    }
 
     public void Delete(string path)
     {

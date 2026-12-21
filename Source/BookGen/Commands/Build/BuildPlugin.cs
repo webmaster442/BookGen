@@ -93,7 +93,7 @@ internal sealed class BuildPlugin : AsyncCommand<BuildPlugin.Arguments>
 
     private readonly IWritableFileSystem _soruce;
     private readonly IWritableFileSystem _target;
-    private readonly IProgramPathResolver _programPathResolver;
+    private readonly IRenderinteropSettingsResolver _programPathResolver;
     private readonly ILogger _logger;
     private readonly Vfs.IAssetSource _assetSource;
     private readonly IMemoryCache _memoryCache;
@@ -101,7 +101,7 @@ internal sealed class BuildPlugin : AsyncCommand<BuildPlugin.Arguments>
 
     public BuildPlugin(IWritableFileSystem soruce,
                        IWritableFileSystem target,
-                       IProgramPathResolver programPathResolver,
+                       IRenderinteropSettingsResolver programPathResolver,
                        ILogger logger,
                        Vfs.IAssetSource assetSource,
                        IMemoryCache memoryCache,
