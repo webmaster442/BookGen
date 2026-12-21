@@ -388,7 +388,7 @@ internal class UT_MarkdownConverter
             """;
 
         string expected = """
-            <nav id="toc"><h1 class="toc-title">TOC<em>-</em>Title</h1><ul>
+            <nav id="toc"><h1 class="toc-title">TOC*-*Title</h1><ul>
             <li>
             <a href="#t1">t1</a><ul>
             <li>
