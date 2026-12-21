@@ -24,7 +24,7 @@ public static class MarkdownLoader
     {
         static FrontMatter CreateDefaultFrontMatter(string diskPath, ILogger log)
         {
-            log.LogWarning("{file} didn't contain any frontmatter data, using default", diskPath);
+            log.LogWarning("{file} didn't contain any frontmatter data, using default", diskPath.Replace(Environment.NewLine, ""));
             return new FrontMatter
             {
                 Data = new(),
